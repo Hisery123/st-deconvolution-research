@@ -1,0 +1,3 @@
+base_method,original_target_RMSE,gate_a30_target_RMSE,abundance_target_RMSE,relative_reduction_vs_original_pct,original_balanced_AUPRC,gate_a30_balanced_AUPRC,views_RMSE_improved,views_AUPRC_improved,base_scenarios_RMSE_improved,base_scenarios_AUPRC_improved
+RCTD,0.0578886582062,0.0309634966385,0.0309089961431,46.5119807611,0.544821990039,0.557101684715,52,39,13,10
+CARD,0.0372029388469,0.0313718229611,0.0314842813761,15.6738044534,0.552306472959,0.555613299828,52,37,13,9

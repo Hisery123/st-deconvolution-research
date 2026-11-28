@@ -1,0 +1,225 @@
+{
+  "status": "exploratory",
+  "base_method": "RCTD",
+  "seed": 20260724,
+  "scenario_count": 52,
+  "base_group_count": 13,
+  "confusion_k": 3,
+  "marker_k": 40,
+  "prediction_template": "predictions/{method}_self_benchmark.csv",
+  "source_inputs": [
+    {
+      "scenario_id": "B01_stable_bg3_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B01_stable_bg3_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B01_stable_bg3_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B01_stable_bg3_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B01_stable_bg3_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B01_stable_bg3_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B01_stable_bg3_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B01_stable_bg3_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B02_stable_bg5_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B02_stable_bg5_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B02_stable_bg5_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B02_stable_bg5_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B02_stable_bg5_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B02_stable_bg5_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B02_stable_bg5_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B02_stable_bg5_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B03_stable_bg8_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B03_stable_bg8_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B03_stable_bg8_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B03_stable_bg8_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B03_stable_bg8_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B03_stable_bg8_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B03_stable_bg8_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B03_stable_bg8_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B04_stable_bg12_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B04_stable_bg12_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B04_stable_bg12_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B04_stable_bg12_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B04_stable_bg12_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B04_stable_bg12_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B04_stable_bg12_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B04_stable_bg12_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B05_medium_ref50_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B05_medium_ref50_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B05_medium_ref50_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B05_medium_ref50_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B05_medium_ref50_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B05_medium_ref50_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B05_medium_ref50_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B05_medium_ref50_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B06_medium_ref70_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B06_medium_ref70_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B06_medium_ref70_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B06_medium_ref70_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B06_medium_ref70_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B06_medium_ref70_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B06_medium_ref70_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B06_medium_ref70_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B07_medium_ref85_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B07_medium_ref85_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B07_medium_ref85_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B07_medium_ref85_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B07_medium_ref85_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B07_medium_ref85_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B07_medium_ref85_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B07_medium_ref85_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B08_confusable_bg3_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B08_confusable_bg3_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B08_confusable_bg3_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B08_confusable_bg3_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B08_confusable_bg3_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B08_confusable_bg3_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B08_confusable_bg3_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B08_confusable_bg3_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B09_confusable_bg5_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B09_confusable_bg5_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B09_confusable_bg5_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B09_confusable_bg5_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B09_confusable_bg5_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B09_confusable_bg5_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B09_confusable_bg5_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B09_confusable_bg5_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B10_confusable_bg8_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B10_confusable_bg8_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B10_confusable_bg8_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B10_confusable_bg8_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B10_confusable_bg8_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B10_confusable_bg8_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B10_confusable_bg8_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B10_confusable_bg8_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B11_lowref_ref50_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B11_lowref_ref50_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B11_lowref_ref50_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B11_lowref_ref50_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B11_lowref_ref50_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B11_lowref_ref50_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B11_lowref_ref50_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B11_lowref_ref50_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B12_lowref_ref70_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B12_lowref_ref70_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B12_lowref_ref70_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B12_lowref_ref70_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B12_lowref_ref70_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B12_lowref_ref70_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B12_lowref_ref70_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B12_lowref_ref70_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B13_lowref_bg8_depth_100",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B13_lowref_bg8_depth_100\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B13_lowref_bg8_depth_050",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B13_lowref_bg8_depth_050\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B13_lowref_bg8_depth_025",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B13_lowref_bg8_depth_025\\predictions\\RCTD_self_benchmark.csv"
+    },
+    {
+      "scenario_id": "B13_lowref_bg8_depth_010",
+      "prediction_file": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\scenario_views\\B13_lowref_bg8_depth_010\\predictions\\RCTD_self_benchmark.csv"
+    }
+  ],
+  "notes": [
+    "CARR retrained per method, not zero-shot cross-method transfer",
+    "The 12th known-depth feature matches the original simulated protocol",
+    "Source-cell independence and external validity not yet established"
+  ]
+}
