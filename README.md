@@ -1,3 +1,5 @@
+> **2026-11-28 硕士论文最新资料归档：** [点击进入CTW-RF + CARR-lite V2原始CSV、可编辑图、CARR旧稿和Claude写作交接索引](THESIS_EVIDENCE_INDEX_20261128.md)。请先阅读本入口再处理之前的实验待办；尚未上传的本地文件已在索引内明确标识。
+
 # Spatial Transcriptomics Deconvolution Research
 
 Reproducible research and **evidence-driven extension planning** for two separate spatial transcriptomics deconvolution studies: **CTW-RF** and **CARR-lite V2**.

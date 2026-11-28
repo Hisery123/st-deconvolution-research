@@ -1,3 +1,9 @@
+# 最新检查点｜2026-11-28：CTW/CARR 完整指标与Claude交接材料已上传
+
+**必须先读：[THESIS_EVIDENCE_INDEX_20261128.md](THESIS_EVIDENCE_INDEX_20261128.md)。** 2026-11-28 实际上传了六方法heldout 54行、CTW类型级冻结权重、DLPFC合成检查和冻结权重、CARR RCTD/CARD各260行及配置、CARR历史中文LaTeX原稿、4张由CSV重新绘制的可编辑SVG、核查交接与52场景源脚本用户粘贴代码溯源。此前DLPFC层级CSV和SVG继续保留。未上传本机3份原始构建/五折脚本、52份Tangram基线预测、场景原始manifest及CTW会议论文ZIP/PDF与本地图件原件，不能假称已经归档。下一阶段是交给Claude整合大论文V2，先做内容，再统一文献/学校模板审查。
+
+---
+
 # 最新权威检查点｜2026-11-27：进入硕士学位论文写作阶段（覆盖下方旧实验待办）
 
 > **新开对话先读本段及 [AGENTS.md](AGENTS.md)、[学术写作标准](ACADEMIC_WRITING_AND_CONTRIBUTION_STANDARD.md)、[三专题论文蓝图](MASTER_THESIS_WRITING_BLUEPRINT_20261127.md)。本文件此前采取逆时序记录，所有旧的“待运行”实验步骤仅为历史。**
