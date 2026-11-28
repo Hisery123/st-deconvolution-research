@@ -1,0 +1,87 @@
+{
+  "n_bases": 13,
+  "n_scenarios": 52,
+  "n_spots_per_base": 1080,
+  "total_elapsed_seconds": 202.67702770233154,
+  "all_return_codes_zero": true,
+  "results": [
+    {
+      "base_name": "B01_stable_bg3",
+      "return_code": 0,
+      "elapsed_seconds": 15.991827726364136,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B01_stable_bg3"
+    },
+    {
+      "base_name": "B02_stable_bg5",
+      "return_code": 0,
+      "elapsed_seconds": 15.93053650856018,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B02_stable_bg5"
+    },
+    {
+      "base_name": "B03_stable_bg8",
+      "return_code": 0,
+      "elapsed_seconds": 15.298124313354492,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B03_stable_bg8"
+    },
+    {
+      "base_name": "B04_stable_bg12",
+      "return_code": 0,
+      "elapsed_seconds": 15.171564102172852,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B04_stable_bg12"
+    },
+    {
+      "base_name": "B05_medium_ref50",
+      "return_code": 0,
+      "elapsed_seconds": 15.383461236953735,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B05_medium_ref50"
+    },
+    {
+      "base_name": "B06_medium_ref70",
+      "return_code": 0,
+      "elapsed_seconds": 15.315979957580566,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B06_medium_ref70"
+    },
+    {
+      "base_name": "B07_medium_ref85",
+      "return_code": 0,
+      "elapsed_seconds": 15.271136283874512,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B07_medium_ref85"
+    },
+    {
+      "base_name": "B08_confusable_bg3",
+      "return_code": 0,
+      "elapsed_seconds": 15.72929334640503,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B08_confusable_bg3"
+    },
+    {
+      "base_name": "B09_confusable_bg5",
+      "return_code": 0,
+      "elapsed_seconds": 16.950400590896606,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B09_confusable_bg5"
+    },
+    {
+      "base_name": "B10_confusable_bg8",
+      "return_code": 0,
+      "elapsed_seconds": 14.285146236419678,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B10_confusable_bg8"
+    },
+    {
+      "base_name": "B11_lowref_ref50",
+      "return_code": 0,
+      "elapsed_seconds": 16.40046763420105,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B11_lowref_ref50"
+    },
+    {
+      "base_name": "B12_lowref_ref70",
+      "return_code": 0,
+      "elapsed_seconds": 14.825478315353394,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B12_lowref_ref70"
+    },
+    {
+      "base_name": "B13_lowref_bg8",
+      "return_code": 0,
+      "elapsed_seconds": 16.11531114578247,
+      "out_dir": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\rarecell_52scenario_suite\\B13_lowref_bg8"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+base_name,base_dir,target_types,background_types,reference_fraction,seed,n_spots,target_umi
+B01_stable_bg3,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B01_stable_bg3,L1;L18;L16,3,0.7,20260721,1080,20000
+B02_stable_bg5,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B02_stable_bg5,L1;L18;L16,5,0.7,20260722,1080,20000
+B03_stable_bg8,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B03_stable_bg8,L1;L18;L16,8,0.7,20260723,1080,20000
+B04_stable_bg12,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B04_stable_bg12,L1;L18;L16,12,0.7,20260724,1080,20000
+B05_medium_ref50,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B05_medium_ref50,L2;L10;L20,5,0.5,20260725,1080,20000
+B06_medium_ref70,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B06_medium_ref70,L2;L10;L20,5,0.7,20260726,1080,20000
+B07_medium_ref85,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B07_medium_ref85,L2;L10;L20,5,0.85,20260727,1080,20000
+B08_confusable_bg3,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B08_confusable_bg3,L3;L5;L13,3,0.7,20260728,1080,20000
+B09_confusable_bg5,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B09_confusable_bg5,L3;L5;L13,5,0.7,20260729,1080,20000
+B10_confusable_bg8,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B10_confusable_bg8,L3;L5;L13,8,0.7,20260730,1080,20000
+B11_lowref_ref50,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B11_lowref_ref50,L18;L19;L23,5,0.5,20260731,1080,20000
+B12_lowref_ref70,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B12_lowref_ref70,L18;L19;L23,5,0.7,20260801,1080,20000
+B13_lowref_bg8,D:\Research\STdeconv_benchmark\data\groundtruth\rarecell_52scenario_suite\B13_lowref_bg8,L18;L19;L23,8,0.7,20260802,1080,20000

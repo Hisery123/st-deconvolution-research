@@ -1,0 +1,45 @@
+{
+  "seed": 20260724,
+  "source_files": {
+    "counts_path": "D:\\Research\\STdeconv_benchmark\\data\\seqFISH_PLUS_CaiGroup\\sourcedata\\cortex_svz_counts.csv",
+    "centroids_path": "D:\\Research\\STdeconv_benchmark\\data\\seqFISH_PLUS_CaiGroup\\sourcedata\\cortex_svz_cellcentroids.csv",
+    "annotation_path": "D:\\Research\\STdeconv_benchmark\\data\\seqFISH_PLUS_CaiGroup\\celltype_annotations\\cortex_svz_cell_type_annotations.csv"
+  },
+  "n_source_cells": 913,
+  "n_reference_cells": 640,
+  "n_test_cells": 273,
+  "reference_test_overlap": 0,
+  "all_source_cells_accounted_for": true,
+  "n_genes": 10000,
+  "n_cell_types": 26,
+  "n_spots": 1080,
+  "target_types": [
+    "L1",
+    "L18",
+    "L16"
+  ],
+  "rare_levels": [
+    0.0,
+    0.005,
+    0.01,
+    0.03,
+    0.05,
+    0.1
+  ],
+  "virtual_cells_per_spot": 200,
+  "target_umi_at_depth_100": 20000,
+  "depth_fractions": [
+    1.0,
+    0.5,
+    0.25,
+    0.1
+  ],
+  "depth_expression_files": {
+    "depth_100": "pseudo_spot_expression_depth_100.csv",
+    "depth_050": "pseudo_spot_expression_depth_050.csv",
+    "depth_025": "pseudo_spot_expression_depth_025.csv",
+    "depth_010": "pseudo_spot_expression_depth_010.csv"
+  },
+  "pseudo_spot_coordinates_are_synthetic": true,
+  "expression_model": "Multinomial sampling from mixtures of held-out test-cell mean library-normalized profiles"
+}
