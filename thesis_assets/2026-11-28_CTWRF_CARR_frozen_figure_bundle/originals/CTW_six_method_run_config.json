@@ -1,0 +1,68 @@
+{
+  "source_root": "D:\\Research\\STdeconv_benchmark\\results\\CTWRF_cell_disjoint_20261123_v1",
+  "out_dir": "D:\\Research\\STdeconv_benchmark\\results\\CTWRF_six_method_disjoint_20261123_v1",
+  "method_root": "D:\\Research\\STdeconv_benchmark\\methods",
+  "source_cell_disjoint_protocol": "reference/train_donor/test_donor strict IDs",
+  "scenarios": [
+    "balanced_celltype",
+    "cell_uniform"
+  ],
+  "pools": {
+    "strong2": [
+      "CARD",
+      "cell2location"
+    ],
+    "expanded4": [
+      "CARD",
+      "cell2location",
+      "RCTD",
+      "SPOTlight"
+    ],
+    "full6": [
+      "Tangram",
+      "RCTD",
+      "CellDART",
+      "CARD",
+      "cell2location",
+      "SPOTlight"
+    ]
+  },
+  "methods": [
+    "Tangram",
+    "RCTD",
+    "CellDART",
+    "CARD",
+    "cell2location",
+    "SPOTlight"
+  ],
+  "runner_sha256": {
+    "Tangram": "d96ee0b34609e03f8a99ca1ef1986c0baf844e7e75693d5939dae821b209c638",
+    "RCTD": "3fab396112b1e4e00f9e25a9f74d9b83d90cece01ac7e75bf8625ab9ac7aa405",
+    "CellDART": "c276531e6bfcfc1fad1514a26049be3f553bd834e10cbce9080cb2e2b12497f9",
+    "CARD": "f26167cd1fb073bc7edc91c7952f3f73fa8deedfc1d9696709247fa290f2ad43",
+    "cell2location": "555e249b7f3fd197c61e2d566e39ce6dcfffddc5b399ed5fa32a5a3baa78bd7d",
+    "SPOTlight": "8071ed9cc28c9d55add638445db4ba7f3172bcd13662dba1edbf31cf5b769141"
+  },
+  "conda": "D:\\ProgramData\\miniconda3\\Scripts\\conda.exe",
+  "environments": {
+    "Tangram": "Tangram",
+    "RCTD": "RCTD",
+    "CellDART": "CellDART-GPU",
+    "CARD": "CARD",
+    "cell2location": "cell2loc_env",
+    "SPOTlight": "SPOTlight"
+  },
+  "rscript_card": "D:\\R\\R-4.5.1\\bin\\Rscript.exe",
+  "python_interpreters": {
+    "Tangram": "D:\\ProgramData\\miniconda3\\envs\\Tangram\\python.exe",
+    "CellDART": "D:\\ProgramData\\miniconda3\\envs\\CellDART-GPU\\python.exe",
+    "cell2location": "D:\\ProgramData\\miniconda3\\envs\\cell2loc_env\\python.exe"
+  },
+  "seed": 2026,
+  "rctd_cores": 4,
+  "celldart_iterations": 3000,
+  "celldart_pseudo": 20000,
+  "cell2location_map_epochs": 20000,
+  "cell2location_ref_epochs": 250,
+  "tangram_epochs": 500
+}
