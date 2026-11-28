@@ -1,6 +1,8 @@
-# 最新检查点｜2026-11-28：CTW/CARR 完整指标与Claude交接材料已上传
+# 最新检查点｜2026-11-28：第三、四章CTW/CARR科研资料已经完整归档GitHub
 
-**必须先读：[THESIS_EVIDENCE_INDEX_20261128.md](THESIS_EVIDENCE_INDEX_20261128.md)。** 2026-11-28 实际上传了六方法heldout 54行、CTW类型级冻结权重、DLPFC合成检查和冻结权重、CARR RCTD/CARD各260行及配置、CARR历史中文LaTeX原稿、4张由CSV重新绘制的可编辑SVG、核查交接与52场景源脚本用户粘贴代码溯源。此前DLPFC层级CSV和SVG继续保留。未上传本机3份原始构建/五折脚本、52份Tangram基线预测、场景原始manifest及CTW会议论文ZIP/PDF与本地图件原件，不能假称已经归档。下一阶段是交给Claude整合大论文V2，先做内容，再统一文献/学校模板审查。
+**下一位撰稿Claude必须先读：[THESIS_EVIDENCE_INDEX_20261128.md](THESIS_EVIDENCE_INDEX_20261128.md)。** 2026-11-28本轮实际上传并经远端Git树/哈希核验：CTW六方法54行held-out测试指标、类型级冻结权重、DLPFC合成检查与12真实切片分层组成数据；CARR RCTD/CARD各260行52视图指标、三份本机Python脚本、52份Tangram预测及13场景构建/审计文件；新增4张论文图各SVG/PDF/PNG、可复现Matplotlib脚本、原始绘图ZIP及派生表；CARR旧中文论文TeX/PDF；CTW旧会议论文TeX/PDF/Bib/历史图件。12 MB CTW历史原始ZIP的原始字节经GitHub按5分片保存，可按附带README恢复并核验SHA-256。最终完整交付包内87个普通文件均以与源包一致的Git blob SHA入库；额外5分片的Git blob SHA也逐个验证。**材料归档不是论文正文已更新，不代表论文已正式发表、没有来源重叠、或者学校模板和文献已经核验。**
+
+**下一步**：Claude以最新实验CSV和代码为优先证据，结合历史论文方法稿，把第三章CTW与第四章CARR图表/结果整合进大论文V2，并如实保留负结果；第五章从独立st-clustering-research仓库读取。历史日志中“原始脚本/预测未上传”属于此前状态，已经由本次补齐归档覆盖。暂缓文献和学校正式模板。
 
 ---
 
