@@ -1,0 +1,226 @@
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{12}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter two
+%%% do not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+
+\bibitem[Bae et~al\mbox{.}(2022)]%
+        {bae2022celldart}
+\bibfield{author}{\bibinfo{person}{Sungwoo Bae}, \bibinfo{person}{Kwon~Joong
+  Na}, \bibinfo{person}{Jaemoon Koh}, \bibinfo{person}{Dong~Soo Lee},
+  \bibinfo{person}{Hongyoon Choi}, {and} \bibinfo{person}{Young~Tae Kim}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{CellDART: cell type inference by domain adaptation
+  of single-cell and spatial transcriptomic data}.
+\newblock \bibinfo{journal}{\emph{Nucleic Acids Research}}
+  \bibinfo{volume}{50}, \bibinfo{number}{10} (\bibinfo{year}{2022}),
+  \bibinfo{pages}{e57}.
+\newblock
+\href{https://doi.org/10.1093/nar/gkac084}{doi:\nolinkurl{10.1093/nar/gkac084}}
+
+
+\bibitem[Biancalani et~al\mbox{.}(2021)]%
+        {biancalani2021tangram}
+\bibfield{author}{\bibinfo{person}{Tommaso Biancalani},
+  \bibinfo{person}{Gabriele Scalia}, \bibinfo{person}{Lorenzo Buffoni},
+  \bibinfo{person}{Raghav Avasthi}, \bibinfo{person}{Ziqing Lu},
+  \bibinfo{person}{Aman Sanger}, \bibinfo{person}{Neriman Tokcan},
+  \bibinfo{person}{Charles~R. Vanderburg}, \bibinfo{person}{{\AA}sa
+  Segerstolpe}, \bibinfo{person}{Meng Zhang}, {et~al\mbox{.}}}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Deep learning and alignment of spatially resolved
+  single-cell transcriptomes with Tangram}.
+\newblock \bibinfo{journal}{\emph{Nature Methods}} \bibinfo{volume}{18},
+  \bibinfo{number}{11} (\bibinfo{year}{2021}), \bibinfo{pages}{1352--1362}.
+\newblock
+\href{https://doi.org/10.1038/s41592-021-01264-7}{doi:\nolinkurl{10.1038/s41592-021-01264-7}}
+
+
+\bibitem[Cable et~al\mbox{.}(2022)]%
+        {cable2022rctd}
+\bibfield{author}{\bibinfo{person}{Dylan~M. Cable}, \bibinfo{person}{Evan
+  Murray}, \bibinfo{person}{Luli~S. Zou}, \bibinfo{person}{Aleksandrina Goeva},
+  \bibinfo{person}{Evan~Z. Macosko}, \bibinfo{person}{Fei Chen}, {and}
+  \bibinfo{person}{Rafael~A. Irizarry}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Robust decomposition of cell type mixtures in
+  spatial transcriptomics}.
+\newblock \bibinfo{journal}{\emph{Nature Biotechnology}} \bibinfo{volume}{40},
+  \bibinfo{number}{4} (\bibinfo{year}{2022}), \bibinfo{pages}{517--526}.
+\newblock
+\href{https://doi.org/10.1038/s41587-021-00830-w}{doi:\nolinkurl{10.1038/s41587-021-00830-w}}
+
+
+\bibitem[Eng et~al\mbox{.}(2019)]%
+        {eng2019seqfish}
+\bibfield{author}{\bibinfo{person}{Chee-Huat~Linus Eng},
+  \bibinfo{person}{Michael Lawson}, \bibinfo{person}{Qian Zhu},
+  \bibinfo{person}{Ruben Dries}, \bibinfo{person}{Noushin Koulena},
+  \bibinfo{person}{Yodai Takei}, \bibinfo{person}{Jina Yun},
+  \bibinfo{person}{Christopher Cronin}, \bibinfo{person}{Christoph Karp},
+  \bibinfo{person}{Guo-Cheng Yuan}, {et~al\mbox{.}}}
+  \bibinfo{year}{2019}\natexlab{}.
+\newblock \showarticletitle{Transcriptome-scale super-resolved imaging in
+  tissues by RNA seqFISH+}.
+\newblock \bibinfo{journal}{\emph{Nature}} \bibinfo{volume}{568},
+  \bibinfo{number}{7751} (\bibinfo{year}{2019}), \bibinfo{pages}{235--239}.
+\newblock
+\href{https://doi.org/10.1038/s41586-019-1049-y}{doi:\nolinkurl{10.1038/s41586-019-1049-y}}
+
+
+\bibitem[Huang et~al\mbox{.}(2025)]%
+        {huang2025spadama}
+\bibfield{author}{\bibinfo{person}{Lin Huang}, \bibinfo{person}{Xiaofei Liu},
+  \bibinfo{person}{Fangfang Zhu}, {and} \bibinfo{person}{Wenwen Min}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Improving cell-type composition inference in
+  spatial transcriptomics with SpaDAMA}.
+\newblock \bibinfo{journal}{\emph{PLOS Computational Biology}}
+  \bibinfo{volume}{21}, \bibinfo{number}{8} (\bibinfo{year}{2025}),
+  \bibinfo{pages}{e1013354}.
+\newblock
+\href{https://doi.org/10.1371/journal.pcbi.1013354}{doi:\nolinkurl{10.1371/journal.pcbi.1013354}}
+
+
+\bibitem[Kleshchevnikov et~al\mbox{.}(2022)]%
+        {kleshchevnikov2022cell2location}
+\bibfield{author}{\bibinfo{person}{Vitalii Kleshchevnikov},
+  \bibinfo{person}{Artem Shmatko}, \bibinfo{person}{Emma Dann},
+  \bibinfo{person}{Alexander Aivazidis}, \bibinfo{person}{Hamish~W. King},
+  \bibinfo{person}{Tong Li}, \bibinfo{person}{Rasa Elmentaite},
+  \bibinfo{person}{Artem Lomakin}, \bibinfo{person}{Veronika Kedlian},
+  \bibinfo{person}{Adam Gayoso}, {et~al\mbox{.}}}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Cell2location maps fine-grained cell types in
+  spatial transcriptomics}.
+\newblock \bibinfo{journal}{\emph{Nature Biotechnology}} \bibinfo{volume}{40},
+  \bibinfo{number}{5} (\bibinfo{year}{2022}), \bibinfo{pages}{661--671}.
+\newblock
+\href{https://doi.org/10.1038/s41587-021-01139-4}{doi:\nolinkurl{10.1038/s41587-021-01139-4}}
+
+
+\bibitem[Li et~al\mbox{.}(2023)]%
+        {li2023benchmarking}
+\bibfield{author}{\bibinfo{person}{Haoyang Li}, \bibinfo{person}{Juexiao Zhou},
+  \bibinfo{person}{Zhongxiao Li}, \bibinfo{person}{Siyuan Chen},
+  \bibinfo{person}{Xingyu Liao}, \bibinfo{person}{Bin Zhang},
+  \bibinfo{person}{Ruochi Zhang}, \bibinfo{person}{Yu Wang},
+  \bibinfo{person}{Shiwei Sun}, {and} \bibinfo{person}{Xin Gao}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{A comprehensive benchmarking with practical
+  guidelines for cellular deconvolution of spatial transcriptomics}.
+\newblock \bibinfo{journal}{\emph{Nature Communications}} \bibinfo{volume}{14},
+  \bibinfo{number}{1} (\bibinfo{year}{2023}), \bibinfo{pages}{1548}.
+\newblock
+\href{https://doi.org/10.1038/s41467-023-37168-7}{doi:\nolinkurl{10.1038/s41467-023-37168-7}}
+
+
+\bibitem[Li et~al\mbox{.}(2026)]%
+        {li2026spajoint}
+\bibfield{author}{\bibinfo{person}{Zichang Li}, \bibinfo{person}{Xiangjie Li},
+  \bibinfo{person}{Xiaokang Yu}, \bibinfo{person}{Sheng Fang},
+  \bibinfo{person}{Jingxiao Zhang}, {and} \bibinfo{person}{Xinyi Xu}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{SpaJoint: a transfer learning method for spatial
+  transcriptomics deconvolution}.
+\newblock \bibinfo{journal}{\emph{Briefings in Bioinformatics}}
+  \bibinfo{volume}{27}, \bibinfo{number}{2} (\bibinfo{year}{2026}),
+  \bibinfo{pages}{bbag158}.
+\newblock
+\href{https://doi.org/10.1093/bib/bbag158}{doi:\nolinkurl{10.1093/bib/bbag158}}
+
+
+\bibitem[Ma and Zhou(2022)]%
+        {ma2022card}
+\bibfield{author}{\bibinfo{person}{Ying Ma} {and} \bibinfo{person}{Xiang
+  Zhou}.} \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Spatially informed cell-type deconvolution for
+  spatial transcriptomics}.
+\newblock \bibinfo{journal}{\emph{Nature Biotechnology}} \bibinfo{volume}{40},
+  \bibinfo{number}{9} (\bibinfo{year}{2022}), \bibinfo{pages}{1349--1359}.
+\newblock
+\href{https://doi.org/10.1038/s41587-022-01273-7}{doi:\nolinkurl{10.1038/s41587-022-01273-7}}
+
+
+\bibitem[Maynard et~al\mbox{.}(2021)]%
+        {maynard2021dlpfc}
+\bibfield{author}{\bibinfo{person}{Kristen~R. Maynard},
+  \bibinfo{person}{Leonardo Collado-Torres}, \bibinfo{person}{Lukas~M. Weber},
+  \bibinfo{person}{Cedric Uytingco}, \bibinfo{person}{Brianna~K. Barry},
+  \bibinfo{person}{Stephen~R. Williams}, \bibinfo{person}{Joseph~L. Catallini},
+  \bibinfo{person}{Matthew~N. Tran}, \bibinfo{person}{Zachary Besich},
+  \bibinfo{person}{Madhavi Tippani}, {et~al\mbox{.}}}
+  \bibinfo{year}{2021}\natexlab{}.
+\newblock \showarticletitle{Transcriptome-scale spatial gene expression in the
+  human dorsolateral prefrontal cortex}.
+\newblock \bibinfo{journal}{\emph{Nature Neuroscience}} \bibinfo{volume}{24},
+  \bibinfo{number}{3} (\bibinfo{year}{2021}), \bibinfo{pages}{425--436}.
+\newblock
+\href{https://doi.org/10.1038/s41593-020-00787-0}{doi:\nolinkurl{10.1038/s41593-020-00787-0}}
+
+
+\bibitem[Pardo et~al\mbox{.}(2022)]%
+        {spatiallibd}
+\bibfield{author}{\bibinfo{person}{Brenda Pardo}, \bibinfo{person}{Abby
+  Spangler}, \bibinfo{person}{Lukas~M. Weber}, \bibinfo{person}{Stephanie~C.
+  Page}, \bibinfo{person}{Stephanie~C. Hicks}, \bibinfo{person}{Andrew~E.
+  Jaffe}, \bibinfo{person}{Keri Martinowich}, \bibinfo{person}{Kristen~R.
+  Maynard}, {and} \bibinfo{person}{Leonardo Collado-Torres}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{spatialLIBD: an R/Bioconductor package to visualize
+  spatially-resolved transcriptomics data}.
+\newblock \bibinfo{journal}{\emph{BMC Genomics}} \bibinfo{volume}{23},
+  \bibinfo{number}{1} (\bibinfo{year}{2022}), \bibinfo{pages}{434}.
+\newblock
+\href{https://doi.org/10.1186/s12864-022-08601-w}{doi:\nolinkurl{10.1186/s12864-022-08601-w}}
+
+
+\bibitem[St{\aa}hl et~al\mbox{.}(2016)]%
+        {stahl2016spatial}
+\bibfield{author}{\bibinfo{person}{Patrik~L. St{\aa}hl},
+  \bibinfo{person}{Fredrik Salm{\'e}n}, \bibinfo{person}{Sanja Vickovic},
+  \bibinfo{person}{Anna Lundmark}, \bibinfo{person}{Jos{\'e}~Fern{\'a}ndez
+  Navarro}, \bibinfo{person}{Jens Magnusson}, \bibinfo{person}{Stefania
+  Giacomello}, \bibinfo{person}{Michaela Asp}, \bibinfo{person}{Jakub~O.
+  Westholm}, \bibinfo{person}{Mikael Huss}, {et~al\mbox{.}}}
+  \bibinfo{year}{2016}\natexlab{}.
+\newblock \showarticletitle{Visualization and analysis of gene expression in
+  tissue sections by spatial transcriptomics}.
+\newblock \bibinfo{journal}{\emph{Science}} \bibinfo{volume}{353},
+  \bibinfo{number}{6294} (\bibinfo{year}{2016}), \bibinfo{pages}{78--82}.
+\newblock
+\href{https://doi.org/10.1126/science.aaf2403}{doi:\nolinkurl{10.1126/science.aaf2403}}
+
+
+\end{thebibliography}

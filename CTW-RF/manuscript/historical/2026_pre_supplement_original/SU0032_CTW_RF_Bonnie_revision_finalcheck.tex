@@ -1,0 +1,229 @@
+\documentclass[sigconf]{acmart}
+
+% Five-page camera-ready compression draft for ICBBS 2026.
+% Scientific results, author order, and evidence boundaries are preserved.
+% ACM eRights metadata has not yet been received; replace the temporary
+% rights commands only with the exact metadata supplied by ACM.
+\setcopyright{none}
+\settopmatter{printacmref=true, printfolios=true}
+\acmConference[ICBBS 2026]{2026 15th International Conference on Bioinformatics and Biomedical Science}{October 16--18, 2026}{Seoul, Republic of Korea}
+\acmYear{2026}
+\copyrightyear{2026}
+\acmDOI{}
+\acmISBN{}
+
+% Conference precheck only: Bonnie explicitly requested that the red-boxed
+% permission/copyright content from the official ACM sample be retained in full.
+% The text below reproduces that sample block verbatim, including its sample
+% conference/year/ISBN/DOI placeholders. After ACM eRights is completed, remove
+% this override and replace the rights metadata with the exact ACM-provided commands.
+\makeatletter
+\@printpermissiontrue
+\@printcopyrightfalse
+\def\@copyrightpermission{%
+Permission to make digital or hard copies of all or part of this work for personal or
+classroom use is granted without fee provided that copies are not made or distributed
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for components of this work owned by others than ACM
+must be honored. Abstracting with credit is permitted. To copy otherwise, or republish,
+to post on servers or to redistribute to lists, requires prior specific permission and/or a
+fee. Request permissions from permissions@acm.org.\\
+\emph{Conference acronym 'XX, June 03--05, 2018, Woodstock, NY}\\
+\copyright\ 2018 Association for Computing Machinery.\\
+ACM ISBN 978-1-4503-XXXX-X/18/06...\$15.00\\
+https://doi.org/XXXXXXXX.XXXXXXX}%
+\makeatother
+
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{microtype}
+\setcitestyle{numbers,sort&compress}
+\graphicspath{{figures/}}
+
+\begin{document}
+
+\title{CTW-RF: A Cell-Type-Wise Reliability Fusion Framework for Spatial Transcriptomics Deconvolution}
+
+\author{Shengshi Li}
+\affiliation{\institution{School of Computer Science, Qufu Normal University}\city{Rizhao}\country{China}}
+\email{lishengshi193@gmail.com}
+
+\author{Feng Li}
+\affiliation{\institution{School of Computer Science, Qufu Normal University}\city{Rizhao}\country{China}}
+\additionalaffiliation{\institution{School of Foundational Education, University of Health and Rehabilitation Science}\city{Qingdao}\country{China}}
+\email{lifeng1028@163.com}
+
+\author{Xiangyang Li}
+\affiliation{\institution{China Unicom Yantai Branch}\city{Yantai}\country{China}}
+\email{lixy118@chinaunicom.cn}
+
+\author{Lingyun Dai}
+\authornote{Corresponding author.}
+\affiliation{\institution{School of Computer Science, Qufu Normal University}\city{Rizhao}\country{China}}
+\email{dailingyun1@163.com}
+\renewcommand{\shortauthors}{Li et al.}
+
+\begin{abstract}
+In spatial transcriptomics studies, one spot often contains signals from multiple cells. Many methods have already been developed to estimate the cell-type composition in these mixed spots. Some methods may perform well for one cell type but not for others. Therefore, we proposed CTW-RF to deal with this problem.
+
+Our method does not assign one global reliability weight to a whole method. Instead, for each cell type, CTW-RF learns a corresponding non-negative weight vector. These weights are then used to combine the prediction results from different methods.
+
+From our experiments, CTW-RF obtained an aggregated cell-type RMSE of 0.724 on the cortex-SVZ-2000 dataset. CARD was the best single method on this metric, with an RMSE of 0.906. Therefore, CTW-RF reduced the error by 20.1\%. For JSD, cell2location was slightly better. Its JSD was 0.099, while CTW-RF obtained 0.102, so the difference was small. We also learned the weights from DLPFC calibration pseudo-spots constructed from the reference data and directly applied the learned weights to Visium section 151673. The aggregated RMSE on the calibration pseudo-spots was 0.298. The real DLPFC section does not have true spot-level cell-type proportions, so we only use its spatial maps for qualitative checking. Different methods may be good at different cell types, and CTW-RF tries to make use of this difference.
+
+\end{abstract}
+
+
+\begin{CCSXML}
+<ccs2012>
+ <concept><concept_id>10010405.10010444.10010450</concept_id><concept_desc>Applied computing~Bioinformatics</concept_desc><concept_significance>500</concept_significance></concept>
+ <concept><concept_id>10010147.10010257</concept_id><concept_desc>Computing methodologies~Machine learning</concept_desc><concept_significance>300</concept_significance></concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Applied computing~Bioinformatics}
+\ccsdesc[300]{Computing methodologies~Machine learning}
+\keywords{spatial transcriptomics, deconvolution, reliability fusion, pseudo-spots, DLPFC}
+\maketitle
+
+\section{Introduction}
+Spatial transcriptomics keeps gene expression and tissue location together, but the same spot can contain more than one cell. Thus, cell-type deconvolution is needed \cite{eng2019seqfish,stahl2016spatial}. Several methods have been proposed. Tangram maps reference cells to spatial positions \cite{biancalani2021tangram}. RCTD, cell2location, and CARD estimate cell mixtures using different statistical models \cite{cable2022rctd,kleshchevnikov2022cell2location,ma2022card}. CellDART, SpaDAMA, and SpaJoint use domain adaptation or related transfer methods \cite{bae2022celldart,huang2025spadama,li2026spajoint}. These methods are all different, and their errors are different. A method may be good for the whole method, but may still give poor results for some cell types. The other method may not be the best overall, but it may still be useful for one or two cell types. This gave us the idea: do not use one weight for the whole method, but use different weights for different cell types. CTW-RF follows this model. Figure~\ref{fig:workflow} shows the overall workflow. We test the method with a five-fold cross-validated pseudo-spots, compare it with several simpler rules, remove one candidate at a time, then transfer the learned weights to a real human DLPFC Visium section.
+
+\section{Data and Methods}
+\subsection{Datasets and Candidate Predictions}
+We used the public seqFISH+ mouse cortex-subventricular zone dataset \cite{eng2019seqfish}. After matching the count matrix to cell annotations, we found 836 reference cells which covered 10,000 genes and 19 cell types. We fixed the random seed at 2026 and produced 2,000 pseudo-spots containing eight cells. For each draw, we first selected one cell type with equal probability and then sampled one cell from this type with replacement. Finally, we added the count vectors of the eight cells and their labels to calculate the true cell-type proportions. This type of pseudo-spot construction has been used in previous benchmarking work \cite{li2023benchmarking}. We collected predictions from Tangram, RCTD, CellDART, CARD, cell2location, SPOTlight, SpaDAMA, and SpaJoint.For our transfer experiment, we used human DLPFC Visium section 151673 with manual cortical layer and white matter labels \cite{maynard2021dlpfc,spatiallibd}. We used 70\% of the reference cells in each cell type for prediction and 30\% were kept for calibration. We used the 30\% calibration cells to create another 2,000 pseudo-spots, which contained 6 to 16 cells. Seventy percent of the reference cells followed the measured frequency and the other 30\% used balanced sampling. We also changed the size of the library by between 0.8 and 1.2.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.82\textwidth]{ctwrf_workflow_compact.png}
+  \caption{CTW-RF workflow. Candidate methods generate aligned spot-by-cell-type matrices; calibration pseudo-spots provide known fractions for cell-type-wise reliability learning; weighted fusion produces the final composition matrix.}
+  \Description{Workflow from data and pseudo-spots to candidate predictions, cell-type-wise reliability fusion, and evaluation.}
+  \label{fig:workflow}
+\end{figure*}
+
+\subsection{Cell-Type-Wise Reliability Fusion}
+To start, we matched all candidate predictions by spot ID and cell type name. If one method did not return a cell type, we used zero for that column. Non-finite values are replaced with zero; negative values are clipped to zero. Each spot is normalized so that its predicted proportions sum to one. After fusion, we handle each cell type separately. In the case of one cell type, columns of candidate predictions form a matrix, and the calibration proportions are the target values. We fit a weight vector minimising square error and weights cannot be negative, and all weights for that cell type must add up to one. This is the main part of CTW-RF: one method can receive a large weight for one cell type but a small weight for another. After fusion, we normalize each spot again so that the final composition is still a composition. Figure~\ref{fig:workflow} shows the complete process.
+
+\begin{equation}
+\widehat w_c=\arg\min_{w_c}\|y_c-Z_cw_c\|_2^2,
+\quad w_c\ge0,\quad \mathbf 1^\top w_c=1.
+\label{eq:weight}
+\end{equation}
+The fused prediction for target spot $i$ is
+\begin{equation}
+\widetilde Y_{i,c}=\sum_{m=1}^{M}\widehat w_{m,c}P^{(m)}_{i,c},\qquad
+\widehat Y_{i,c}=\frac{\widetilde Y_{i,c}}{\sum_{c'=1}^{C}\widetilde Y_{i,c'}+\epsilon}.
+\label{eq:fusion}
+\end{equation}
+The non-negativity and simplex constraints make $w_c$ interpretable as relative reliability for cell type $c$, while final row normalization preserves compositional outputs.
+
+\subsection{Evaluation Protocol}
+We applied five-fold cross-validation for cortex-SVZ-2000, where 2,000 pseudo-spots were split into five folds. At each round, we fit the weights by using the four folds, leaving out the remaining fold for testing. The true proportions of the test fold were not seen when learning the weights. This process was repeated until all five folds had been used once as the test set. Mean JSD, matrix RMSE, and aggregated cell-type RMSE were calculated based on held-out predictions. Note that the aggregated cell-type RMSE is obtained by summing the RMSE calculated for each cell type in the first place.
+
+We also compared CTW-RF with four simpler fusion methods: simple average, global inverse RMSE weighted, cell-type-wise hard selection, and cell-type-wise inverse RMSE weighted. In addition, we removed one candidate method each time and conducted CTW-RF again to evaluate the performance difference.
+
+For the DLPFC data, we took a different approach. We only learned weights from the calibration pseudo-spots generated from the reference cells. Then, we directly applied the same weights on the real Visium section without refitting. Note that no real-spot proportion labels were used in this procedure. As 151673 is not equipped with true spot-level cell-type proportions, we only compared the spatial patterns against the manual annotations.
+
+\section{Results}
+\subsection{Cortex-SVZ-2000 Benchmark}
+Table~\ref{tab:main} reports the results of the five-fold experiment. The cell-type RMSE yielded by CTW-RF is 0.724, an aggregated result over all cell types, while the corresponding value of CARD is 0.906. CTW-RF therefore reduced the error by 20.1\% relative to CARD. Regarding the JSD result, cell2location achieves a slightly better performance (0.099), compared to CTW-RF (0.102). Among the 19 cell types, CTW-RF obtains the lowest RMSE value for 14 cell types, while CARD has the best performance for the rest of 5 cell types.
+
+\begin{table}[t]
+\caption{Main cortex-SVZ-2000 results under five-fold cross-validation. Lower is better.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method & JSD & Agg. RMSE & Mean RMSE\\
+\midrule
+CTW-RF & 0.102 & \textbf{0.724} & \textbf{0.0381}\\
+cell2location & \textbf{0.099} & 0.990 & 0.0521\\
+CARD & 0.125 & 0.906 & 0.0477\\
+RCTD & 0.242 & 1.370 & 0.0721\\
+SpaJoint & 0.256 & 1.688 & 0.0888\\
+SpaDAMA & 0.293 & 1.417 & 0.0746\\
+SPOTlight & 0.312 & 1.489 & 0.0784\\
+Tangram & 0.318 & 1.663 & 0.0875\\
+CellDART & 0.345 & 2.124 & 0.1118\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.91\textwidth]{ctwrf_results_composite.png}
+  \caption{Cortex-SVZ-2000 summary: JSD, aggregated cell-type RMSE, cell-type-level RMSE, and average CTW-RF fusion weights. Lower JSD/RMSE is better.}
+  \Description{Bar charts of JSD and aggregated RMSE, a cell-type RMSE heatmap, and a heatmap of cell-type-wise fusion weights.}
+  \label{fig:summary}
+\end{figure*}
+
+The learned weights for each cell type are shown in Figure~\ref{fig:summary}. Summing up the weights over the 19 cell types, cell2location obtained the highest total weight of approximately 7.50, followed by RCTD with 4.76 and Tangram with 4.21. In contrast, CARD only got a total weight of 0.81, even though it had the lowest aggregated RMSE among the single methods. This is not to say that CARD performed poorly; in this case, the other methods had more useful information for some cell types if their predictions were aggregated.
+
+We also compared CTW-RF to four simpler fusion rules shown in Figure~\ref{fig:ablation}. Simple averaging yielded 1.089, and global inverse-RMSE weight yielded 0.994. Cell-type-wise hard selection yielded 0.803, and cell-type-wise inverse-RMSE weight yielded 0.857. CTW-RF yielded the lowest value of 0.724 among these approaches.
+
+To understand the contributions of the candidate methods, we removed one method at a time and repeated the experiment. Notably, removing RCTD led to the highest increase in error of 0.029, followed by Tangram with 0.026 and cell2location with 0.022. Unexpectedly, removing SpaDAMA slightly decreased the error. These results demonstrated that the candidate methods contributed distinctly to the combined predictions.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{ctwrf_ablation_robustness.png}
+  \caption{Ablation and leave-one-method-out robustness on cortex-SVZ-2000. CTW-RF outperforms simpler fusion rules; removing RCTD, Tangram, or cell2location causes the largest error increases.}
+  \Description{Ablation bar chart and leave-one-method-out change in aggregated cell-type RMSE.}
+  \label{fig:ablation}
+\end{figure*}
+
+\subsection{DLPFC Transfer Validation}
+The results on the DLPFC calibration pseudo-spots are demonstrated in Table~\ref{tab:dlpfc}. CTW-RF achieved 0.0450 for matrix RMSE, 0.2979 for aggregated RMSE, 0.0426 for mean RMSE, and 0.0202 for mean JSD. Among the single methods, CARD attained the smallest aggregated RMSE of 0.3298, and NNLS attained the mean JSD of 0.0204.
+
+All these metrics were computed on calibration pseudo-spots generated based on the reference data where the true cell-type proportions were known. Hence, these metrics characterize the performance on the calibration pseudo-spots rather than the real Visium section.
+
+\begin{table}[t]
+\caption{DLPFC pseudo-spot calibration results.}
+\label{tab:dlpfc}
+\scriptsize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & Matrix & Agg. & Mean & Mean\\
+ & RMSE & RMSE & RMSE & JSD\\
+\midrule
+NNLS & 0.0509 & 0.3332 & 0.0476 & 0.0204\\
+SPOTlight & 0.0720 & 0.4519 & 0.0646 & 0.0369\\
+CorrProfile & 0.0734 & 0.4604 & 0.0658 & 0.0509\\
+RCTD & 0.0529 & 0.3527 & 0.0504 & 0.0244\\
+CARD & 0.0501 & 0.3298 & 0.0471 & 0.0251\\
+MWNNLS & 0.0512 & 0.3358 & 0.0480 & 0.0212\\
+SpaDAMA & 0.0547 & 0.3571 & 0.0510 & 0.0271\\
+CTW-RF & \textbf{0.0450} & \textbf{0.2979} & \textbf{0.0426} & \textbf{0.0202}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We then applied the learned weights directly to a real Visium section 151673 without refitting. Figure~\ref{fig:dlpfc} shows the obtained spatial maps. The spatial map for the excitatory-neuron signal aligned well with the annotated cortical layers and was low in the white matter. The oligodendrocyte signal was highest in the white matter region.
+
+These maps were used to qualitatively examine spatial patterns of prediction against manual annotation. Since the true cell-type proportions of real spots are unknown, these maps were not used for quantitative accuracy evaluation.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.88\textwidth]{ctwrf_dlpfc_compact.png}
+  \caption{Qualitative validation on human DLPFC Visium section 151673. Manual layer labels are shown with CTW-RF spatial predictions for selected cell classes and layer-level relative enrichment. Real-section maps are interpreted qualitatively because spot-level cell-type proportions are unavailable.}
+  \Description{Manual DLPFC layer annotation, CTW-RF spatial maps of selected cell types, and a layer-level relative enrichment heatmap.}
+  \label{fig:dlpfc}
+\end{figure*}
+
+\section{Discussion and Conclusion}
+
+The result is not complicated. There are differences in the errors of different methods, and they are not the same for all cell types. For example, CTW-RF reduced RMSE by cell type on cortex-SVZ-2000 relative to the best single method on this metric. Similarly, its JSD was close to the best value. These ablation results indicate that if we substitute the differences in weights by simply averaging, or just one global weighting rule, the error is larger.
+
+Less weighted methods should not be read as ranking all deconvolution methods. A low weight here does not mean that a method is always bad. It simply means that the method contributed less in this benchmark and under this candidate set. On another tissue or another platform, the result may be different.
+
+There are also clear limits. CTW-RF learns weights from calibration mixtures whose proportions are known by construction. The real DLPFC tissue may not follow the same composition. If the calibration data and the target tissue are too different, transfer can become worse. Also, section 151673 has no spot-level proportion ground truth. For this reason, we only discuss whether the predicted maps agree with the manual cortical-layer and white-matter labels.
+
+The current version of CTW-RF only combines prediction matrices from existing methods. It does not add a spatial graph or histology information during fusion. We also tested it only on the datasets used in this paper. We still do not know how stable it is across more tissues, platforms, lower sequencing depth, or very rare cell types. So CTW-RF should be treated as a simple fusion layer on top of existing deconvolution methods, not as a replacement for them.
+
+\begin{acks}
+This work was supported in part by the Shandong Provincial Natural Science Foundation (Grant No. ZR2024QF009) and the National Natural Science Foundation of China (Grant No. 62572271).
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references,fusion_extra_references}
+\end{document}
