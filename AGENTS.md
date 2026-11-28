@@ -1,3 +1,5 @@
+> **2026-11-28 日终最新交接**：今日所有论文证据归档已完成，用户决定明天先人工通读大论文V1并按自己的理解修改表达，Claude额度预计周一恢复后再进行V2整合。**新对话先读** [PROJECT_STATE.md](PROJECT_STATE.md) 顶部检查点、[今日科研日记](RESEARCH_JOURNAL/2026-11-28.md)、[论文证据总索引](THESIS_EVIDENCE_INDEX_20261128.md)。不要按照下方2026-11-22旧实验待办重新跑实验。人工通读以科学理解与表述准确为重点，不以规避检测为目标。
+
 # AGENTS.md — Spatial Transcriptomics Deconvolution Research
 
 ## 0. 2026-11-27 最新用户决策：全面转入硕士论文写作，必须学术化表达
