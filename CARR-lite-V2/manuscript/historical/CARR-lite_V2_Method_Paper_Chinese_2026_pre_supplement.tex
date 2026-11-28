@@ -1,0 +1,201 @@
+% !TeX program = xelatex
+% Recommended compilation:
+%   xelatex -interaction=nonstopmode -halt-on-error CARR-lite_V2_Method_Paper_Chinese.tex
+%   xelatex -interaction=nonstopmode -halt-on-error CARR-lite_V2_Method_Paper_Chinese.tex
+
+\documentclass[UTF8,10pt,twocolumn]{ctexart}
+
+\usepackage[a4paper,margin=1.7cm]{geometry}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage{placeins}
+\usepackage{dblfloatfix}
+\usepackage[numbers,sort&compress]{natbib}
+
+\setcounter{topnumber}{4}
+\setcounter{dbltopnumber}{2}
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\dbltopfraction}{0.95}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.80}
+\renewcommand{\dblfloatpagefraction}{0.80}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\graphicspath{{figures/}}
+
+\newcommand{\figmaybe}[2][]{%
+  \IfFileExists{figures/#2}{\includegraphics[#1]{figures/#2}}{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+  \fbox{\begin{minipage}[c][3cm][c]{0.95\linewidth}
+  \centering\small 缺少图片：\\\texttt{\detokenize{#2}}
+  \end{minipage}}}}%
+}
+
+\begin{document}
+
+\title{CARR-lite V2：基于存在-丰度组合建模的\\稀有细胞空间反卷积增强方法}
+% 投稿前请核对作者顺序、单位与通讯作者信息。
+\author{Shengshi Li \and Feng Li \and Xiangyang Li \and Lingyun Dai\thanks{通讯作者；作者信息待补充。}}
+\date{}
+\maketitle
+
+\begin{abstract}
+空间转录组反卷积通常以整体组成误差为优化目标，容易漏过只在少数空间位置出现且丰度接近检测下限的稀有细胞。为此，本研究提出CARR-lite V2，一种建立在Tangram基础估计之上的监督式反卷积增强方法。该方法从基础丰度、标记基因、表达重构残差和参考谱混淆关系中构建候选证据，将稀有细胞恢复分解为残差修正、存在判别和存在条件下的阳性丰度估计，并通过软融合与组成约束得到最终丰度。在半模拟压力测试中，CARR-lite V2将稀有阳性RMSE降低54.74\%，同时改善AUPRC、AUROC和受控假阳性率下的召回率；在五折留出seqFISH+视野验证中，singleton AUPRC提高40.08\%，矩阵RMSE和平均spot JSD分别降低4.56\%和11.53\%。消融实验表明，单独进行丰度回归不足以稳定恢复极稀疏阳性，存在与条件丰度分支提供了关键补充。CARR-lite V2可作为一种面向稀有细胞、保持组成约束且能够接入既有反卷积流程的增强模块。
+\end{abstract}
+
+\noindent\textbf{关键词：}空间转录组；细胞类型反卷积；稀有细胞；存在-丰度建模；监督式增强；seqFISH+
+
+\section{引言}
+
+空间转录组技术能够在保留组织位置关系的同时测量基因表达，但许多测序型平台的单个捕获点仍包含多个细胞。利用单细胞RNA测序参考数据推断各空间位置的细胞类型比例，因而成为空间组学分析的重要基础工作。RCTD、SPOTlight、Tangram、cell2location和CARD分别从混合分解、非负矩阵分解、跨模态映射、层次贝叶斯建模及空间相关性等方面解决这一问题\cite{cable2022rctd,elosua2021spotlight,biancalani2021tangram,kleshchevnikov2022cell2location,ma2022card}。现有基准显示，没有一种方法在所有组织、分辨率、参考质量和评价指标下都保持一致优势\cite{li2023benchmark,sangaram2024spotless}。
+
+现有方法的共同难题之一，是整体预测准确并不等于稀有细胞预测可靠。稀有细胞只出现在少数spot，阳性位置中的RNA贡献也常接近背景；相似细胞类型之间的表达重叠、浅测序和参考覆盖不足会进一步降低可辨识信号。与此同时，大量真实零值使训练与评价高度不平衡：丰度回归模型可能以降低少数阳性记录的表现为代价获得较低的全局误差，也可能在提高阳性丰度时制造大量假阳性。仅用一个回归目标同时处理“是否存在”和“存在时有多少”，难以适配这种大量零值且类别不平衡的数据结构。
+
+基于上述问题，本研究提出CARR-lite V2。该方法不替代基础反卷积器，而是在Tangram输出之后学习结构化修正：先利用基础预测、目标标记证据、重构残差和易混淆类型关系形成候选特征，再分别估计残差修正、存在概率和阳性条件丰度，最后将三者融合并投影回合法的组成空间。
+
+本文的主要贡献包括三点：第一，提出存在-丰度组合建模框架，将稀有细胞的检测与定量显式分解，并以残差回归保留基础模型的丰度信息；第二，构建混淆感知的多源证据表示，同时利用标记基因、表达重构残差、参考谱相似性和局部组成，防止仅凭基础丰度阈值作出修正；第三，设计非负、质量保持的组成投影，并以生物学场景分组留出和空间视野留出验证模型对未见条件的泛化能力。
+
+\section{材料与方法}
+
+\subsection{问题定义}
+
+设空间表达矩阵为$X\in\mathbb{R}_{+}^{n\times g}$，单细胞参考表达谱为$R\in\mathbb{R}_{+}^{k\times g}$，基础反卷积结果为$P^{0}\in\mathbb{R}_{+}^{n\times k}$，且每个spot的细胞类型比例之和为1。对于预先声明的候选细胞类型$t$，目标是在保持spot组成约束的前提下估计真实丰度$y_{it}$并修正基础估计$p^{0}_{it}$。候选类型由研究问题、参考注释或全类型覆盖预先确定，不依赖测试spot的真实标签。
+
+\subsection{方法概述}
+
+CARR-lite V2包含四个过程（图\ref{fig:workflow}）。第一步使用Tangram获得基础丰度矩阵，并由该矩阵与参考表达谱重构空间表达；第二步为每个spot--候选类型对提取基础丰度、标记证据、重构残差和混淆关系特征；第三步由三个监督学习分支分别估计基础丰度修正量、候选类型存在概率和存在条件下的阳性丰度；最后以固定权重进行软融合，并完成非负化和组成投影。
+
+\begin{figure*}[!tb]
+\centering
+\figmaybe[width=0.88\textwidth]{Figure1_CARRliteV2_method_flow.pdf}
+\caption{CARR-lite V2方法框架。模型在基础反卷积结果之上同时利用表达证据与混淆关系，通过三分支学习完成稀有细胞增强。}
+\label{fig:workflow}
+\end{figure*}
+
+\subsection{混淆感知的候选特征}
+
+对于候选类型$t$，先根据参考表达谱相关性选取最相似的3个非目标类型作为混淆集合，并从目标相对于混淆集合的表达差异中选择40个标记基因。主要特征包括Tangram目标丰度、混淆丰度之和、目标与最大混淆丰度之差、目标在局部集合中的丰度占比、观测标记得分、相对于混淆类型的标记边际、目标标记拟合度、沿“目标--混淆”方向的残差投影、标记基因平均残差、对数文库大小和最大参考谱相似性。实际实现使用12项特征向量：全类型seqFISH+验证加入最大混淆丰度，受控测序深度实验以已知深度比例作为第12项设置变量；另外11项定义和顺序保持一致。两种设置均不使用测试标签构建特征。
+
+重构残差由归一化观测表达与$P^{0}R$的对数表达之差获得。若一个低丰度候选在目标标记基因上仍有系统性正残差，且该残差更接近目标而非混淆类型，模型可获得独立于基础丰度的上调证据；反之，弱标记支持和高参考相似性提示模型应谨慎修正。
+
+\subsection{三分支学习与软融合}
+
+残差修正分支使用直方图梯度提升回归器预测$\Delta_{it}=y_{it}-p^{0}_{it}$，并得到非负定量估计$q_{it}$。存在分支使用带平衡样本权重的直方图梯度提升分类器，估计候选类型存在的概率。阳性丰度分支只在真实阳性训练记录上拟合回归器，估计存在条件下的期望丰度：
+\begin{align}
+q_{it} &= \max\!\left(p^{0}_{it}+\widehat{\Delta}_{it},0\right),\\
+\widehat{p}_{it} &= \Pr(y_{it}>0),\\
+\widehat{\mu}^{+}_{it} &= \mathrm{E}(y_{it}\mid y_{it}>0).
+\end{align}
+存在概率与阳性条件丰度的乘积构成期望阳性估计$e_{it}=\widehat{p}_{it}\widehat{\mu}^{+}_{it}$。最终候选丰度由定量估计和期望阳性估计软融合：
+\begin{equation}
+\widehat{y}_{it}=(1-a)q_{it}+a e_{it},\qquad a=0.50.
+\label{eq:fusion}
+\end{equation}
+固定$a=0.50$使存在分支能够作用于稀有细胞排序，同时防止分类器完全替代丰度估计；敏感性分析另考察$a=0.25$和0.75。三类学习器均使用scikit-learn直方图梯度提升实现。主回归器的学习率、最大训练次数、最大叶数和L2正则分别为0.05、250、15和1.0；存在分类器及阳性回归器相应设置为0.04、200、10和2.0。随机种子固定为20260724。
+
+\subsection{组成约束与新数据应用}
+
+融合输出先截断为非负值，再映射回spot--细胞类型矩阵。对于少量预先声明的目标类型，质量只在目标及其3个混淆类型之间转移：上调目标时依当前混淆丰度比例减去质量，下调目标时则在同一局部集合内重新分配。若候选集合覆盖全部细胞类型，则统一重组所有候选预测并在spot内归一化。两种模式均保证预测非负且每个spot的丰度和为1。
+
+在新数据上应用时，需要空间表达矩阵、带细胞类型注释的单细胞参考和Tangram基础结果。使用者可依据生物学假设预先声明少数目标类型，也可对全部参考类型统一生成候选记录。推理阶段须保持与训练阶段一致的基因交集、参考谱、混淆集合、特征定义和特征顺序，再完成组成投影。当前证据支持同一数据域内向未见空间单元迁移；跨组织、跨平台或跨基础反卷积器应用前，仍需重新训练或独立校准。
+
+\subsection{实验设计与评价指标}
+
+半模拟压力测试以13个生物学基础条件和4个测序深度形成配对设置；训练依完整基础条件留出，并同步排除其全部深度版本。该实验仅用于检验稀有阳性定量、检测排序和深度稳健性。真实空间验证使用seqFISH+小鼠皮层数据\cite{eng2019seqfishplus}：5个FOV依次作为外层测试折，对每个测试spot覆盖全部26种细胞类型，共70个聚合spot；真实计数为1的spot--类型记录定义为singleton，计数为0者定义为zero。参考表达谱采用nested exclusion，测试FOV及当前训练FOV来源的细胞均不进入对应参考。
+
+主要评价指标包括整体矩阵RMSE、平均spot Jensen--Shannon divergence（JSD）、稀有阳性或singleton RMSE、AUPRC、AUROC，以及10\%假阳性率下的召回率。RMSE和JSD越低越好，其他指标越高越好；所有改变量均相对于Tangram基础结果计算。
+
+\FloatBarrier
+\section{结果}
+
+\subsection{稀有细胞定量与检测性能}
+
+在配对半模拟压力测试中，CARR-lite V2将rare-positive RMSE由0.035965降至0.016277（$-54.74\%$），全部配对设置均呈一致改善；balanced AUPRC、AUROC和10\% FPR下的召回率分别提高3.54\%、3.87\%和14.40\%（图\ref{fig:simulation}）。整体矩阵RMSE基本不变（0.090949降至0.090926），平均JSD轻微恶化0.14\%。在八种比较方法中，CARR-lite V2的balanced AUPRC接近最高值RCTD，rare-positive RMSE接近最低值SPOTlight，但其整体矩阵误差和JSD低于SPOTlight，说明该方法的主要价值是改善稀有阳性与整体组成之间的权衡，而非在每个单项指标上绝对最优。
+
+\begin{figure*}[!tb]
+\centering
+\figmaybe[width=0.94\textwidth]{Figure2_52scenario_simulation.pdf}
+\caption{半模拟压力测试中的模型表现。该图概括基准设计、总体方法比较、测序深度稳健性、相对于Tangram的配对改善及背景复杂度分析；图内英文沿用论文英文版。}
+\label{fig:simulation}
+\end{figure*}
+\FloatBarrier
+
+\subsection{留出空间视野验证}
+
+在五折留出seqFISH+ FOV实验中，CARR-lite V2改善了全部五项汇总指标。矩阵RMSE由0.098884降至0.094372，singleton RMSE由0.129668降至0.126982，平均spot JSD由0.426390降至0.377208；singleton AUPRC由0.239072升至0.334900，AUROC由0.662351升至0.719828（图\ref{fig:seqfish}）。矩阵RMSE、singleton RMSE、AUPRC和AUROC在5个FOV中的4个改善，平均spot JSD在5/5个FOV中改善。一个留出视野在主要稀有细胞指标上未获益，提示方法效应仍受视野特异标记证据和参考覆盖的作用。
+
+\begin{figure*}[!tb]
+\centering
+\figmaybe[width=0.94\textwidth]{Figure3_seqFISHplus_draft.pdf}
+\caption{严格留出空间视野的seqFISH+验证。上方比较各FOV的singleton AUPRC，下方展示代表性FOV4--L16的真实分布、Tangram预测和CARR-lite V2预测；图内英文沿用论文英文版。}
+\label{fig:seqfish}
+\end{figure*}
+\FloatBarrier
+
+\begin{table*}[!tb]
+\caption{CARR-lite V2相对于Tangram的主要结果。}
+\label{tab:main-results}
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+验证设置 & 指标 & Tangram & CARR-lite V2 & 相对变化 \\
+\midrule
+半模拟压力测试 & Rare-positive RMSE & 0.035965 & 0.016277 & $-54.74\%$ \\
+半模拟压力测试 & Balanced AUPRC & 0.552611 & 0.572174 & $+3.54\%$ \\
+半模拟压力测试 & Recall@10\% FPR & 0.145940 & 0.166952 & $+14.40\%$ \\
+seqFISH+留出FOV & 矩阵RMSE & 0.098884 & 0.094372 & $-4.56\%$ \\
+seqFISH+留出FOV & Singleton RMSE & 0.129668 & 0.126982 & $-2.07\%$ \\
+seqFISH+留出FOV & Singleton AUPRC & 0.239072 & 0.334900 & $+40.08\%$ \\
+seqFISH+留出FOV & Singleton AUROC & 0.662351 & 0.719828 & $+8.68\%$ \\
+seqFISH+留出FOV & 平均spot JSD & 0.426390 & 0.377208 & $-11.53\%$ \\
+\bottomrule
+\end{tabular}
+\end{table*}
+\FloatBarrier
+
+\subsection{消融与参数敏感性}
+
+只保留残差回归的abundance-only模型虽然使整体矩阵RMSE降低1.00\%，却使singleton RMSE相对于Tangram恶化5.62\%，且没有一个留出FOV在该指标上改善。加入存在概率和条件阳性丰度后，$a=0.50$模型逆转了这一缺陷，支持三分支分解的必要性。随着门控权重由0.25增至0.75，矩阵RMSE和singleton RMSE持续降低；但singleton AUPRC在$a=0.50$达到最高值0.334900，在$a=0.75$略降至0.331504。因此，预先固定的$a=0.50$被保留为主模型。
+
+\section{讨论}
+
+\subsection{方法学价值}
+
+CARR-lite V2针对的不是通常的表达重构，而是大量零值和高度类别不平衡下的稀有成分恢复。其关键改进在于把单一丰度回归问题拆分为三个统计性质不同的子问题：基础估计需要修正多少、候选类型是否存在，以及存在时丰度是多少。这种分解在保留丰度数值信息的同时，利用存在概率抑制阴性记录，并用阳性条件模型防止低流行率稀释阳性丰度。
+
+第二个方法学特点是混淆感知。低丰度预测可能来自真实缺失，也可能来自相近细胞类型之间的质量错配。将目标与高相似参考类型的局部比例、标记差异和残差方向结合，使模型不再依赖单一阈值。组成投影进一步把修正限制在合法组成空间内，减少独立修正各细胞类型后出现负值或总和不等于1的问题。
+
+\subsection{与现有方法的关系}
+
+CARR-lite V2是一种监督式增强模块，而不是从头估计完整丰度矩阵的通用反卷积引擎。Tangram负责跨模态表达对齐，CARR-lite V2针对其残差结构学习稀有细胞修正。与RCTD、SPOTlight、cell2location和CARD相比，该方法的差异不在于建立另一套完整生成模型，而在于显式优化稀有阳性的检测--定量组合目标。这种模块化设计易于接入已有流程，但本研究尚未证明同一校准器可直接迁移到其他基础反卷积方法。
+
+\subsection{局限性}
+
+本研究仍有四项主要限制。第一，增强模型需要带真值或可控伪混合物的监督训练数据，跨组织和跨平台迁移尚未验证。第二，真实数据验证来自单一seqFISH+小鼠皮层数据，仅包含5个FOV和70个聚合spot。第三，半模拟实验中的平均JSD轻微恶化，说明局部提高稀有类型可能改变完整组成分布。第四，个别FOV失败及较高的固定阈值假阳性率表明，输出分数不能直接视为跨数据集校准概率。实际应用仍需在独立数据中选择阈值，并评估参考覆盖和标记可分性。后续研究应纳入Visium、疾病组织、多实验室参考数据和不同基础反卷积器，并建立证据不足时拒绝修正的机制。
+
+\section{结论}
+
+CARR-lite V2通过残差修正、存在判别和阳性条件丰度的组合建模，解决了常规丰度回归难以同时处理稀有细胞检测与定量的问题。现有结果表明，该方法能够在基本保持整体组成精度的同时显著降低稀有阳性误差，并在未见空间视野中改善singleton检测和分布一致性。其合理定位是一种基于Tangram、面向稀有细胞的监督式空间反卷积增强方法；跨平台和跨基础模型泛化仍需独立验证。
+
+\section*{数据与代码可用性}
+
+seqFISH+数据来自公开研究\cite{eng2019seqfishplus}。本研究使用的分析程序、参数文件和结果表已在项目工作目录中整理；正式投稿前应补充公开仓库URL、软件版本固定文件和可复现实验说明。
+
+\begin{thebibliography}{8}
+\bibitem{cable2022rctd} Cable DM, Murray E, Zou LS, et al. Robust decomposition of cell type mixtures in spatial transcriptomics. \emph{Nature Biotechnology}. 2022;40:517--526. doi:10.1038/s41587-021-00830-w.
+\bibitem{elosua2021spotlight} Elosua-Bayes M, Nieto P, Mereu E, Gut I, Heyn H. SPOTlight: seeded NMF regression to deconvolute spatial transcriptomics spots with single-cell transcriptomes. \emph{Nucleic Acids Research}. 2021;49:e50. doi:10.1093/nar/gkab043.
+\bibitem{biancalani2021tangram} Biancalani T, Scalia G, Buffoni L, et al. Deep learning and alignment of spatially resolved single-cell transcriptomes with Tangram. \emph{Nature Methods}. 2021;18:1352--1362. doi:10.1038/s41592-021-01264-7.
+\bibitem{kleshchevnikov2022cell2location} Kleshchevnikov V, Shmatko A, Dann E, et al. Cell2location maps fine-grained cell types in spatial transcriptomics. \emph{Nature Biotechnology}. 2022;40:661--671. doi:10.1038/s41587-021-01139-4.
+\bibitem{ma2022card} Ma Y, Zhou X. Spatially informed cell-type deconvolution for spatial transcriptomics. \emph{Nature Biotechnology}. 2022;40:1349--1359. doi:10.1038/s41587-022-01273-7.
+\bibitem{li2023benchmark} Li H, Zhou J, Li Z, et al. A comprehensive benchmarking with practical guidelines for cellular deconvolution of spatial transcriptomics. \emph{Nature Communications}. 2023;14:1548. doi:10.1038/s41467-023-37168-7.
+\bibitem{sangaram2024spotless} Sang-aram C, Browaeys R, Seurinck R, Saeys Y. Spotless, a reproducible pipeline for benchmarking cell type deconvolution in spatial transcriptomics. \emph{eLife}. 2024;12:RP88431. doi:10.7554/eLife.88431.3.
+\bibitem{eng2019seqfishplus} Eng C-HL, Lawson M, Zhu Q, et al. Transcriptome-scale super-resolved imaging in tissues by RNA seqFISH+. \emph{Nature}. 2019;568:235--239. doi:10.1038/s41586-019-1049-y.
+\end{thebibliography}
+
+\end{document}
