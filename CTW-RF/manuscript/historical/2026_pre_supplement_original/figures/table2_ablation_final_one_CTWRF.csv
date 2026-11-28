@@ -1,0 +1,7 @@
+Strategy,Aggregated_RMSE,JSD
+CTW-RF,0.724,0.102
+Cell-type HardSelect,0.803,0.117
+Cell-type InvRMSE,0.857,0.126
+Best single baseline,0.906,0.125
+Global InvRMSE,0.994,0.142
+Simple average,1.089,0.16

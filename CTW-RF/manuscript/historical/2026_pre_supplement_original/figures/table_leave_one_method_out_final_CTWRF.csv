@@ -1,0 +1,9 @@
+Removed method,Delta_RMSE
+w/o RCTD,0.029
+w/o Tangram,0.026
+w/o cell2location,0.022
+w/o CellDART,0.004
+w/o CARD,0.002
+w/o SpaJoint,0.0016
+w/o SPOTlight,0.0002
+w/o SpaDAMA,-0.0004
