@@ -1,0 +1,29 @@
+# 论文精修状态
+
+更新：2026-12-07
+论文：空间转录组细胞组成解析与空间域识别的可靠性方法研究
+当前基准：V3.0（作者本地实际编译版）
+本地目录：C:\Users\Hisery\Desktop\extract\master_thesis_v3_20261208
+基准归档文件：master_thesis_v3_20261208.zip（待作者上传至仓库根目录；已在当前会话验证）
+SHA256：3eefc7b365d22bb081332879cc47a75b88b4c307121a167cedd2096eff61cd5c
+ZIP 134条目，完整性校验通过。main.pdf 与作者此前上传的 main(3).pdf 字节一致；main.log 记录74页，末次 main.out 未变化。图3.1、图4.1 中 out 样式冲突已改为 outputbox。未重新编译，基准编译成功来自作者实际日志。仍有字体替代及 Overfull hbox（第五章方法部分最大已观察到78.19832pt、附录亦有），待视觉验收。旧 COMPILE_WINDOWS.md 的 bibtex8 -8 在作者本机曾输出帮助；实际成功参数为 --8bit。
+
+## 输入与路径
+- 仓库根目录 master_thesis_v2_V3_materials.zip：历史V2材料，不作为当前修订底稿。
+- 两份参考 PDF：10046_2023331835_LW(1).pdf、10446_2023331798_LW(1).pdf，已存在于根目录。
+- THESIS_V3_LAYOUT_HANDOFF_20261205.md：V3格式与术语要求。
+- THESIS_EVIDENCE_INDEX_20261128.md、THESIS_REVISION_HANDOFF_20261129.md：实验与证据索引。第五章另查 st-clustering-research。
+- 基准工程 main.tex、qfnuthesis.sty、thesisinfo.tex、chapters/frontmatter_cover.tex；正文 chapters/；图 figures/；文献 refs/thesis.bib；support/FORMAT_SPEC.md、FORMAT_CHECKLIST.md、TERMINOLOGY_MAP.md、V3_PENDING_ITEMS.md、THESIS_EVIDENCE_MAP.md；support/skills/05_学术论文自然化润色_SKILL.md（与项目原版字节一致）。
+
+## 已完成
+- V3.0 基准 ZIP 内容与实际编译日志核对，未更改源文件。
+- 两份样稿拟合的版式重构、术语表、3张研究框架图已由 Claude 提供；作者已修复 TikZ 编译错误。
+- 本目录增量精修工作流与初始记录建立。
+
+## 当前待办
+- 将 V3.0 完整基准 ZIP 同步 GitHub；尚未同步，不能将旧V2 ZIP 视为 V3。
+- 第001轮：中文封面、英文封面，作者提供2–3张截图；对照样稿，核对字段和正式模板。尚未修改。
+- 后续：声明/授权书、摘要分页、目录、绪论、第二章、第三/四/五章、总结、文献与附录。注意第23页框架图留白、第64页孤行、表格对齐与长路径溢出（之前视觉审查的页码基于74页基准）。
+- 正式学校格式、封面字段、匿名要求、致谢、成果状态、CARR英文全称等按 support/V3_PENDING_ITEMS.md 核实。BUILD-01 现已实际编译，但其余检查不等于通过。科学疑点如 CARR 配置是否预先确定、AP/AUPRC 定义、JSD措辞保留待核查。
+- 不新增实验、不大规模重写，优先逐批作者验收。
+- 仓库当前公开；论文及参考材料访问与转载权限由作者负责，正式送审前复核隐私。
