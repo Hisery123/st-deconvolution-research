@@ -45,17 +45,18 @@
       "sha256": "b0637304e79eec9652b299f5b56b5078e04e0a4097fd51e4083b2dfe602df049"
     },
     "figures/ctwrf_framework.pdf": {
-      "status": "缺少最终矢量PDF，未验收，暂不能整合"
+      "bytes": 96941,
+      "sha256": "64551c52f0d438311ebbc1372afa37fb26830db7c2000b6e29823218b20a9e04",
+      "status": "已整合进Windows上传附件"
     }
   },
   "remaining": [
-    "CTW-RF最终矢量PDF及调用补丁",
-    "核对全部累计补丁及依赖",
-    "全局标题间距及目录/参考文献/章末分页",
-    "学校正式封面素材及匿名要求",
-    "真实编译与PDF验收"
+    "上传并核验Windows版ZIP",
+    "PowerPoint原生形状重绘图3.1、4.1、5.1",
+    "排版警告和全篇视觉验收",
+    "学校正式模板、匿名要求及既有科学待核实项"
   ],
-  "compiled": false,
+  "compiled": true,
   "v4_candidate": {
     "file": "master_thesis_v4_20261208.zip",
     "sha256": "ebceef88d92b5ba29c63744e96881de29271b3ea4cfbf30474fa9d370704cb99",
@@ -64,5 +65,17 @@
     "linux_smoke_pages": 73,
     "windows_compiled": false,
     "ctwrf": "原图保留，最终PDF缺失"
+  },
+  "v4_windows": {
+    "file": "master_thesis_v4_windows_20261208.zip",
+    "bytes": 6791276,
+    "sha256": "7e4e54092edcb2906b37ca4318062663ccb29fe8008c2ace7ad5a336dfe5a8a0",
+    "expected_git_blob_sha": "2bbdc5d4dbdad616d7af2845c64b85967853f42b",
+    "status": "附件已核验，远端二进制待作者上传",
+    "pages": 73,
+    "overfull_hbox": 9,
+    "undefined_citations_summary": false,
+    "undefined_references_summary": false,
+    "visual_final_acceptance": false
   }
 }
