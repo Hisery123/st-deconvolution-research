@@ -1,0 +1,4 @@
+# V4 候选工程整合验收记录（2026-12-08）
+原V3 ZIP SHA256 3eefc7b365d22bb081332879cc47a75b88b4c307121a167cedd2096eff61cd5c，与仓库Git blob a0e212744910ff61956d241dd95f5104686dbb27一致。素材ZIP已上传，其blob b941ce3341ab6d356507d2ac9eac806a82af55fa 与本地完全一致。按MERGE_MANIFEST白名单合并12个补丁，逐个核对Git blob SHA，另从原V3独立重放全部git apply --unidiff-zero --check及应用，所有章节与合并结果完全一致。原数据、refs及原图逐字节不变，章节label/cite/ref和绘图coordinates不变。校名校徽及图4.1、5.1实际文件已整合；图3.1最终ctwrf_framework.pdf仓库未找到，保留原TikZ，不以截图替代。
+交付文件 master_thesis_v4_20261208.zip，3286970字节，106个文件，SHA256 ebceef88d92b5ba29c63744e96881de29271b3ea4cfbf30474fa9d370704cb99。已生成并通过ZIP完整性检查，当前在ChatGPT会话交付，二进制尚未上传GitHub。原V3及补丁历史不动。V4内含V4_MERGE_REPORT.json及更新的FILE_MANIFEST_SHA256.csv；不携带V2备份及V3旧编译产物，Windows编译说明及build.ps1改用已在作者电脑验证的bibtex8 --8bit。
+Linux临时副本采用Fandol/Tinos/Arimo/Cousine替代字体，因BibTeX程序不可用，复用V3已有main.bbl（bib数据库未改），XeLaTeX成功生成73页，无未解析引用或引用变动警告，仍有7处Overfull hbox。实际预览中文封面校名校徽正常。交付工程保留Windows原字体，正式Windows编译、分页/目录/参考文献/图例/长路径检查尚待完成。正式学校模板及科学待核实项保持原状态。未声称正式定稿。

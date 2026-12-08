@@ -25,7 +25,7 @@
   "asset_bundle": {
     "file": "thesis_assets_20261208.zip",
     "sha256": "9cfe8213cca6189aa41e6e477fb2cc27e5baaf9bb1562f9bbc8df1fc53da971d",
-    "status": "本地生成，待作者上传二进制"
+    "status": "已上传；Git blob 与本地一致"
   },
   "assets": {
     "figures/cover/qfnu_name.png": {
@@ -55,5 +55,14 @@
     "学校正式封面素材及匿名要求",
     "真实编译与PDF验收"
   ],
-  "compiled": false
+  "compiled": false,
+  "v4_candidate": {
+    "file": "master_thesis_v4_20261208.zip",
+    "sha256": "ebceef88d92b5ba29c63744e96881de29271b3ea4cfbf30474fa9d370704cb99",
+    "status": "已在会话生成并交付；二进制尚未上传GitHub",
+    "patch_replay": "12/12 passed",
+    "linux_smoke_pages": 73,
+    "windows_compiled": false,
+    "ctwrf": "原图保留，最终PDF缺失"
+  }
 }
