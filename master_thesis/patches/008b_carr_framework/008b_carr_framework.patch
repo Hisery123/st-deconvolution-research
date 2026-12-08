@@ -1,0 +1,13 @@
+--- a/chapters/ch4_carr.tex
++++ b/chapters/ch4_carr.tex
+@@ -20,8 +20,8 @@
+ 
+ \begin{figure}[htbp]
+ \centering
+-\input{figures/tikz/fig4_carrlite_framework}
+-\caption{CARR-lite方法框架}
++\includegraphics[width=\linewidth]{figures/carrlite_framework.pdf}
++\caption{CARR-lite方法框架（局部比例调整以指定少数目标类型为例，矩阵及比例均为示意）}
+ \label{fig:carr-framework}
+ \end{figure}
+ 
