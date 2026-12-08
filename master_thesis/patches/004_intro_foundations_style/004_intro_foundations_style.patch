@@ -1,0 +1,15 @@
+--- a/chapters/ch1_introduction.tex
++++ b/chapters/ch1_introduction.tex
+@@ -51,1 +51,1 @@
+-（3）针对空间域识别评价条件单一的问题，以CellCharter为研究对象，分析邻域聚合尺度、聚类数及评价指标对空间聚类结果的影响。该部分是对已有方法的评价研究，不提出新的聚类算法。在3名供体的12张DLPFC切片上比较0--4阶邻域聚合及等维邻域组合，设置参考类别数、固定聚类数网格与无标签稳定性选择三类聚类数条件，并以严格与容差两类空间边界指标补充整体一致性评价；此外，在6名患者的乳腺癌数据上重复同一分析流程。结果表明，邻域信息带来的ARI提升主要来自第一阶邻域；聚类数设置对ARI的影响大于15维之后的邻域尺度差异，参考类别数也并非ARI最高的聚类数；随邻域加深，容差边界F1上升而严格边界F1下降，这一差异主要与预测边界碎片化程度的变化有关。
++（3）针对空间域识别评价条件单一的问题，基于已有的空间聚类方法CellCharter开展评价研究，分析邻域聚合尺度、聚类数及评价指标对空间聚类结果的影响。在3名供体的12张DLPFC切片上比较0--4阶邻域聚合及等维邻域组合，设置参考类别数、固定聚类数网格与无标签稳定性选择三类聚类数条件，并以严格与容差两类空间边界指标补充整体一致性评价；此外，在6名患者的乳腺癌数据上重复同一分析流程。结果表明，邻域信息带来的ARI提升主要来自第一阶邻域；聚类数设置对ARI的影响大于15维之后的邻域尺度差异，参考类别数也并非ARI最高的聚类数；随邻域加深，容差边界F1上升而严格边界F1下降，这一差异主要与预测边界碎片化程度的变化有关。
+--- a/chapters/ch2_foundations.tex
++++ b/chapters/ch2_foundations.tex
+@@ -57,1 +57,1 @@
+-\begin{tabularx}{\linewidth}{p{2.6cm}Xp{2.3cm}p{1.7cm}}
++\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{1.8cm}}
+@@ -64,2 +64,2 @@
+-DLPFC Visium\cite{maynard2021} & 12张切片，含皮层分层与白质人工注释 & 第3章应用实验；第5章主要数据 & 3名供体\\
+-乳腺癌Visium\cite{wu2021,wu2021zenodo} & 6例样本，含病理区域注释 & 第5章外部数据 & 6名患者\\
++DLPFC \mbox{Visium}\cite{maynard2021} & 12张切片，含皮层分层与白质人工注释 & 第3章应用实验；第5章主要数据 & 3名供体\\
++乳腺癌\mbox{Visium}\cite{wu2021,wu2021zenodo} & 6例样本，含病理区域注释 & 第5章外部数据 & 6名患者\\
