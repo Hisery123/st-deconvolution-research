@@ -35,3 +35,5 @@
 009_carr_results_style：继承008、008b，ch4图4.3图注、图4.4显示参数和小结措辞；数据不变，未编译。
 
 010_cellcharter_methods_style：基于原V3 ch5_cellcharter及ch5_part_methods，五行最小修改；零上下文diff需核对哈希并用git apply --unidiff-zero，已在原稿副本检查应用。图5.1后续替换须继承本轮修订，尚未编译。
+
+011_cellcharter_results_style：继承010，三份ch5文件四处局部文字修改，原数据不变；按顺序核对原文后应用，未编译。最终检查原第64页孤行是否消除。
