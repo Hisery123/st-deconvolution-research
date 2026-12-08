@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-08",
+  "baseline": {
+    "file": "master_thesis_v3_20261208.zip",
+    "sha256": "3eefc7b365d22bb081332879cc47a75b88b4c307121a167cedd2096eff61cd5c"
+  },
+  "patches": [
+    "patches/001_frontmatter_cover/001_frontmatter_cover.patch",
+    "patches/002b_abstract_style/002b_abstract_style.patch",
+    "patches/003_intro_style/003_intro_style.patch",
+    "patches/004_intro_foundations_style/004_intro_foundations_style.patch",
+    "patches/006_ctwrf_results_style/006_ctwrf_results_style.patch",
+    "patches/007_ctwrf_conclusion_style/007_ctwrf_conclusion_style.patch",
+    "patches/008_carr_methods_style/008_carr_methods_style.patch",
+    "patches/008b_carr_framework/008b_carr_framework.patch",
+    "patches/009_carr_results_style/009_carr_results_style.patch",
+    "patches/010_cellcharter_methods_style/010_cellcharter_methods_style.patch",
+    "patches/011_cellcharter_results_style/011_cellcharter_results_style.patch",
+    "patches/012_final_review/012_final_review.patch"
+  ],
+  "exclude": [
+    "002_abstract",
+    "003_introduction"
+  ],
+  "asset_bundle": {
+    "file": "thesis_assets_20261208.zip",
+    "sha256": "9cfe8213cca6189aa41e6e477fb2cc27e5baaf9bb1562f9bbc8df1fc53da971d",
+    "status": "本地生成，待作者上传二进制"
+  },
+  "assets": {
+    "figures/cover/qfnu_name.png": {
+      "bytes": 344419,
+      "sha256": "931943040fb040dd84b77feda822be7e154a73dfba51effc7471567cc97abbe7"
+    },
+    "figures/cover/qfnu_emblem.png": {
+      "bytes": 773223,
+      "sha256": "c8a2ba70538d0b54502190d94a9339ce3bd315685d6305de57b8055f909123d5"
+    },
+    "figures/carrlite_framework.pdf": {
+      "bytes": 70314,
+      "sha256": "83144b9237ebe94bcd05af8d4fac7e2a25a90a3b23dacba012189968e9217a63"
+    },
+    "figures/cellcharter_design.pdf": {
+      "bytes": 57880,
+      "sha256": "b0637304e79eec9652b299f5b56b5078e04e0a4097fd51e4083b2dfe602df049"
+    },
+    "figures/ctwrf_framework.pdf": {
+      "status": "缺少最终矢量PDF，未验收，暂不能整合"
+    }
+  },
+  "remaining": [
+    "CTW-RF最终矢量PDF及调用补丁",
+    "核对全部累计补丁及依赖",
+    "全局标题间距及目录/参考文献/章末分页",
+    "学校正式封面素材及匿名要求",
+    "真实编译与PDF验收"
+  ],
+  "compiled": false
+}

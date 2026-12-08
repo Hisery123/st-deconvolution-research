@@ -1,0 +1,20 @@
+--- a/chapters/ch5_part_methods.tex
++++ b/chapters/ch5_part_methods.tex
+@@ -11,6 +11,6 @@
+ \begin{figure}[htbp]
+ \centering
+-\input{figures/tikz/fig5_cellcharter_design}
+-\caption{CellCharter评价设计示意：邻域阶数、特征配置、聚类数条件与评价指标}
++\includegraphics[width=\linewidth]{figures/cellcharter_design.pdf}
++\caption{CellCharter评价设计示意：邻域阶数、特征配置、聚类数条件与评价指标（空间域及边界为示意）}
+ \label{fig:cc-design}
+ \end{figure}
+--- a/chapters/ch6_conclusion.tex
++++ b/chapters/ch6_conclusion.tex
+@@ -20,5 +20,5 @@
+ \label{tab:conc-tradeoff}
+ \small
+-\begin{tabularx}{\linewidth}{p{2.4cm}XX}
++\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+ \toprule
+ 研究 & 表现较好的方面 & 表现不一致或较差的方面\\

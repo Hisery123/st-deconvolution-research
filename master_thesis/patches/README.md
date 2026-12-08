@@ -37,3 +37,5 @@
 010_cellcharter_methods_style：基于原V3 ch5_cellcharter及ch5_part_methods，五行最小修改；零上下文diff需核对哈希并用git apply --unidiff-zero，已在原稿副本检查应用。图5.1后续替换须继承本轮修订，尚未编译。
 
 011_cellcharter_results_style：继承010，三份ch5文件四处局部文字修改，原数据不变；按顺序核对原文后应用，未编译。最终检查原第64页孤行是否消除。
+
+012_final_review：继承010、011，替换图5.1调用/图注，调整表6.1对齐。最终合并只使用 [MERGE_MANIFEST.json](../final_integration_20261208/MERGE_MANIFEST.json) 白名单；图3.1最终PDF及调用补丁尚缺，未编译。
