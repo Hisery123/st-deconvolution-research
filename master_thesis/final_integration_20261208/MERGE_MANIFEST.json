@@ -77,5 +77,11 @@
     "undefined_citations_summary": false,
     "undefined_references_summary": false,
     "visual_final_acceptance": false
+  },
+  "v4_source_archive": {
+    "file": "master_thesis_v4_final_20261208.zip",
+    "bytes": 3380122,
+    "git_blob_sha": "770c613b47ab18704e91924f5ee3813375bd3052",
+    "status": "作者已上传，远端Git blob与本地原始V4源码ZIP一致；不同于含Windows编译产物的6791276字节附件"
   }
 }
