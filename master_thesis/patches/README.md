@@ -33,3 +33,5 @@
 008b_carr_framework：继承008，替换图4.1调用及图注，依赖 figures/carrlite_framework.pdf（已收到、未上传GitHub），最终须补齐，未编译。
 
 009_carr_results_style：继承008、008b，ch4图4.3图注、图4.4显示参数和小结措辞；数据不变，未编译。
+
+010_cellcharter_methods_style：基于原V3 ch5_cellcharter及ch5_part_methods，五行最小修改；零上下文diff需核对哈希并用git apply --unidiff-zero，已在原稿副本检查应用。图5.1后续替换须继承本轮修订，尚未编译。
