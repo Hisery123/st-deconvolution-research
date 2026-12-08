@@ -1,0 +1,24 @@
+--- a/chapters/ch4_carr.tex
++++ b/chapters/ch4_carr.tex
+@@ -160,3 +160,3 @@
+ \includegraphics[width=0.92\linewidth]{figures/carr_full/fig4_carr_13base_auprc_delta.pdf}
+-\caption{按基础条件划分的交叉验证中13个基础条件的平衡AUPRC变化（门控（0.30）减去原始预测）：(a)RCTD；(b)CARD。每个柱为4档测序深度的平均值，绿色表示提高，红色表示下降}
++\caption{按基础条件划分的交叉验证中13个基础条件的平衡AUPRC变化（门控（0.30）减去原始预测）：(a)RCTD；(b)CARD。每个柱为4档测序深度的平均值，绿色表示提高，红色表示下降。两个子图的纵轴范围不同}
+ \label{fig:carr-13base-auprc}
+@@ -315,4 +315,4 @@
+   tick label style={font=\scriptsize}, label style={font=\small}, enlarge x limits=0.15]
+-\nextgroupplot[ylabel={位点平均JSD（越低越好）},ymin=0.25,ymax=0.34,
+-  legend style={font=\scriptsize,at={(1.12,1.04)},anchor=south,legend columns=3,draw=none}]
++\nextgroupplot[ylabel={位点平均JSD（越低越好）},ymin=0,ymax=0.35,ytick={0,0.1,0.2,0.3},
++  legend style={font=\footnotesize,at={(1.12,1.04)},anchor=south,legend columns=3,draw=none}]
+ \addplot[fill=thesisgray!60,draw=thesisgray] coordinates {(1,0.3024)(2,0.3225)(3,0.3078)(4,0.2981)(5,0.2964)};
+@@ -321,3 +321,3 @@
+ \legend{Tangram,仅丰度校准,门控（0.50）}
+-\nextgroupplot[ylabel={检测AUPRC（越高越好）},ymin=0.30,ymax=0.54]
++\nextgroupplot[ylabel={检测AUPRC（越高越好）},ymin=0,ymax=0.55,ytick={0,0.1,0.2,0.3,0.4,0.5}]
+ \addplot[fill=thesisgray!60,draw=thesisgray] coordinates {(1,0.3793)(2,0.3869)(3,0.4127)(4,0.3575)(5,0.3862)};
+@@ -352,3 +352,3 @@
+ 
+-在按基础条件划分的半模拟交叉验证中，RCTD和CARD的目标RMSE分别降低46.5\%与15.7\%，全部13个基础条件的误差变化方向一致，矩阵RMSE变化很小；这一降幅主要来自丰度修正分支。平衡AUPRC在RCTD和CARD中分别于10个和9个基础条件中提高；在按条件类别划分的验证中，CARD的检测性能有所下降。与常规校准方法相比，CARR-lite的改善幅度有限，并受基础解卷积方法及评价指标的影响。
++在按基础条件划分的半模拟交叉验证中，RCTD和CARD的目标RMSE分别降低46.5\%与15.7\%，13个基础条件下的目标RMSE均有所降低，矩阵RMSE变化很小；这一降幅主要来自丰度修正分支。平衡AUPRC在RCTD和CARD中分别于10个和9个基础条件中提高；在按条件类别划分的验证中，CARD的检测性能有所下降。与常规校准方法相比，CARR-lite的改善幅度有限，并受基础解卷积方法及评价指标的影响。
+ 
