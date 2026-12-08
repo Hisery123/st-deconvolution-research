@@ -1,0 +1,19 @@
+--- a/chapters/ch5_cellcharter.tex
++++ b/chapters/ch5_cellcharter.tex
+@@ -13 +13 @@
+-本章以CellCharter的邻域聚合与聚类流程为研究对象，从四个方面分析其性能评价结果的适用条件：邻域聚合的深度与组成对空间域划分的影响及其在切片和供体之间的一致性；参考类别数、固定聚类数网格和无标签稳定性选择三种聚类数条件对邻域尺度比较的影响；整体一致性指标与空间边界指标给出的尺度排序及其差异来源；CellCharter与其他空间聚类方法的比较，以及同一流程在乳腺癌患者数据上的表现。本章不提出新的聚类算法。
++本章以CellCharter的邻域聚合与聚类流程为研究对象，从四个方面开展性能评价：邻域聚合的深度与组成对空间域划分的影响及其在切片和供体之间的一致性；参考类别数、固定聚类数网格和无标签稳定性选择三种聚类数条件对邻域尺度比较的影响；整体一致性指标与空间边界指标给出的尺度排序及其差异来源；CellCharter与其他空间聚类方法的比较，以及同一流程在乳腺癌患者数据上的表现。本章不提出新的聚类算法。
+--- a/chapters/ch5_part_methods.tex
++++ b/chapters/ch5_part_methods.tex
+@@ -23 +23 @@
+-\begin{tabularx}{\linewidth}{p{2.2cm}XXp{2.1cm}}
++\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.1cm}}
+@@ -63 +63 @@
+-\begin{tabularx}{\linewidth}{p{2.4cm}XX}
++\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+@@ -77 +77 @@
+-（5）组合B的来源。等维组合B（$[L_0,L_1,L_4]$）是在方法开发阶段提出的：在开发切片151507上，单个GMM种子下B的ARI比A高0.047。151507与151508均为开发阶段分析过的切片，之后纳入全部12张切片的评价，因此B与A的比较存在提名切片带来的选择偏倚。结果中同时报告预先设定的12张切片汇总和排除这两张切片后的敏感性汇总。
++（5）组合B的来源。等维组合B（$[L_0,L_1,L_4]$）是在方法开发阶段提出的：在开发切片151507上，单个GMM种子下B的ARI比A高0.047。151507与151508均为开发阶段分析过的切片，之后纳入全部12张切片的评价，因此B与A的比较存在开发切片纳入评价带来的选择偏倚。结果中同时报告预先设定的12张切片汇总和排除这两张切片后的敏感性汇总。
+@@ -115 +115 @@
+-  \item BayesSpace：使用原始计数和阵列坐标，2000个高变基因、15个主成分，经原生\texttt{spatialPreprocess}与\texttt{spatialCluster}聚类；MCMC共10000次迭代，前1000次为预烧期，\texttt{model=t}，\texttt{init.method=mclust}\cite{zhao2021}。
++  \item BayesSpace：使用原始计数和阵列坐标，2000个高变基因、15个主成分，经原生函数\allowbreak\texttt{spatialPreprocess}与\allowbreak\texttt{spatialCluster}聚类；MCMC共10000次迭代，前1000次为预烧期，\texttt{model=t}，\texttt{init.method=mclust}\cite{zhao2021}。
