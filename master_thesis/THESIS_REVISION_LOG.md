@@ -5,9 +5,11 @@
 | ID | 日期 | 范围 | 本地状态 | GitHub状态 | 记录 |
 |---|---|---|---|---|---|
 | 000 | 2026-12-07 | 基准确认、既有TikZ修复核查 | 已编译74页，仍有排版警告 | 管理记录与基准ZIP均已同步，哈希核验通过 | [000_基准版本确认](revisions/000_基准版本确认.md) |
-| 001 | 待开始 | 中英文封面 | 未修改 | 未同步 | 待建立 |
+| 001 | 2026-12-08 | 中英文封面与声明 | 待本地应用、编译、验收 | TeX及补丁提案已归档，图片待同步 | [001_封面修改](revisions/001_封面修改.md) |
 
 最新进度见 [THESIS_PROJECT_STATE.md](THESIS_PROJECT_STATE.md)，工作规则见 [THESIS_REVISION_SKILL.md](THESIS_REVISION_SKILL.md)。
 
 ## V3.0 远端同步验收（2026-12-07）
 仓库 main 根目录 `master_thesis_v3_20261208.zip`，大小 6448440 字节；远端 Git blob SHA `a0e212744910ff61956d241dd95f5104686dbb27` 与本地计算完全一致，本地 SHA256 `3eefc7b365d22bb081332879cc47a75b88b4c307121a167cedd2096eff61cd5c`。基准同步完成，下一步为第001轮中英文封面；尚未修改任何新的 TeX 文件。
+
+补丁及完整替换文件统一归档：[patches/](patches/README.md)。第001轮尚未验收。
