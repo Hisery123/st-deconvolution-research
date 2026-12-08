@@ -1,0 +1,18 @@
+--- a/chapters/ch3_ctwrf.tex
++++ b/chapters/ch3_ctwrf.tex
+@@ -131,10 +131,10 @@
+ \begin{axis}[
+   ybar, bar width=5pt, width=0.95\linewidth, height=6.2cm,
+-  ylabel={测试集JSD}, ymin=0.12, ymax=0.25,
++  ylabel={测试集JSD}, ymin=0, ymax=0.25,
+   xtick={1,2,3,4,5,6},
+-  xticklabels={均衡/双方法,均衡/四方法,均衡/六方法,自然/双方法,自然/四方法,自然/六方法},
+-  x tick label style={font=\scriptsize,rotate=20,anchor=north east},
+-  y tick label style={font=\scriptsize,/pgf/number format/fixed,/pgf/number format/precision=2},
+-  legend style={font=\scriptsize,at={(0.5,1.02)},anchor=south,legend columns=4,draw=none},
++  xticklabels={{均衡\\双方法},{均衡\\四方法},{均衡\\六方法},{自然\\双方法},{自然\\四方法},{自然\\六方法}},
++  x tick label style={font=\footnotesize,align=center},
++  y tick label style={font=\footnotesize,/pgf/number format/fixed,/pgf/number format/precision=2},
++  legend style={font=\footnotesize,at={(0.5,1.02)},anchor=south,legend columns=2,draw=none},
+   ymajorgrids, grid style={gray!20}, axis line style={gray!60}, enlarge x limits=0.08]
+ \addplot[fill=thesisred,draw=thesisred!70!black] coordinates {(1,0.2251)(2,0.2110)(3,0.2135)(4,0.1787)(5,0.1501)(6,0.1397)};
