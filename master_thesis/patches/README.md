@@ -29,3 +29,5 @@
 
 008_carr_methods_style：ch4两处最小措辞修改，直接基于原V3 ch4，后续同章修改须继承；未编译。图4.1待单独整合。
 
+
+008b_carr_framework：继承008，替换图4.1调用及图注，依赖 figures/carrlite_framework.pdf（已收到、未上传GitHub），最终须补齐，未编译。
