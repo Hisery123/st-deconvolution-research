@@ -1,0 +1,94 @@
+% 中英文封面、独创性声明与使用授权书（格式依据 support/FORMAT_SPEC.md §4）
+% 校名书法字与校徽不从样稿复制：将学校提供的图片放入 figures/cover/qfnu_name.png 与 figures/cover/qfnu_emblem.png 后自动使用。
+
+% ---------------- 中文封面 ----------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begingroup
+\zihao{4}\songti
+\noindent\hspace*{56bp}\coverline{3em}{\thesiscohort}\,届专业学位硕士研究生学位论文\par
+\vspace{4bp}
+\noindent\hspace*{56bp}\begin{tabular}{@{}l@{}l@{\hspace{3.3em}}l@{}l@{}}
+分类号：& \coverline{8.5em}{\thesisclassno} & 学校代码：& \coverline{5em}{\thesisschoolcode}\\[4bp]
+密\hspace{1em}级：& \coverline{8.5em}{\thesissecret} & 学\hspace{2em}号：& \coverline{5em}{\ifblindreview\else\thesisstudentid\fi}\\
+\end{tabular}\par
+\endgroup
+\vspace{1.8cm}
+\begin{center}
+\IfFileExists{figures/cover/qfnu_name.png}%
+  {\includegraphics[width=6.2cm]{figures/cover/qfnu_name.png}}%
+  {{\zihao{1}\kaishu 曲阜师范大学}}\par
+\vspace{0.6cm}
+{\fontsize{24bp}{32bp}\selectfont\heiti\bfseries 硕\hspace{0.5em}士\hspace{0.5em}学\hspace{0.5em}位\hspace{0.5em}论\hspace{0.5em}文\par}
+\vspace{0.85cm}
+\IfFileExists{figures/cover/qfnu_emblem.png}%
+  {\includegraphics[width=3.0cm,height=3.0cm,keepaspectratio]{figures/cover/qfnu_emblem.png}}%
+  {\rule{0pt}{3.0cm}}\par
+\vspace{1.6cm}
+{\fontsize{24bp}{32bp}\selectfont\heiti\bfseries \thesistitlecover\par}
+\vspace{1.45cm}
+{\zihao{4}\songti
+\begin{tabular}{@{}r@{}l@{}}
+\makebox[7em][s]{论\hfil 文\hfil 作\hfil 者}：& \makebox[11.5em][c]{\ifblindreview\else\thesisauthor\fi}\\[12bp]
+\makebox[7em][s]{指\hfil 导\hfil 教\hfil 师}：& \makebox[11.5em][c]{\ifblindreview\else\thesissupervisor\fi}\\[12bp]
+\makebox[7em][s]{培\hfil 养\hfil 单\hfil 位}：& \makebox[11.5em][c]{\thesisschool}\\[12bp]
+\makebox[7em][l]{专业学位类别}：& \makebox[11.5em][c]{\thesisdegreecategory}\\[12bp]
+\makebox[7em][l]{\thesisdegreefieldlabel}：& \makebox[11.5em][c]{\thesisdegreefield}\\[12bp]
+\makebox[7em][s]{完\hfil 成\hfil 时\hfil 间}：& \makebox[11.5em][c]{\thesisdate}\\
+\end{tabular}\par}
+\end{center}
+\end{titlepage}
+
+% ---------------- 英文封面 ----------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.95cm}
+{\fontsize{22bp}{28bp}\selectfont Qufu Normal University\par}
+\vspace{1.25cm}
+{\fontsize{18bp}{24bp}\selectfont Master's thesis\par}
+\vspace{2.2cm}
+{\fontsize{24bp}{31bp}\selectfont\bfseries \thesistitleen\par}
+\vspace{3.4cm}
+{\fontsize{14bp}{22bp}\selectfont\bfseries
+\begin{tabular}{@{}>{\centering\arraybackslash}p{6.8cm}@{\hspace{0.1cm}}>{\centering\arraybackslash}p{6.8cm}@{}}
+Candidate: & \ifblindreview\else\thesisauthoren\fi\\[6bp]
+Supervisor: & \ifblindreview\else\thesissupervisoren\fi\\[6bp]
+Department/School: & \parbox[t]{4.8cm}{\centering\thesisschoolen}\\[6bp]
+Professional Degree Category: & \thesisdegreecategoryen\\[6bp]
+Professional Degree Field: & \thesisdegreefielden\\[6bp]
+Completion Date: & \thesisdateen\\
+\end{tabular}\par}
+\end{center}
+\end{titlepage}
+
+% ---------------- 独创性声明与使用授权书（盲审版不排印） ----------------
+\ifblindreview\else
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace*{-1.0cm}
+\begin{center}
+{\fontsize{18bp}{26bp}\selectfont\songti\bfseries 曲阜师范大学研究生学位论文独创性声明\par}
+\vspace{6bp}
+{\zihao{4}（根据学位论文类型相应地在“□”划“√”）\par}
+\end{center}
+\vspace{4bp}
+{\linespread{1}\fontsize{14bp}{28bp}\selectfont\setlength{\parindent}{2em}
+\noindent\hspace*{2em}本人郑重声明：此处所提交的博士\qfnubox/硕士\qfnuchecked 论文《\CJKunderline{\thesistitle}》，是本人在导师指导下，在曲阜师范大学攻读博士\qfnubox/硕士\qfnuchecked 学位期间独立进行研究工作所取得的成果。论文中除注明部分外不包含他人已经发表或撰写的研究成果。对本文的研究工作做出重要贡献的个人和集体，均已在文中以明确的方式注明。本声明的法律结果将完全由本人承担。\par
+\vspace{0.6cm}
+\noindent 作者签名：\hspace{14em}日期：\par}
+\vspace{0.9cm}
+\begin{center}
+{\fontsize{18bp}{26bp}\selectfont\songti\bfseries 曲阜师范大学研究生学位论文使用授权书\par}
+\vspace{6bp}
+{\zihao{4}（根据学位论文类型相应地在“□”划“√”）\par}
+\end{center}
+\vspace{4bp}
+{\linespread{1}\fontsize{14bp}{28bp}\selectfont\setlength{\parindent}{2em}
+\noindent\hspace*{2em}《\CJKunderline{\thesistitle}》系本人在曲阜师范大学攻读博士\qfnubox/硕士\qfnuchecked 学位期间，在导师指导下完成的博士\qfnubox/硕士\qfnuchecked 学位论文。本论文的研究成果归曲阜师范大学所有，本论文的研究内容不得以其他单位的名义发表。本人完全了解曲阜师范大学关于保存、使用学位论文的规定，同意学校保留并向有关部门送交论文的复印件和电子版本，允许论文被查阅和借阅。本人授权曲阜师范大学，可以采用影印或其他复制手段保存论文，可以公开发表论文的全部或部分内容。\par
+\vspace{0.6cm}
+\noindent 作者签名：\hspace{14em}日期：\par
+\vspace{6bp}
+\noindent 导师签名：\hspace{14em}日期：\par}
+\end{titlepage}
+\fi
