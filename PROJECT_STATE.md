@@ -1,3 +1,11 @@
+# 2026-12-16 新研究起步检查点
+
+- 当前行动：依共享科研规范 v1.5.1，先按 [Spotless 官方 Quickstart](https://github.com/saeyslab/spotless-benchmark) 下载并运行原版单方法示例。保留官方数据、代码、参数与评价流程，不自行重建 Benchmark。尚未收到本地 clone 或运行日志。
+- 备选研究问题：面向个人电脑和 Visium HD 等大规模空间数据的高效反卷积。在精度接近成熟基线（例如 RCTD 或 cell2location）的条件下，探索约两倍运行速度或约一半内存占用的可行性。仅为待探索目标，非已验证性能或已确定创新点；暂不启动专门实验，不改变当前 Spotless 起步任务。
+- 先积累真实官方运行结果，再决定具体优化路线。CTW-RF、CARR-lite 和此前空间聚类实验历史不变。
+
+---
+
 ## 2026-12-08 日终最新检查点
 V4 Windows编译73页，三张框架图齐全；最新完整附件已核验，ZIP待网页上传。明天仅优先用Codex/PPT原生形状重绘三图并验收，保留现有V4。详情见 [日终交接](master_thesis/final_integration_20261208/DAY_END_HANDOFF.md)。以下旧实验/编译状态不得覆盖本检查点。
 
