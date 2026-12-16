@@ -1,3 +1,15 @@
+# 2026-12-17 凌晨最新检查点｜Spotless A4通过开发门槛，今日停止
+
+**接手先读 [完整科研日记与接续命令](RESEARCH_JOURNAL/2026-12-17_spotless_A4_checkpoint.md)、[共享科研Skill v2.0](RESEARCH_SKILL_V2.0.md)。** 用户决定今天存档、明天再做。下方12-16待下载、待Quickstart等旧状态已被本检查点覆盖，不重跑。已有CTW-RF/CARR-lite及论文历史不变。
+
+- [USER_WINDOWS_COMPLETED] 官方Zenodo v7已下载、MD5核验、解压；Quickstart四法完成；正式开发样本 silver_standard_1-1/brain_cortex_artificial_uniform_distinct_rep1，5162参考细胞、17538基因、18类。三正式原版基线及六候选/对照（A1、A2、A3a、A3a_sub、A3b、A4）共9组指标已回传。完整12字段见日记。
+- [RESULT] JSD/RMSE：NNLS .133245/.057329；MuSiC .103424/.043854；RCTD .037965/.031798；A1 .134198/.058384；A2 .180054/.068111；A3a .136592/.060627；A3a_sub .137714/.061922；A3b .136249/.060789；**A4 .056469/.036441**。A4为RCTD校正参考谱+2229回归基因+NNLS初始化后5次Poisson型加权NNLS（sw=1/sqrt(max(mu,1))）。比原NNLS JSD低57.62%、RMSE低36.44%，通过预设JSD≤.126583及RMSE≤.057329探索门槛。比RCTD仍差。归一化、单独筛选与校正未改善A0主指标，负结果完整保留。
+- [RESOURCE] MuSiC首次exit137、扩容WSL后原参数成功；WSL新上限12GB/8GB swap（free显示11GiB/8GiB）。基线任务realtime NNLS63s/RCTD654s/MuSiC354s，peak_rss 6.3/6.0/10.5GB；资源配置不同，A4未测效率，不宣称加速。原始本地脚本、预测、指标、trace仍在 D:\paper\spotless-benchmark；远端归档是回传日志转录与代码机制，不是原文件同步。
+- [DECISION] S4定向确认，不再盲目增模块；**明天首步 A4_simple（PLANNED，未执行）**：在原版NNLS全基因与原谱上只加相同五轮加权，命令见日记第6节，随后官方metrics.R评价。若有信号再查最近邻方法、完整端到端资源、其他开发场景和冻结独立验证。不将单个开发样本当独立验证，不声称原创性或速度优势。
+- [ENV] Windows由用户手动操作，WSL /mnt/d/paper/spotless-benchmark，Docker数据已迁D盘，Nextflow固定24.10.9。现有容器csangara/sp_nnls、sp_rctd、sp_eval，spacexr 2.2.1。无需安装新平台。
+
+---
+
 # 2026-12-16 新研究起步检查点
 
 - 当前行动：依共享科研规范 v1.5.1，先按 [Spotless 官方 Quickstart](https://github.com/saeyslab/spotless-benchmark) 下载并运行原版单方法示例。保留官方数据、代码、参数与评价流程，不自行重建 Benchmark。尚未收到本地 clone 或运行日志。
