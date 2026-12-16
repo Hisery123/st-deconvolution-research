@@ -1,3 +1,7 @@
+## 2026-12-17 最新日终交接（优先于历史待办）
+
+先读 [PROJECT_STATE.md](PROJECT_STATE.md) 顶部及 [Spotless A4科研日记](RESEARCH_JOURNAL/2026-12-17_spotless_A4_checkpoint.md)。正式开发样本9组结果已归档，A4通过探索门槛，用户决定明天继续。首步仅运行A4_simple（尚未运行），不重复下载、Quickstart或旧实验；本地原始产物尚未同步。继续遵循v2.0，单样本结果不代表独立验证或原创性成立。
+
 ## 最新共同科研规则（2026-12-16，v2.0.0）
 
 接手先读 [开源驱动的自动化科研工作流 Skill v2.0](RESEARCH_SKILL_V2.0.md)。继承 v1.5.1 的信任、行动、复用优先；学习 AutoResearch 固定评价与预算、AI Scientist 实验树、Nextflow 原生追踪。当前 Spotless 四方法 Quickstart 已完成，正式标准数据待下载确认；不安装无关工具、不自动重启历史项目，Windows 仍由用户逐步操作。以最新 PROJECT_STATE.md 和原始日志为准。
