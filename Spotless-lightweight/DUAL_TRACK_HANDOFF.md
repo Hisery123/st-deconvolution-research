@@ -1,3 +1,11 @@
+# 2026-12-17 日终更新（优先于以下午间任务书）
+
+主线已完成六方法×七留出模拟场景42次运行及评价；详见 [日终科研日记](../RESEARCH_JOURNAL/2026-12-17_spotless_heldout_checkpoint.md)、[完整指标](records/2026-12-17_heldout_v1/six_methods_metrics.tsv)。A5-A冻结，JSD/RMSE中位数最低，F1非最优，单次速度较RCTD/SpatialDWLS有优势但慢于NNLS，创新性不因排名成立。主线不等待支线，下一步是审计、少量真实数据/效率复测和写作。原始本地脚本及预测尚未同步。
+
+**支线防泄漏更新**：这七个rep2结果现已公开，不能用它们选型再声称独立测试；原开发rep1仍可小试，后续另预定未见测试。支线仍在午间commit，未移动；Claude可读取main最新证据，不能直接修改main。若需同步分支，先由用户同意且核验无独立提交，禁止强推。以下原预算（最多3候选、建议12运行、每次2次调试）继续有效，除非用户另定。
+
+---
+
 # Spotless lightweight deconvolution | 双线科研任务书 (2026-12-17)
 
 共同起点：A4_simple + A5-A 候选，见 [科研日记](../RESEARCH_JOURNAL/2026-12-17_spotless_A5_dual_track.md) 和 [开发指标](records/2026-12-17_development_metrics_transcribed.tsv)。先读 AGENTS.md、PROJECT_STATE.md、RESEARCH_SKILL_V2.0.md。现有证据为开发结果，非已验证原创性或发表承诺。
