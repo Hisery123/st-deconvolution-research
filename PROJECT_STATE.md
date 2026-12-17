@@ -1,3 +1,12 @@
+# 2026-12-17 午后最新检查点｜Spotless 双线科研启动
+
+用户决定归档当前成果、保底主线与Claude创新支线并行。先读 [双线任务书](Spotless-lightweight/DUAL_TRACK_HANDOFF.md)、[最新科研日记](RESEARCH_JOURNAL/2026-12-17_spotless_A5_dual_track.md)、[开发指标表](Spotless-lightweight/records/2026-12-17_development_metrics_transcribed.tsv)。以下凌晨待办已完成，不重跑。
+- A4_simple三场景对NNLS显著描述性改善（JSD降56%以上）；A5-A固定2%阈值四场景F1/JSD/RMSE均改善，F1平均+.1105，Recall/PRC/ROC下降。RCTD三场景JSD/RMSE均更好，A5-A F1两胜一负；速度仅探索性。七个已检查rep1没有真实(0,2%]丰度条目，暂缓A5-B。所有已见数据不当独立测试，原创性未成立。
+- main：用户+ChatGPT推进普通SCI方法型论文目标；保留候选，补最近邻对照（下一步官方SpatialDWLS S1-1）、简单替代与消融、公平效率、冻结协议和正式测试、写作。不等待Claude。创新支线 research/spotless-innovation 独立研究；通过审核才合并，不承诺发表。
+- 原始本地脚本、预测、TSV及trace尚未上传；远端是用户日志转录与机制说明。本仓库公开，不上传私密/受限原始材料。既有CTW-RF、CARR-lite和毕业论文历史不变。
+
+---
+
 # 2026-12-17 凌晨最新检查点｜Spotless A4通过开发门槛，今日停止
 
 **接手先读 [完整科研日记与接续命令](RESEARCH_JOURNAL/2026-12-17_spotless_A4_checkpoint.md)、[共享科研Skill v2.0](RESEARCH_SKILL_V2.0.md)。** 用户决定今天存档、明天再做。下方12-16待下载、待Quickstart等旧状态已被本检查点覆盖，不重跑。已有CTW-RF/CARR-lite及论文历史不变。
