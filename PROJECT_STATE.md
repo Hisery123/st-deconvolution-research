@@ -1,3 +1,15 @@
+# 2026-12-17 日终最新检查点｜A5-A 主线六方法留出验证完成
+
+先读 [今日科研日记](RESEARCH_JOURNAL/2026-12-17_spotless_heldout_checkpoint.md)、[原始42行指标](Spotless-lightweight/records/2026-12-17_heldout_v1/six_methods_metrics.tsv)、[35行Nextflow trace](Spotless-lightweight/records/2026-12-17_heldout_v1/five_methods_runtimes.tsv) 和 [六方法汇总](Spotless-lightweight/records/2026-12-17_heldout_v1/six_methods_medians.tsv)。本检查点覆盖下方历史待办；不重跑已完成实验。
+
+- [COMPLETED] A5-A冻结五轮重加权及2%阈值；7个rep2模拟场景×6方法=42次运行及评价全部成功。JSD/RMSE中位数 .054959279/.063084028，在六法中最低；相比原NNLS配对JSD/RMSE降幅中位数57.85%/41.58%，F1+.182，12指标七场景全改善。JSD各场景排名3,2,1,2,3,3,1；SpatialDWLS F1中位数.890优于A5的.787；Corr四个NA须保留。不是独立供体重复或统计显著性结论。
+- [RESOURCE] 35条同4核预算Nextflow单次trace：A5相对RCTD/SpatialDWLS/MuSiC配对加速中位数10.00/5.79/3.73倍；相对NNLS耗时+51.35%（早期<=30%目标未达到），黑色素瘤RSS较高。NLSDeconv计时口径不同，排除于效率排名；Python/torch与作者不同、预处理警告需核查。NLSDeconv SLS已运行，不再增加主线基线。
+- [ARCHIVED] 三份上传TSV逐字节核验Git blob，已提交；午后开发结果及运行配置见日记（部分为日志转录）。完整本地R/Python/NF脚本、逐spot预测、原始日志/报告及NLSDeconv runtime.json未同步。公开仓库不上传受限数据。
+- [NEXT] 先保全实际脚本、核查行/列对齐、来源与缺失corr，再少量真实空间数据应用及代表场景效率复测，随后论文图表和写作。不盲目增模块；轻量近邻审查不足以证明原创性，投稿前最小必要核验。毕业优先，普通SCI目标非发表保证。
+- [BRANCH] main保底线冻结A5-A；research/spotless-innovation仍在午间c24cbedf17fabeb2ad81ea8c1a7f098a60d07038，未移动。七个rep2现已见结果，不得用于Claude选型后的独立测试。创新线仅用原开发场景小试，胜出再预定新未见测试，未经用户同意不合并或移动分支。历史CTW-RF/CARR-lite/毕业论文不变。
+
+---
+
 # 2026-12-17 午后最新检查点｜Spotless 双线科研启动
 
 用户决定归档当前成果、保底主线与Claude创新支线并行。先读 [双线任务书](Spotless-lightweight/DUAL_TRACK_HANDOFF.md)、[最新科研日记](RESEARCH_JOURNAL/2026-12-17_spotless_A5_dual_track.md)、[开发指标表](Spotless-lightweight/records/2026-12-17_development_metrics_transcribed.tsv)。以下凌晨待办已完成，不重跑。
