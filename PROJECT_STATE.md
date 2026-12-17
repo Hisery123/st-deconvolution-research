@@ -1,3 +1,9 @@
+# 2026-12-17 晚间最新用户决定｜暂停创新，优先主线论文初稿
+
+**唯一当前重点：让 Claude 根据已有实验与毕业论文写作规范撰写 A5-A 独立方法论文。** [Claude 写作任务书](Spotless-lightweight/CLAUDE_MANUSCRIPT_HANDOFF_20261217.md) 已归档，优先于历史双线任务。主线算法冻结；不安排新的候选、训练或批量实验。创新分支 research/spotless-innovation 保留但暂停，未移动。先完整初稿、可重复生成图、证据表与编译稿，再根据实际缺口由用户决定最小补实验。真实空间应用、效率复测、对齐/来源审计尚未完成，不写成已完成。旧学位论文及CTW-RF/CARR-lite/CellCharter/AWCST不改、不混用实验成绩。
+
+---
+
 # 2026-12-17 日终最新检查点｜A5-A 主线六方法留出验证完成
 
 先读 [今日科研日记](RESEARCH_JOURNAL/2026-12-17_spotless_heldout_checkpoint.md)、[原始42行指标](Spotless-lightweight/records/2026-12-17_heldout_v1/six_methods_metrics.tsv)、[35行Nextflow trace](Spotless-lightweight/records/2026-12-17_heldout_v1/five_methods_runtimes.tsv) 和 [六方法汇总](Spotless-lightweight/records/2026-12-17_heldout_v1/six_methods_medians.tsv)。本检查点覆盖下方历史待办；不重跑已完成实验。
