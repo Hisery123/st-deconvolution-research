@@ -1,3 +1,7 @@
+## 2026-12-17 晚间最新指令（覆盖先前创新支线安排）
+
+用户决定暂停Claude创新研究，优先撰写A5-A独立方法论文。先读 [写作任务书](Spotless-lightweight/CLAUDE_MANUSCRIPT_HANDOFF_20261217.md)、PROJECT_STATE.md顶部、ACADEMIC_WRITING_AND_CONTRIBUTION_STANDARD.md、毕业论文V4交接、原始TSV及科研日记。独立新稿目录；不修改算法、不重跑已完成实验、不启动创新支线，保留负结果与缺失证据；先交完整初稿与可复核图表，再由用户决定必要补实验。旧稿与科研数据不覆盖。创新分支保持原状。
+
 ## 2026-12-17 日终最新交接（优先于历史待办）
 
 先读 [PROJECT_STATE.md](PROJECT_STATE.md) 顶部、[日终科研日记](RESEARCH_JOURNAL/2026-12-17_spotless_heldout_checkpoint.md)、[RESEARCH_SKILL_V2.0.md](RESEARCH_SKILL_V2.0.md)。六方法七场景42次运行及评价全部完成，原始指标和35条trace已归档；不重跑。main冻结A5-A五轮重加权+2%过滤，优先实际代码/对齐审计、真实数据、效率复测、图表与论文。不得声称全面最优、统计显著或原创性成立；保留失败目标和NA。创新支线 research/spotless-innovation 保持独立，已经展示的rep2不得用于新候选选型后再称独立测试；只用原开发数据小试，另定未见测试。分支移动/合并须用户批准。完整本地脚本和预测尚未上传。原始数据保留本地，公开仓库不传受限材料。
