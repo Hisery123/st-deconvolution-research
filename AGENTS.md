@@ -1,3 +1,7 @@
+## 2026-12-17 日终最新交接（优先于历史待办）
+
+先读 [PROJECT_STATE.md](PROJECT_STATE.md) 顶部、[日终科研日记](RESEARCH_JOURNAL/2026-12-17_spotless_heldout_checkpoint.md)、[RESEARCH_SKILL_V2.0.md](RESEARCH_SKILL_V2.0.md)。六方法七场景42次运行及评价全部完成，原始指标和35条trace已归档；不重跑。main冻结A5-A五轮重加权+2%过滤，优先实际代码/对齐审计、真实数据、效率复测、图表与论文。不得声称全面最优、统计显著或原创性成立；保留失败目标和NA。创新支线 research/spotless-innovation 保持独立，已经展示的rep2不得用于新候选选型后再称独立测试；只用原开发数据小试，另定未见测试。分支移动/合并须用户批准。完整本地脚本和预测尚未上传。原始数据保留本地，公开仓库不传受限材料。
+
 ## 2026-12-17 午后最新交接（优先于历史待办）
 
 先读 [PROJECT_STATE.md](PROJECT_STATE.md) 顶部、[双线任务书](Spotless-lightweight/DUAL_TRACK_HANDOFF.md) 与 [最新科研日记](RESEARCH_JOURNAL/2026-12-17_spotless_A5_dual_track.md)。main为保底论文证据线，research/spotless-innovation为Claude创新线；不直接向main合并支线、不改官方评价、不重复已完成实验、不用已见测试选型。两线均继承v2.0和科研诚信规范。A4_simple/A5-A开发结果已回传，SpatialDWLS S1-1尚待运行。原始本地文件尚未同步，原创性及正式性能仍待验证。
