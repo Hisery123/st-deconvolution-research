@@ -1,3 +1,8 @@
+## 2026-12-18 最新执行队列｜PR-NNLS（A5-A）投稿前最小补实验
+
+见 [逐项任务、状态及验收标准](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md) 和 [本日检查点](RESEARCH_JOURNAL/2026-12-18_spotless_pr_nnls_checkpoint.md)。依序 P0原始材料及数据审计 → P1 Gold/Visium真实数据与空间图 → P2 完整消融与权重对照 → P3 参数与未见确认 → P4 重复计时/规模 → P5 条件强基线与近邻 → P6 v2论文。**明日唯一动作：只读盘点本地脚本、原始实验目录和版本。** 新实验均未执行；已有开发消融与42/35证据不重复，旧队列只作为历史记录。
+
+---
 ## 2026-11-24 CARR MERFISH完整逐切片15行已由Windows读取并严格归档，正式停止重训转入论文写作
 
 - [USER_WINDOWS_ALL_15_CSV_ROWS] 用户已从`CARR_MERFISH_Moffitt_sections_20261124_v1\all_fov_metrics.csv`完整返回五切片×Tangram/AbundanceOnly/Gate_a50的原始四指标15行，并按原样复制至[15行原始对照与各折改进表](CARR-lite-V2/experiments/records/2026-11-24_merfish_moffitt_all_15_fov_metric_rows_verified.md)。这是已经完成的`BATCH FINISHED 5 FOV`数据，不新增训练。

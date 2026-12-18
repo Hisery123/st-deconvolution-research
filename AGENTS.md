@@ -1,3 +1,7 @@
+## 2026-12-18 日终最新指令（覆盖昨日仅写初稿的阶段任务）
+
+今日初稿已上传并审阅，用户明日继续补必要实验。先读 [PROJECT_STATE.md](PROJECT_STATE.md) 顶部、[今日科研日记](RESEARCH_JOURNAL/2026-12-18_spotless_pr_nnls_checkpoint.md)、[PR-NNLS补实验任务清单](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md)、[RESEARCH_SKILL_V2.0.md](RESEARCH_SKILL_V2.0.md)。首步只读盘点实际本地脚本及现有留出实验，后续依清单逐项验证。冻结A5-A，不重跑42次、不改官方指标、不用已见rep2选型；真实数据无逐spot真值不得报定量误差，开发消融不得称独立验证；保留全部负结果。创新支线继续暂停，旧论文不改。Windows由用户操作，一次一条命令或短步骤。本次无新增实验。
+
 ## 2026-12-17 晚间最新指令（覆盖先前创新支线安排）
 
 用户决定暂停Claude创新研究，优先撰写A5-A独立方法论文。先读 [写作任务书](Spotless-lightweight/CLAUDE_MANUSCRIPT_HANDOFF_20261217.md)、PROJECT_STATE.md顶部、ACADEMIC_WRITING_AND_CONTRIBUTION_STANDARD.md、毕业论文V4交接、原始TSV及科研日记。独立新稿目录；不修改算法、不重跑已完成实验、不启动创新支线，保留负结果与缺失证据；先交完整初稿与可复核图表，再由用户决定必要补实验。旧稿与科研数据不覆盖。创新分支保持原状。

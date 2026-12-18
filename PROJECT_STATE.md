@@ -1,3 +1,13 @@
+# 2026-12-18 日终最新检查点｜PR-NNLS 初稿已上传，恢复最小必要补实验
+
+**明日（12-19）只做第一步：核实已有本地完整R脚本、heldout_v1目录和Git版本（只读盘点，用户手动操作）。** 最新 [实验任务清单](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md) 与 [今日科研日记](RESEARCH_JOURNAL/2026-12-18_spotless_pr_nnls_checkpoint.md) 优先于下方历史待办。
+- [GITHUB-VERIFIED] 论文初稿已推送 main，提交 d8f9597bf2f520e52d7e8c4a0a5f94f1a8bb4563；[TeX/PDF及证据](Spotless-lightweight/manuscript_v1/)。20页编译、42指标与35trace复算为初稿报告；本日未重新编译/运行。
+- [REVIEWED] 已读正文、缺失证据、自审和证据清单。核心缺口：真实Gold/Visium数据与预测图，消融仅开发3场景且原始TSV部分缺失，敏感性/收敛、独立新增确认、效率复测/规模、数据来源及ID/参考谱尺度核查、近邻对照。IRLS并非首创。
+- [DECISION] 用户决定归档并明天继续。A5-A=PR-NNLS冻结五轮重加权+2%阈值。优先P0证据核查→P1真实数据→P2消融/权重公平对照→P3敏感性及未见确认→P4效率→P5必要强基线/近邻→P6论文v2。全部新增实验PLANNED；不重跑已有42次、不依据已见rep2选型再称独立测试。不改算法/旧稿及CTW/CARR/CellCharter；创新分支继续暂停。
+- [BOUNDS] 七场景非独立供体；JSD/RMSE中位数0.054959279/0.063084028为现有描述性结果。SpatialDWLS F1更高；NNLS额外耗时+51.35%未达旧30%目标、低丰度检出下降、四个Corr NA及其他负结果必须保留。完整本地脚本/预测尚待核对同步。用户执行Windows命令；只归档可公开资料，不自动控制电脑。
+
+---
+
 # 2026-12-17 晚间最新用户决定｜暂停创新，优先主线论文初稿
 
 **唯一当前重点：让 Claude 根据已有实验与毕业论文写作规范撰写 A5-A 独立方法论文。** [Claude 写作任务书](Spotless-lightweight/CLAUDE_MANUSCRIPT_HANDOFF_20261217.md) 已归档，优先于历史双线任务。主线算法冻结；不安排新的候选、训练或批量实验。创新分支 research/spotless-innovation 保留但暂停，未移动。先完整初稿、可重复生成图、证据表与编译稿，再根据实际缺口由用户决定最小补实验。真实空间应用、效率复测、对齐/来源审计尚未完成，不写成已完成。旧学位论文及CTW-RF/CARR-lite/CellCharter/AWCST不改、不混用实验成绩。
