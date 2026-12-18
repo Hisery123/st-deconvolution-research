@@ -1,0 +1,343 @@
+% =====================================================================
+% PR-NNLS 方法论文 中文初稿 v1（2026-12-18）
+% 编译：xelatex main -> bibtex main -> xelatex main -> xelatex main
+%       或 tectonic main.tex（见 README.md）
+% 内部实验代号对照：PR-NNLS = A5-A；仅重加权 = A4_simple；NNLS+稀疏化 = A0-T；NNLS = A0
+% =====================================================================
+\documentclass[UTF8,a4paper,zihao=-4,fontset=windows]{ctexart}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx,booktabs,longtable,array,multirow}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{setspace}
+\usepackage{xurl}
+\pagestyle{plain}
+\setstretch{1.35}
+
+\theoremstyle{definition}
+\newtheorem{proposition}{命题}
+\renewcommand{\proofname}{证明}
+\renewcommand{\algorithmicrequire}{\textbf{输入：}}
+\renewcommand{\algorithmicensure}{\textbf{输出：}}
+\floatname{algorithm}{算法}
+\captionsetup[figure]{name=图}
+\captionsetup[table]{name=表}
+\newcommand{\prnnls}{PR-NNLS}
+\newcommand{\RR}{\mathbb{R}}
+
+\title{\textbf{泊松方差重加权非负最小二乘：\\一种准确且轻量的空间转录组细胞类型反卷积方法}\\[0.6em]
+\large PR-NNLS: Poisson-variance reweighted non-negative least squares for accurate and lightweight cell-type deconvolution of spatial transcriptomics}
+\author{作者信息待补充\thanks{通讯作者及单位信息由作者补充。}}
+\date{}
+
+\begin{document}
+\maketitle
+
+% ---------------------------------------------------------------- 摘要
+\begin{abstract}
+\noindent\textbf{背景：}基于测序的空间转录组技术多以包含多个细胞的位点（spot）为测量单位，需要借助单细胞参考对每个位点进行细胞类型反卷积。准确性较高的概率模型方法计算代价较大，而以非负最小二乘（non-negative least squares，NNLS）为代表的回归方法虽然高效，却隐含了“各基因噪声方差相同”的假设，与测序计数方差随表达量增大的特性不符。如何以尽可能低的计算代价获得接近复杂方法的组成估计精度，仍是大规模空间数据分析中尚未充分回答的问题。
+
+\noindent\textbf{方法：}本文提出泊松方差重加权非负最小二乘方法PR-NNLS。该方法保持NNLS的参考表达谱、基因集合与求解器不变，以普通NNLS解为初值，依据模型预测均值构造泊松型基因权重，执行固定5轮加权NNLS，再对低于2\%的细胞比例进行稀疏化和重新归一化。本文证明，当迭代收敛且权重下限不起作用时，该过程的不动点满足恒等链接泊松回归最大似然估计的KKT条件，从而为权重设计提供了统计解释。方法不引入神经网络、空间平滑或额外训练，所有权重均由预测值决定而不依赖真值。
+
+\noindent\textbf{结果：}在官方Spotless基准流程中，本文以4个开发场景确定方法，再在7个未参与方法设计的留出模拟场景上，与NNLS、RCTD、SpatialDWLS、MuSiC和NLSDeconv进行比较。PR-NNLS的Jensen--Shannon散度（JSD）与均方根误差（RMSE）中位数分别为0.0550和0.0631，均为六种方法中最低；与原始NNLS相比，JSD与RMSE的配对相对降幅中位数分别为57.85\%和41.58\%，12项官方指标在7个场景中全部改善。消融分析表明，泊松重加权是精度提升的主要来源，稀疏化则主要通过去除低比例假阳性改善细胞存在性判断。在统一的4核计算预算下，PR-NNLS的单任务运行时间中位数为14.9秒，相对RCTD、SpatialDWLS和MuSiC的配对加速中位数分别为10.00、5.79和3.73倍，峰值内存中位数与NNLS相同；其代价是比NNLS多约51\%的运行时间，且细胞存在性判断的F1（0.787）低于SpatialDWLS（0.890）。
+
+\noindent\textbf{结论：}在简单回归框架内采用与计数数据相符的方差假设，即可在模拟基准上取得与复杂概率方法相当或更低的组成误差，同时保持接近NNLS的计算成本。PR-NNLS可作为大规模空间转录组数据的高效基线和快速初筛工具；其在真实组织数据和极低丰度细胞上的表现仍需进一步验证。
+
+\medskip
+\noindent\textbf{关键词：}空间转录组；细胞类型反卷积；非负最小二乘；迭代重加权；泊松模型；计算效率
+\end{abstract}
+
+% ---------------------------------------------------------------- 1 引言
+\section{引言}
+\label{sec:intro}
+空间转录组技术能够在保留组织空间位置的前提下测量全转录组表达，为解析组织结构、细胞互作和疾病微环境提供了新的观测维度\cite{stahl2016,marx2021,rao2021,moses2022}。然而，Visium等基于测序捕获的平台以直径数十微米的位点为测量单位，一个位点通常包含多个细胞，因此观测到的是多种细胞类型表达的混合信号\cite{rao2021,moses2022}。利用单细胞RNA测序参考推断每个位点的细胞类型组成，即细胞类型反卷积，已成为空间转录组分析的基础步骤，其结果直接影响后续的空间结构识别、细胞共定位和差异分析。
+
+围绕这一问题，已有大量方法被提出。回归类方法将位点表达表示为参考表达谱的非负线性组合，其中NNLS是最直接的形式\cite{lawson1974,abbas2009}，CIBERSORT则采用支持向量回归\cite{newman2015}；DWLS和SpatialDWLS采用阻尼加权最小二乘降低高表达基因对拟合的支配\cite{tsoucas2019,dong2021}；MuSiC利用多个体参考估计基因权重\cite{wang2019music}；近期的NLSDeconv同样基于非负最小二乘，并将计算效率作为主要目标\cite{chen2025nlsdeconv}。概率模型方法直接对计数生成过程建模，例如RCTD采用带平台效应的泊松--对数正态模型\cite{cable2022}，cell2location与stereoscope采用负二项分布的贝叶斯或似然框架\cite{kleshchevnikov2022,andersson2020}。此外，SPOTlight基于非负矩阵分解\cite{elosua2021,leeseung1999}，CARD引入空间相关先验\cite{ma2022card}，Tangram则通过深度学习完成单细胞到空间的映射\cite{biancalani2021}。
+
+系统性基准研究为方法选择提供了重要依据\cite{li2022bench,li2023bench,sangaram2024}。Spotless基准使用统一的Nextflow流程\cite{ditommaso2017}比较了11种反卷积方法，发现cell2location与RCTD整体表现最好，同时也观察到一个简单回归模型优于近半数专门设计的空间反卷积方法\cite{sangaram2024}。这一结果提示，回归框架本身具有相当的潜力，复杂方法的部分优势可能来自对噪声结构的正确刻画，而不完全来自模型复杂度。另一方面，Slide-seqV2、Stereo-seq和Visium HD等技术使单次实验的空间单元数量显著增加\cite{stickels2021,chen2022stereo,oliveira2025}，反卷积的计算时间和内存开销正成为实际分析中的约束。在精度与计算成本之间取得更好的平衡，因而具有明确的应用价值。
+
+普通NNLS的不足在于其平方误差目标对所有基因赋予相同权重，相当于假设各基因观测噪声方差相同。单细胞和空间测序计数更接近泊松或负二项分布，方差随均值增大\cite{svensson2020,townes2019,hafemeister2019}。在等权拟合下，高表达基因的绝对残差在目标函数中占主导，低中表达但具有细胞类型特异性的基因信息难以被充分利用。DWLS采用相对误差形式缓解这一问题，但相对误差对应的方差与均值平方成正比，会过度放大低表达基因的权重，因此需要额外的阻尼处理\cite{tsoucas2019}。概率模型方法能够更完整地刻画计数分布，但通常伴随参数估计、平台效应校正或变分推断等额外开销\cite{cable2022,kleshchevnikov2022}。
+
+本文关注的问题是：\emph{在不改变NNLS参考谱、基因集合和求解器的前提下，仅采用与计数数据相符的方差假设，能够在多大程度上缩小与复杂方法之间的精度差距，又需要付出多少额外计算成本？}迭代重加权最小二乘是广义线性模型最大似然估计的经典算法\cite{green1984,mccullagh1989}，近期的CSsingle也在反卷积中使用了迭代重加权最小二乘框架，并侧重于校正细胞RNA含量差异\cite{shen2026cssingle}。本文不将重加权思想本身作为创新点，而是以最小改动检验“泊松方差假设”这一单一因素对空间反卷积精度与效率的作用，并通过统一基准给出其适用范围。本文的主要工作包括：
+\begin{enumerate}
+  \item 提出PR-NNLS方法，在NNLS基础上增加固定轮数的泊松方差重加权和低比例稀疏化，并给出其不动点与恒等链接泊松回归最大似然估计之间的对应关系；
+  \item 在官方Spotless流程中，以开发场景确定方法设置、以7个留出模拟场景进行评价，系统比较六种方法在组成误差、存在性判断、运行时间和内存占用上的表现；
+  \item 通过消融和误差诊断，区分重加权与稀疏化各自的作用，并明确PR-NNLS在细胞存在性判断、特定组织场景和运行速度上的不足与适用条件。
+\end{enumerate}
+
+% ---------------------------------------------------------------- 2 方法
+\section{材料与方法}
+\label{sec:methods}
+
+\subsection{问题描述}
+设单细胞参考数据包含$K$种细胞类型，对每种细胞类型的参考细胞取基因表达均值，得到参考表达谱矩阵$\bm{B}=[\bm{b}_1,\dots,\bm{b}_K]\in\RR_{\geq0}^{G\times K}$，其中$G$为参考数据与空间数据共有的基因数。对任一空间位点，记其原始计数向量为$\bm{y}\in\mathbb{N}^{G}$。反卷积的目标是估计非负系数$\bm{x}\in\RR_{\geq0}^{K}$，并将其归一化为细胞类型比例$\bm{p}=\bm{x}/\bm{1}^{\top}\bm{x}$。由于参考谱与空间计数的测序深度不同，$\bm{x}$的总量吸收了位点的整体尺度，最终只使用其相对比例。各位点独立求解，不使用空间邻域信息。
+
+\subsection{基线方法：非负最小二乘}
+Spotless中的NNLS实现\cite{sangaram2024}基于Seurat对象\cite{hao2021}按细胞类型对参考数据取均值构造$\bm{B}$（官方脚本读取参考对象默认数据槽中的表达值；该数据槽在各参考数据中是否为原始计数，本研究尚未逐一核对），取参考与空间数据的交集基因，并对每个位点求解
+\begin{equation}
+\bm{x}^{(0)}=\arg\min_{\bm{x}\geq\bm{0}}\ \lVert \bm{y}-\bm{B}\bm{x}\rVert_2^2,
+\label{eq:nnls}
+\end{equation}
+求解采用Lawson--Hanson有效集算法\cite{lawson1974}。式\eqref{eq:nnls}等价于在$y_g\sim\mathcal{N}(\mu_g,\sigma^2)$、$\bm{\mu}=\bm{B}\bm{x}$的同方差高斯假设下求最大似然估计。当计数方差随均值增长时，高表达基因的残差会主导目标函数。
+
+\subsection{泊松方差重加权}
+若将位点计数视为$y_g\sim\mathrm{Poisson}(\mu_g)$、$\bm{\mu}=\bm{B}\bm{x}$，则$\mathrm{Var}(y_g)=\mu_g$。在广义最小二乘框架下，合理的做法是以方差的倒数对平方残差加权。由于$\mu_g$依赖未知的$\bm{x}$，PR-NNLS采用迭代方式：以第$t-1$轮的估计计算预测均值，构造基因权重，再求解加权NNLS，
+\begin{align}
+\bm{\mu}^{(t)}&=\bm{B}\bm{x}^{(t-1)},\qquad w_g^{(t)}=\frac{1}{\sqrt{\max\big(\mu_g^{(t)},\,1\big)}},\label{eq:weight}\\
+\bm{x}^{(t)}&=\arg\min_{\bm{x}\geq\bm{0}}\ \big\lVert \bm{W}^{(t)}(\bm{y}-\bm{B}\bm{x})\big\rVert_2^2,\qquad \bm{W}^{(t)}=\mathrm{diag}\big(w_1^{(t)},\dots,w_G^{(t)}\big),\label{eq:wnnls}
+\end{align}
+其中$t=1,\dots,T$。式\eqref{eq:wnnls}中平方残差的有效权重为$\big(w_g^{(t)}\big)^2=1/\max(\mu_g^{(t)},1)$，即泊松方差的倒数。下限1用于避免预测均值接近零的基因获得过大权重，并保证数值稳定。实现上，加权问题通过对$\bm{B}$的第$g$行和$y_g$同时乘以$w_g$转化为普通NNLS，因此可直接复用原有求解器；这与实际R代码中\texttt{nnls(B * sw, y * sw)}（\texttt{sw}按基因逐行缩放）一致。本文固定$T=5$，不设收敛判据。
+
+上述迭代与经典的迭代重加权最小二乘\cite{green1984,mccullagh1989}一致。对恒等链接的泊松回归，迭代重加权中的工作响应即为$\bm{y}$本身，工作权重为$1/\mu_g$，因此有以下关系。
+
+\begin{proposition}
+\label{prop:fixed}
+设$\bm{x}^\ast\geq\bm{0}$是式\eqref{eq:weight}--\eqref{eq:wnnls}迭代的不动点，且$\mu_g^\ast=\bm{b}_{g\cdot}^{\top}\bm{x}^\ast\geq1$对所有基因成立，则$\bm{x}^\ast$满足恒等链接泊松对数似然$\ell(\bm{x})=\sum_g\big[y_g\log\mu_g-\mu_g\big]$在约束$\bm{x}\geq\bm{0}$下的KKT条件；又因$\ell$关于$\bm{x}$为凹函数，$\bm{x}^\ast$是该约束泊松最大似然问题的全局最优解。
+\end{proposition}
+
+\begin{proof}
+固定权重$v_g=1/\mu_g^\ast$，加权最小二乘目标$\sum_g v_g(y_g-\bm{b}_{g\cdot}^{\top}\bm{x})^2$在$\bm{x}^\ast$处的KKT条件为：对每个$k$，$\sum_g v_g b_{gk}(y_g-\mu_g^\ast)\leq0$，且当$x_k^\ast>0$时取等号。代入$v_g=1/\mu_g^\ast$即得$\sum_g b_{gk}(y_g-\mu^\ast_g)/\mu_g^\ast\leq0$，这正是$\partial\ell/\partial x_k=\sum_g b_{gk}(y_g/\mu_g-1)$在$\bm{x}^\ast$处满足的非负约束KKT条件。由于$\log\mu_g$是$\bm{x}$的线性函数的凹函数，$\ell$为凹函数，KKT条件对全局最优是充分的。
+\end{proof}
+
+命题\ref{prop:fixed}说明，PR-NNLS的权重并非经验设定，而是在“泊松方差”假设下的自然选择。需要强调的是，本文采用固定5轮迭代，未检验是否达到不动点；对$\mu_g<1$的基因，权重下限也使目标与泊松似然有所偏离；此外，参考谱按官方实现取均值构造，其尺度不一定严格对应计数期望。因此，PR-NNLS应理解为泊松方差启发的近似求解，而非严格的最大似然估计。图\ref{fig:framework}b比较了NNLS、PR-NNLS与DWLS类方法所对应的方差假设：三者同属加权最小二乘族，分别对应方差为常数、与均值成正比和与均值平方成正比。
+
+\subsection{低比例稀疏化}
+重加权得到$\bm{p}=\bm{x}^{(T)}/\bm{1}^{\top}\bm{x}^{(T)}$后，PR-NNLS将低于阈值$\tau$的比例置零并重新归一化：
+\begin{equation}
+\tilde{p}_k=\frac{p_k\,\mathbb{I}(p_k\geq\tau)}{\sum_{j=1}^{K}p_j\,\mathbb{I}(p_j\geq\tau)},\qquad \tau=0.02.
+\label{eq:sparse}
+\end{equation}
+这一步对应于硬阈值稀疏化\cite{donoho1994}，其动机来自开发阶段的误差诊断：重加权后被判为“存在”的细胞类型中，预测比例低于2\%的条目绝大多数是假阳性（第\ref{sec:res-sparse}节）。阈值$\tau=0.02$由开发场景确定后固定，未使用留出场景调整。实现中在稀疏化前后分别检查预测比例有限、非负且每个位点之和为1；若某位点稀疏化后比例全部为零则报错（7个留出场景中未出现）。PR-NNLS的完整流程见图\ref{fig:framework}a与算法\ref{alg:prnnls}。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_framework.pdf}
+\caption{PR-NNLS方法框架。(a) 方法流程：由单细胞参考构建细胞类型平均表达谱，与空间计数取交集基因；以普通NNLS解为初值，依据模型预测均值计算泊松型基因权重并执行固定5轮加权NNLS；归一化后将低于2\%的比例置零并重新归一化。权重仅由模型预测值决定，不使用真值。(b) NNLS、PR-NNLS与DWLS类方法可统一视为加权最小二乘，三者分别对应常数方差、与均值成正比的方差和与均值平方成正比的方差假设。}
+\label{fig:framework}
+\end{figure}
+
+\begin{algorithm}[t]
+\caption{PR-NNLS（单个位点）}
+\label{alg:prnnls}
+\begin{algorithmic}[1]
+\Require 参考表达谱$\bm{B}\in\RR_{\geq0}^{G\times K}$（交集基因），位点计数$\bm{y}$，迭代轮数$T=5$，阈值$\tau=0.02$
+\Ensure 细胞类型比例$\tilde{\bm{p}}$
+\State $\bm{x}\gets\mathrm{NNLS}(\bm{B},\bm{y})$ \Comment{式\eqref{eq:nnls}}
+\For{$t=1,\dots,T$}
+  \State $\bm{\mu}\gets\bm{B}\bm{x}$；\ $w_g\gets 1/\sqrt{\max(\mu_g,1)}$
+  \State $\bm{x}\gets\mathrm{NNLS}\big(\mathrm{diag}(\bm{w})\bm{B},\ \mathrm{diag}(\bm{w})\bm{y}\big)$ \Comment{式\eqref{eq:wnnls}}
+\EndFor
+\State $\bm{p}\gets\bm{x}/\bm{1}^{\top}\bm{x}$
+\State $p_k\gets0$ 若 $p_k<\tau$；\ $\tilde{\bm{p}}\gets\bm{p}/\bm{1}^{\top}\bm{p}$ \Comment{式\eqref{eq:sparse}}
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{计算复杂度}
+设单次NNLS在$G\times K$矩阵上的代价为$C_{\mathrm{NNLS}}$，则PR-NNLS的求解代价约为$(T+1)C_{\mathrm{NNLS}}$，加上每轮$O(GK)$的权重计算和稀疏化的$O(K)$操作。重加权不改变问题维度，也不需要额外存储参考谱副本以外的矩阵。由于完整任务的时间还包括读取参考与空间数据、构建参考谱和写出结果，实际增加的端到端时间低于求解代价的倍数（第\ref{sec:res-eff}节）。各位点相互独立，方法天然适合并行。
+
+\subsection{评价数据与研究设计}
+\label{sec:data}
+本文使用Spotless基准公开的silver standard模拟数据\cite{sangaram2024}（Zenodo版本7）。这些数据由synthspot从7套单细胞参考数据生成，按不同的细胞丰度模式（如均匀、多样、优势--稀有、区域化、缺失细胞类型等）合成空间位点，并提供每个位点的真实细胞组成。参考数据与对应的模拟空间数据由官方流程配套给出。
+
+研究分为开发与留出两个阶段。开发阶段使用大脑皮层和肾脏参考下的4个rep1场景（S1-1、S1-4、S5-1和S1-8），用于比较候选设计、确定迭代轮数与稀疏化阈值，并开展消融和误差诊断。留出阶段使用表\ref{tab:scenarios}中7个rep2场景，覆盖全部7套参考数据和7种丰度模式。留出场景未参与任何方法设计或参数选择；方法设置、指标、比较方法及验收标准均在获得留出结果之前确定。需要指出，这7个场景是同一模拟框架下的不同参考与丰度条件，不等同于独立供体或独立生物学重复。
+
+\begin{table}[t]
+\centering
+\caption{留出评价所用的7个Spotless模拟场景（均为rep2）。}
+\label{tab:scenarios}
+\small
+\begin{tabular}{llll}
+\toprule
+编号 & 参考数据（组织） & 丰度模式 & 本文简称 \\
+\midrule
+S1-2 & 大脑皮层 & diverse, distinct & 大脑皮层 \\
+S2-4 & 小脑（单细胞测序） & diverse, overlap & 小脑（单细胞） \\
+S3-7 & 小脑（单核测序） & dominant--rare cell type, diverse & 小脑（单核） \\
+S4-1 & 海马 & uniform, distinct & 海马 \\
+S5-4 & 肾脏 & diverse, overlap & 肾脏 \\
+S6-8 & 鳞状细胞癌 & regional, rare cell type, diverse & 鳞状细胞癌 \\
+S7-9 & 黑色素瘤 & missing cell types (Visium) & 黑色素瘤 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{比较方法与实现}
+比较方法包括：原始NNLS（PR-NNLS的直接母体）；RCTD\cite{cable2022}，采用full doublet模式；SpatialDWLS\cite{dong2021,dries2021}；MuSiC\cite{wang2019music}；以及NLSDeconv\cite{chen2025nlsdeconv}。前四种方法均使用Spotless官方Nextflow流程与官方容器，按各自默认预处理运行，未使用真值调参。PR-NNLS在官方NNLS脚本副本中仅加入式\eqref{eq:weight}--\eqref{eq:sparse}，参考谱、交集基因与求解器（R包nnls）均保持不变。NLSDeconv使用作者发布的代码与其推荐的CPU版本SLS求解器；由于其Python与PyTorch版本与原作者环境不同，且运行中保留了预处理阶段的警告，本文仅将其作为精度参照，不纳入效率比较。
+
+所有Nextflow任务在同一台Windows主机的WSL2环境中串行执行（Nextflow 24.10.9，Docker），每个任务限制为4个CPU，并将OpenMP/BLAS线程数设为1；RCTD额外使用其4核并行参数。
+
+\subsection{评价指标}
+所有精度指标均由Spotless官方评价脚本计算\cite{sangaram2024}，本文未作任何修改。设位点$s$的真实比例为$\bm{q}_s$、预测比例为$\hat{\bm{p}}_s$，$K$为细胞类型数，$S$为位点数。主指标为平均Jensen--Shannon散度\cite{lin1991,drost2018}
+\begin{equation}
+\mathrm{JSD}=\frac{1}{S}\sum_{s=1}^{S}\Big[\tfrac12\mathrm{KL}\big(\bm{q}_s\,\Vert\,\bm{m}_s\big)+\tfrac12\mathrm{KL}\big(\hat{\bm{p}}_s\,\Vert\,\bm{m}_s\big)\Big],\qquad \bm{m}_s=\tfrac12(\bm{q}_s+\hat{\bm{p}}_s),
+\end{equation}
+以及逐位点均方根误差的平均值$\mathrm{RMSE}=\frac1S\sum_s\big[\frac1K\sum_k(q_{sk}-\hat p_{sk})^2\big]^{1/2}$和逐位点Pearson相关系数的平均值。细胞类型存在性判断将预测比例四舍五入到两位小数后与真值是否大于零比较，计算精确率、灵敏度和F1等指标；AUPRC与AUROC则以全部位点--细胞类型条目的连续预测值为得分计算\cite{saito2017}。由于存在性判断以0.005为实际界限，任何不低于该值的残余比例都会被计为阳性。
+
+\subsection{效率测量与统计描述}
+运行时间取Nextflow trace中各任务的realtime字段，涵盖数据读取、参考谱构建、求解和写出预测结果，不包括独立的评价步骤和容器启动；内存取同一记录的peak\_rss字段。每个方法在每个场景运行一次。速度比较采用逐场景配对比值，再取7个场景的中位数，而非累计时间之比。
+
+由于7个留出场景并非独立生物学重复，本文不进行显著性检验，而以中位数、配对差值或比值的中位数及范围、逐场景名次和胜出场景数进行描述性比较。验收标准在获得留出结果前确定：相对NNLS的配对JSD相对降幅中位数不低于5\%，配对RMSE差值中位数不大于0；相对RCTD和SpatialDWLS的配对加速中位数不低于2倍。早期探索中另设定了相对NNLS耗时增幅不超过30\%的目标。所有原始指标、运行记录和绘图脚本见数据与代码可用性说明。
+
+% ---------------------------------------------------------------- 3 结果
+\section{结果}
+\label{sec:results}
+
+\subsection{PR-NNLS在留出场景中取得最低的中位组成误差}
+\label{sec:res-heldout}
+在7个留出场景上，PR-NNLS的JSD与RMSE中位数分别为0.0550和0.0631，均为六种方法中最低（图\ref{fig:heldout}a,b；表\ref{tab:summary}）。RCTD为次优方法，JSD与RMSE中位数分别为0.0613和0.0707；SpatialDWLS、MuSiC、NNLS和NLSDeconv的JSD中位数分别为0.1026、0.1253、0.1507和0.2566。PR-NNLS在全部7个场景中JSD名次均位于前三，其中2个场景排名第一；RMSE名次的平均值为1.71，在六种方法中最好，RCTD和SpatialDWLS分别为2.29和2.86。
+
+与直接母体NNLS相比，PR-NNLS在7个场景中同时改善了全部12项官方指标（图\ref{fig:heldout}c,d）。JSD的配对相对降幅中位数为57.85\%（范围47.51\%--86.87\%），RMSE为41.58\%（29.12\%--62.40\%），F1绝对提高的中位数为0.182（0.119--0.278），精确率与灵敏度的中位提高分别为0.194和0.068。这一结果超过了预先设定的验收标准，其来源将在第\ref{sec:res-ablation}节通过开发阶段的消融加以分解。
+
+与强基线相比，PR-NNLS的优势具有场景依赖性。相对RCTD，PR-NNLS在4/7个场景中JSD更低、5/7个场景中RMSE更低，配对差值中位数分别为$-0.0026$和$-0.0053$；相对SpatialDWLS，PR-NNLS在4/7个场景中RMSE更低，但JSD仅在2/7个场景中更低。在小脑（单核）场景中，PR-NNLS的JSD为0.0081，明显低于RCTD的0.0500和SpatialDWLS的0.1841；在黑色素瘤场景中，PR-NNLS同样取得最低的JSD与RMSE。相反，在肾脏和鳞状细胞癌场景中，SpatialDWLS和RCTD的JSD更低（肾脏：PR-NNLS 0.1775，SpatialDWLS 0.1457，RCTD 0.1545）。肾脏场景也是所有方法误差最大的场景之一，NNLS的JSD高达0.4212。可见，PR-NNLS在中位数意义上取得了最低组成误差，但不应理解为在每个场景中均优于复杂方法。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_heldout_accuracy.pdf}
+\caption{留出场景上的组成估计精度。(a) JSD与(b) RMSE热图，行是方法，列是7个留出场景及其中位数；红框标出每列最优方法。(c,d) PR-NNLS与原始NNLS在各场景中的JSD和F1配对变化，每条连线为一个场景。}
+\label{fig:heldout}
+\end{figure}
+
+\input{tables/tab_summary}
+
+\subsection{泊松重加权是精度提升的主要来源}
+\label{sec:res-ablation}
+为理解上述精度提升的来源，本文在3个开发场景上以$2\times2$设计分离重加权与稀疏化两个因素（图\ref{fig:ablation}a--c）。仅加入重加权即可使JSD较NNLS降低56.8\%、59.2\%和56.2\%，RMSE降低41.2\%、44.5\%和45.4\%，F1提高0.086、0.085和0.106。相比之下，仅对NNLS结果进行稀疏化几乎不改变组成误差（JSD变化$-3.6\%$、$-3.6\%$和$+0.05\%$），但F1分别提高0.085、0.081和0.019。两者结合后，JSD相对NNLS共降低62.3\%、65.1\%和57.3\%，F1提高0.201、0.211和0.182。
+
+这一结果表明，组成误差的改善几乎全部来自方差假设的改变，而稀疏化主要作用于存在性判断。值得注意的是，稀疏化在重加权之后带来的F1增益（0.115、0.126和0.076）大于其直接作用于NNLS时的增益，尤其在肾脏场景中前者是后者的4倍。重加权使真实存在细胞类型的比例估计更准确，从而使残余的低比例伪信号与真实信号更容易用固定阈值区分。
+
+本文在开发阶段还考察了参考谱预处理的作用（附表\ref{tab:refprep}）。在大脑皮层开发场景中，采用RCTD的差异基因集合、RCTD式UMI归一化参考谱以及经fitBulk校正的参考谱，均未改善NNLS的JSD（0.1342、0.1366和0.1362，NNLS为0.1332），随机抽取同等数量基因则明显变差（0.1801）。在校正参考谱上加入重加权后JSD降至0.0565，与直接在原始参考谱上重加权的0.0575接近。因此，PR-NNLS未采用任何额外预处理，保持了NNLS的全部输入。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_ablation_detection.pdf}
+\caption{重加权与稀疏化的作用。(a--c) 3个开发场景中的$2\times2$消融，比较NNLS、NNLS+稀疏化、仅重加权和PR-NNLS（两者结合）的JSD、RMSE与F1。(d) 仅重加权模型被判为“存在”的位点--细胞类型条目按预测比例分箱后的假阳性与真阳性数量（3个开发场景合并，纵轴为对数刻度）；阴影区域为低于2\%的预测。(e) 7个留出场景中六种方法的精确率与灵敏度，每个点为一个场景。}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{低比例预测集中了大部分假阳性}
+\label{sec:res-sparse}
+误差诊断解释了稀疏化的作用机制（图\ref{fig:ablation}d）。在仅重加权的模型中，3个开发场景合并后，预测比例低于2\%而被官方指标判为阳性的条目共2569个，其中2497个（97.2\%）为假阳性，真阳性仅72个；而预测比例不低于10\%的条目以真阳性为主。同时，这3个开发场景中不存在真实比例介于0与2\%之间的条目，说明在该类模拟条件下，低于2\%的预测主要是拟合残差而非真实信号。
+
+稀疏化的代价同样需要说明。在4个开发场景中，稀疏化使灵敏度下降0.007--0.019。在包含稀有细胞类型的S1-8场景中，少突胶质细胞仅在22个位点中存在，仅重加权模型检出20个，PR-NNLS检出18个（附表\ref{tab:rare}）。此外，肾脏场景中预测比例不低于10\%的假阳性仍有579个，这部分错误不能通过阈值解决。因此，稀疏化应理解为针对低比例残余信号的后处理，而不是对稀有细胞检测的改进。
+
+\subsection{存在性判断：较高灵敏度与中等精确率}
+\label{sec:res-detect}
+在细胞类型存在性判断上，PR-NNLS的F1中位数为0.787，高于RCTD（0.694）、NNLS（0.600）、MuSiC（0.502）和NLSDeconv（0.415），但低于SpatialDWLS（0.890）。PR-NNLS在6/7个场景中F1高于RCTD，仅在1/7个场景中高于SpatialDWLS。图\ref{fig:ablation}e显示了这一差异的来源：PR-NNLS灵敏度较高（中位数0.974），精确率中等（0.650）；SpatialDWLS的精确率明显更高（0.811），灵敏度相近（0.959）；RCTD灵敏度最高（0.997），但精确率较低（0.545）。也就是说，PR-NNLS仍会将部分不存在的细胞类型赋予高于2\%的比例。
+
+基于连续预测值的排序类指标呈现出不同的结果。RCTD在AUPRC与AUROC上整体优于PR-NNLS，PR-NNLS仅在2/7和0/7个场景中分别高于RCTD（附图\ref{fig:supp}）。这一现象与稀疏化有关：将低比例置零会丢失低比例区间内的排序信息，有利于阈值化后的存在性判断，却不利于依赖全部连续得分的排序指标。若应用目标侧重于细胞存在性的高精确率判断，SpatialDWLS仍是更合适的选择；若侧重于整体组成比例的准确估计，PR-NNLS提供了更低的组成误差。
+
+\subsection{PR-NNLS以接近NNLS的代价获得接近复杂方法的精度}
+\label{sec:res-eff}
+在统一的4核预算下，PR-NNLS的单任务运行时间中位数为14.9秒，NNLS为9.6秒，MuSiC、SpatialDWLS和RCTD分别为51.7、84.0和184.0秒（图\ref{fig:efficiency}a；附表\ref{tab:runtime}）。逐场景配对比较显示，RCTD、SpatialDWLS和MuSiC的运行时间分别是PR-NNLS的10.00倍（范围4.24--16.94）、5.79倍（5.14--18.04）和3.73倍（2.48--10.48），均达到预设的2倍以上加速标准（图\ref{fig:efficiency}b）。因此，在准确性--计算成本平面上，PR-NNLS位于误差低、耗时短的区域，而误差相近的RCTD需要约一个数量级的运行时间。
+
+与NNLS相比，PR-NNLS的配对运行时间比中位数为1.51倍（1.42--2.46倍），7个场景累计耗时为166.4秒与104.0秒（1.60倍），未达到早期设定的“增幅不超过30\%”目标。额外时间来自5轮加权NNLS求解，与第\ref{sec:methods}节的复杂度分析一致；由于数据读取等固定开销占据了相当比例的任务时间，端到端增幅远小于求解次数的增加倍数。
+
+峰值内存方面，PR-NNLS与NNLS的中位数均为1.3 GB，RCTD、SpatialDWLS和MuSiC分别为2.7、4.5和6.6 GB，配对比值中位数分别为PR-NNLS的1.97、2.41和3.01倍（图\ref{fig:efficiency}c）。在大脑皮层和黑色素瘤两个参考数据较大的场景中，NNLS和PR-NNLS的峰值内存达到4.5--6.3 GB，主要来自参考数据的读取；黑色素瘤场景中PR-NNLS的峰值内存（5.6 GB）高于NNLS（4.5 GB），因此不能认为PR-NNLS在所有场景中都节省内存。
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_efficiency.pdf}
+\caption{准确性与计算效率的权衡（5种方法，同一4核预算，单次测量）。(a) 运行时间（对数刻度）与JSD，大点为7个场景的中位数，小点为单个场景。(b) 各方法与PR-NNLS的逐场景运行时间比值，横线为中位数；比值大于1表示比PR-NNLS慢。(c) 各任务的峰值常驻内存，横线为中位数。NLSDeconv因计时口径和运行环境不同未纳入比较。}
+\label{fig:efficiency}
+\end{figure}
+
+% ---------------------------------------------------------------- 4 讨论
+\section{讨论}
+\label{sec:discussion}
+本文的核心发现是，在简单回归框架中，噪声方差假设对反卷积精度的影响远大于预处理或模型复杂度上的改动。保持NNLS的参考谱、基因集合和求解器不变，仅以预测均值构造泊松型权重，就使组成误差下降约一半，并在留出模拟场景中取得与RCTD相当或更低的中位误差。这为Spotless基准中“简单回归模型优于约半数专门方法”的观察\cite{sangaram2024}提供了一种机制性解释：回归框架的主要不足之一，在于等权最小二乘对计数噪声结构的错误设定，而非线性混合模型本身表达能力不足。
+
+从加权最小二乘的角度看，NNLS、PR-NNLS与DWLS类方法对应三种方差假设（图\ref{fig:framework}b）。等权NNLS使高表达基因主导拟合；DWLS的相对误差形式对应方差与均值平方成正比，会放大低表达基因的影响，因此需要阻尼处理\cite{tsoucas2019,dong2021}；泊松权重介于两者之间，与测序计数的经验方差结构更为一致\cite{svensson2020,townes2019}。RCTD在泊松--对数正态模型中进一步刻画了基因特异的平台效应与过度离散\cite{cable2022}，在开发阶段的3个场景中其组成误差仍低于PR-NNLS。本文结果表明，复杂模型的大部分精度优势可以由泊松方差这一项近似获得，而平台效应、过度离散等更细致的建模则以约一个数量级的计算代价换取场景依赖的额外收益。
+
+与近邻方法相比，PR-NNLS的定位较为明确。MuSiC利用多个体参考的跨个体方差确定基因权重\cite{wang2019music}，其权重依赖参考数据结构；NLSDeconv同样以非负最小二乘为核心并强调效率\cite{chen2025nlsdeconv}，但在本文的运行环境中精度较低，这一比较受环境差异影响，需在作者推荐环境下进一步确认；CSsingle同样采用迭代重加权最小二乘，并重点校正细胞RNA含量差异\cite{shen2026cssingle}。PR-NNLS并不主张迭代重加权或阈值化本身为首创，其贡献在于以最小改动隔离了方差假设这一因素，在统一、可复现的基准中量化了其精度收益和计算代价，并给出与泊松最大似然的理论联系。
+
+在应用上，PR-NNLS适合作为大规模空间数据的快速初筛或默认基线。其单位点计算独立、实现只需在现有NNLS脚本中增加数行代码，峰值内存与NNLS相当，适合在个人计算机上处理较大样本，也便于在Visium HD等高分辨率数据上进一步并行化\cite{oliveira2025}。在需要高精确率判断某种细胞是否存在，或面对类似肾脏、鳞状细胞癌等复杂场景时，SpatialDWLS或RCTD仍可能提供更可靠的结果。
+
+本研究存在以下局限。第一，全部定量评价基于模拟数据，7个留出场景共享同一模拟框架，不等同于独立供体；参考细胞与合成位点之间的细胞来源是否重叠仍需进一步核查，真实组织数据上的应用尚未开展。第二，稀疏化阈值由开发场景确定，开发数据中不存在真实比例低于2\%的条目，因此阈值对极低丰度细胞的影响尚未被充分检验；稀有细胞检出数下降的例子也提示该阈值可能需要随应用目标调整。第三，迭代轮数固定为5轮，未分析收敛行为和轮数敏感性，且参考谱尺度与计数期望的对应关系只是近似。第四，效率评价为单次测量，运行时间包含数据读取等固定开销，未区分冷启动与热启动；NLSDeconv因计时口径不同未纳入比较。第五，SpatialDWLS在4个场景中的Pearson相关系数为缺失值，相关指标的比较不完整。这些问题界定了本文结论的适用范围，也指明了后续工作的方向，包括在真实空间数据上进行应用验证、在新的未见场景上测试阈值的稳健性、分析迭代收敛性以及开展重复计时测量。
+
+% ---------------------------------------------------------------- 5 结论
+\section{结论}
+本文提出了泊松方差重加权非负最小二乘方法PR-NNLS。该方法在NNLS基础上仅增加固定轮数的泊松型重加权与低比例稀疏化，其不动点在一定条件下对应恒等链接泊松回归的最大似然解。在官方Spotless基准的7个留出模拟场景中，PR-NNLS取得了六种方法中最低的JSD与RMSE中位数，相对NNLS的组成误差降幅中位数超过40\%，运行时间约为RCTD的十分之一、内存与NNLS相当。结果表明，在空间转录组反卷积中，选择与计数数据相符的方差假设，可以在几乎不增加实现复杂度的条件下显著改善精度；PR-NNLS为大规模数据分析提供了一种准确、轻量且易于复现的选择。其在真实组织和极低丰度细胞上的表现仍有待进一步验证。
+
+% ---------------------------------------------------------------- 声明
+\section*{数据与代码可用性}
+Spotless基准流程与官方评价脚本来自 \url{https://github.com/saeyslab/spotless-benchmark}（commit a7a6066），模拟数据来自其Zenodo发布（版本7）。NLSDeconv来自 \url{https://github.com/tinachentc/NLSDeconv}（commit 3bbe0a5）。本文全部42条评价指标、35条运行记录、复算统计量与绘图脚本保存在本研究代码仓库的 \texttt{Spotless-lightweight/manuscript\_v1/} 目录。PR-NNLS的完整实现脚本将在投稿前公开。【作者待补：公开仓库地址、永久存档DOI与许可证】
+
+\section*{作者贡献、资助与利益冲突}
+【作者待补】
+
+\section*{人工智能辅助声明}
+本文在文献整理、统计复算、绘图脚本与初稿撰写中使用了生成式人工智能工具辅助，全部数值由原始结果文件复算，作者对内容负责。具体披露方式按目标期刊要求调整。
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+% ---------------------------------------------------------------- 附录
+\clearpage
+\appendix
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{table}{0}\setcounter{figure}{0}
+\section*{补充材料}
+\addcontentsline{toc}{section}{补充材料}
+
+\begin{table}[h]
+\centering
+\caption{开发阶段的参考谱预处理变体（大脑皮层开发场景S1-1，官方评价脚本输出）。各变体只改变NNLS的基因集合或参考谱，不改变求解器；最后一行为在校正参考谱上加入重加权。}
+\label{tab:refprep}
+\small
+\begin{tabular}{lccc}
+\toprule
+设置 & JSD & RMSE & F1 \\
+\midrule
+NNLS（全部交集基因，原始参考谱） & 0.1332 & 0.0573 & 0.628 \\
+RCTD差异基因集合（2229个基因） & 0.1342 & 0.0584 & 0.638 \\
+随机抽取2229个基因（单次抽样） & 0.1801 & 0.0681 & 0.614 \\
+RCTD式UMI归一化参考谱（全部基因） & 0.1366 & 0.0606 & 0.630 \\
+UMI归一化参考谱 + RCTD基因集合 & 0.1377 & 0.0619 & 0.642 \\
+fitBulk校正参考谱 + RCTD基因集合 & 0.1362 & 0.0608 & 0.641 \\
+fitBulk校正参考谱 + 重加权 & 0.0565 & 0.0364 & 0.735 \\
+原始参考谱 + 重加权（PR-NNLS未稀疏化） & 0.0575 & 0.0337 & 0.714 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{稀有细胞类型压力测试（开发场景S1-8，大脑皮层区域化稀有细胞类型模式）。数字为真值存在该细胞类型的位点数，以及仅重加权模型与PR-NNLS的检出数；其余12种细胞类型两种模型检出数相同。}
+\label{tab:rare}
+\small
+\begin{tabular}{lccc}
+\toprule
+细胞类型 & 真值阳性位点 & 仅重加权检出 & PR-NNLS检出 \\
+\midrule
+Oligo & 22 & 20 & 18 \\
+L5 IT & 78 & 74 & 71 \\
+L6 CT & 71 & 69 & 67 \\
+L4 & 121 & 118 & 115 \\
+Sst & 90 & 90 & 88 \\
+Astro & 140 & 140 & 139 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{tables/tabS_runtime}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/figS1_other_metrics.pdf}
+\caption{留出场景中的其他官方指标。每个点为一个场景，横线为中位数；SpatialDWLS在4个场景中的Pearson相关系数为缺失值（NA），不作零值处理。}
+\label{fig:supp}
+\end{figure}
+
+\clearpage
+
+
+
+\input{tables/tabS_full_metrics}
+
+\end{document}

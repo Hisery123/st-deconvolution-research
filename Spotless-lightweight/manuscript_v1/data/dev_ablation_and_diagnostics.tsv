@@ -1,0 +1,68 @@
+table	scenario	arm	field	value	source
+ablation	S1-1	NNLS	JSD	0.133245047253274	development_metrics_transcribed.tsv
+ablation	S1-1	NNLS	RMSE	0.057328512915101	development_metrics_transcribed.tsv
+ablation	S1-1	NNLS	F1	0.628	development_metrics_transcribed.tsv
+ablation	S1-4	NNLS	JSD	0.139204919855248	development_metrics_transcribed.tsv
+ablation	S1-4	NNLS	RMSE	0.0598770501857864	development_metrics_transcribed.tsv
+ablation	S1-4	NNLS	F1	0.611	development_metrics_transcribed.tsv
+ablation	S5-1	NNLS	JSD	0.358510741815903	development_metrics_transcribed.tsv
+ablation	S5-1	NNLS	RMSE	0.128194425679738	development_metrics_transcribed.tsv
+ablation	S5-1	NNLS	F1	0.495	development_metrics_transcribed.tsv
+ablation	S1-1	NNLS+Sparsify	JSD	0.128428	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T, log transcription)
+ablation	S1-1	NNLS+Sparsify	RMSE	0.05715394	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T)
+ablation	S1-1	NNLS+Sparsify	F1	0.713	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T)
+ablation	S1-4	NNLS+Sparsify	JSD	0.1342302	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T)
+ablation	S1-4	NNLS+Sparsify	RMSE	0.05967007	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T)
+ablation	S1-4	NNLS+Sparsify	F1	0.692	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T)
+ablation	S5-1	NNLS+Sparsify	JSD	0.35869	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T)
+ablation	S5-1	NNLS+Sparsify	RMSE	0.1283048	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T)
+ablation	S5-1	NNLS+Sparsify	F1	0.514	journal 2026-12-17_spotless_heldout_checkpoint.md sec2 (A0-T)
+ablation	S1-1	Reweight	JSD	0.0575240766839978	development_metrics_transcribed.tsv (A4_simple)
+ablation	S1-1	Reweight	RMSE	0.0337209213102098	development_metrics_transcribed.tsv (A4_simple)
+ablation	S1-1	Reweight	F1	0.714	development_metrics_transcribed.tsv (A4_simple)
+ablation	S1-4	Reweight	JSD	0.0567509165577871	development_metrics_transcribed.tsv (A4_simple)
+ablation	S1-4	Reweight	RMSE	0.0332393923009155	development_metrics_transcribed.tsv (A4_simple)
+ablation	S1-4	Reweight	F1	0.696	development_metrics_transcribed.tsv (A4_simple)
+ablation	S5-1	Reweight	JSD	0.157095342740393	development_metrics_transcribed.tsv (A4_simple)
+ablation	S5-1	Reweight	RMSE	0.0700246270545956	development_metrics_transcribed.tsv (A4_simple)
+ablation	S5-1	Reweight	F1	0.601	development_metrics_transcribed.tsv (A4_simple)
+ablation	S1-1	PR-NNLS	JSD	0.05029557	development_metrics_transcribed.tsv (A5_A, R print rounded)
+ablation	S1-1	PR-NNLS	RMSE	0.03320271	development_metrics_transcribed.tsv (A5_A)
+ablation	S1-1	PR-NNLS	F1	0.829	development_metrics_transcribed.tsv (A5_A)
+ablation	S1-4	PR-NNLS	JSD	0.04861382	development_metrics_transcribed.tsv (A5_A)
+ablation	S1-4	PR-NNLS	RMSE	0.03248411	development_metrics_transcribed.tsv (A5_A)
+ablation	S1-4	PR-NNLS	F1	0.822	development_metrics_transcribed.tsv (A5_A)
+ablation	S5-1	PR-NNLS	JSD	0.1530886	development_metrics_transcribed.tsv (A5_A)
+ablation	S5-1	PR-NNLS	RMSE	0.06963066	development_metrics_transcribed.tsv (A5_A)
+ablation	S5-1	PR-NNLS	F1	0.677	development_metrics_transcribed.tsv (A5_A)
+fp_bins	S1-1	Reweight	FP	437,470,507,264,125	journal 2026-12-17_spotless_A5_dual_track.md sec2 (A5-D0; bins <1%,[1,2),[2,5),[5,10),>=10%)
+fp_bins	S1-1	Reweight	TP	3,15,51,136,2065	journal A5_dual_track sec2
+fp_bins	S1-4	Reweight	FP	393,472,484,218,83	journal A5_dual_track sec2
+fp_bins	S1-4	Reweight	TP	9,9,34,127,1722	journal A5_dual_track sec2
+fp_bins	S5-1	Reweight	FP	326,399,580,393,579	journal A5_dual_track sec2
+fp_bins	S5-1	Reweight	TP	13,23,74,165,1501	journal A5_dual_track sec2
+detect	S1-8	Astro	positives/Reweight/PR-NNLS	140/140/139	journal A5_dual_track sec2
+detect	S1-8	Endo	positives/Reweight/PR-NNLS	113/113/113	journal A5_dual_track sec2
+detect	S1-8	L23IT	positives/Reweight/PR-NNLS	127/127/127	journal A5_dual_track sec2
+detect	S1-8	L4	positives/Reweight/PR-NNLS	121/118/115	journal A5_dual_track sec2
+detect	S1-8	L5IT	positives/Reweight/PR-NNLS	78/74/71	journal A5_dual_track sec2
+detect	S1-8	L5PT	positives/Reweight/PR-NNLS	96/96/96	journal A5_dual_track sec2
+detect	S1-8	L6b	positives/Reweight/PR-NNLS	81/80/80	journal A5_dual_track sec2
+detect	S1-8	L6CT	positives/Reweight/PR-NNLS	71/69/67	journal A5_dual_track sec2
+detect	S1-8	L6IT	positives/Reweight/PR-NNLS	153/152/152	journal A5_dual_track sec2
+detect	S1-8	Lamp5	positives/Reweight/PR-NNLS	110/110/110	journal A5_dual_track sec2
+detect	S1-8	Macrophage	positives/Reweight/PR-NNLS	113/113/113	journal A5_dual_track sec2
+detect	S1-8	NP	positives/Reweight/PR-NNLS	89/89/89	journal A5_dual_track sec2
+detect	S1-8	Oligo	positives/Reweight/PR-NNLS	22/20/18	journal A5_dual_track sec2
+detect	S1-8	Pvalb	positives/Reweight/PR-NNLS	153/153/153	journal A5_dual_track sec2
+detect	S1-8	Sncg	positives/Reweight/PR-NNLS	122/122/122	journal A5_dual_track sec2
+detect	S1-8	Sst	positives/Reweight/PR-NNLS	90/90/88	journal A5_dual_track sec2
+detect	S1-8	Vip	positives/Reweight/PR-NNLS	115/115/115	journal A5_dual_track sec2
+detect	S1-8	VLMC	positives/Reweight/PR-NNLS	131/131/131	journal A5_dual_track sec2
+refprep	S1-1	NNLS (A0)	JSD/RMSE/F1	0.133245047253274/0.057328512915101/0.628	journal 2026-12-17_spotless_A4_checkpoint.md sec2
+refprep	S1-1	A1 RCTD gene set	JSD/RMSE/F1	0.134197967282197/0.0583844496959912/0.638	journal A4_checkpoint sec2
+refprep	S1-1	A2 random genes	JSD/RMSE/F1	0.180054171765437/0.0681106554813056/0.614	journal A4_checkpoint sec2
+refprep	S1-1	A3a UMI-normalized profile	JSD/RMSE/F1	0.136591755030143/0.0606271967221752/0.63	journal A4_checkpoint sec2
+refprep	S1-1	A3a_sub	JSD/RMSE/F1	0.137714117506673/0.0619221297209641/0.642	journal A4_checkpoint sec2
+refprep	S1-1	A3b fitBulk-corrected profile	JSD/RMSE/F1	0.136248696440192/0.0607891193326572/0.641	journal A4_checkpoint sec2
+refprep	S1-1	A4 A3b+reweight	JSD/RMSE/F1	0.0564689823032004/0.0364413123080693/0.735	journal A4_checkpoint sec2
