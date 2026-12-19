@@ -1,3 +1,9 @@
+## 2026-12-19 最新执行队列｜PR-NNLS Gold数据预检断点
+
+先读 [今日检查点与下一条命令](RESEARCH_JOURNAL/2026-12-19_spotless_pr_nnls_gold_preflight_checkpoint.md) 与 [12-18完整实验任务清单](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md)。P0-1 实际三个R脚本/上游HEAD/历史留出目录已定位并读出（原始文件哈希与同步未完成）；P0-2 的尺度、来源和ID核查尚待验证。Gold三数据目录、15份空间RDS及reference已确认存在，预先选 Gold1 FOV0，尚未读取RDS/运行实验。**明日只执行日志第3节已给出的只读 Docker 预检**；随后核对官方metrics.R/Gold评价、必要的数据身份和尺度，再两方法小试；按旧清单继续P1全计划、P2–P6，不重复已完成42次/下载/盘点。无新增预测、指标或本地代码修改；保持方法冻结，完整记录负结果，优先保障学位论文独立贡献。
+
+---
+
 ## 2026-12-18 最新执行队列｜PR-NNLS（A5-A）投稿前最小补实验
 
 见 [逐项任务、状态及验收标准](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md) 和 [本日检查点](RESEARCH_JOURNAL/2026-12-18_spotless_pr_nnls_checkpoint.md)。依序 P0原始材料及数据审计 → P1 Gold/Visium真实数据与空间图 → P2 完整消融与权重对照 → P3 参数与未见确认 → P4 重复计时/规模 → P5 条件强基线与近邻 → P6 v2论文。**明日唯一动作：只读盘点本地脚本、原始实验目录和版本。** 新实验均未执行；已有开发消融与42/35证据不重复，旧队列只作为历史记录。
