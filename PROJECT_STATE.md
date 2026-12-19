@@ -1,3 +1,14 @@
+# 2026-12-19 日终最新检查点｜PR-NNLS 本地恢复，Gold 数据定位完成，明日续做
+
+**2026-12-20 唯一下一步：执行 [今日检查点与下一条命令](RESEARCH_JOURNAL/2026-12-19_spotless_pr_nnls_gold_preflight_checkpoint.md) 第3节只读 Docker/RDS 预检（命令已给用户、尚无执行回执）。** 不重复今天的盘点、不重新下载数据、不重跑旧42次。[12-18完整实验任务清单](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md) 仍为整体执行顺序，本日状态覆盖其中过时的第一步。
+
+- [USER_WINDOWS_VERIFIED] 本地 Spotless HEAD `a7a606695906147881661d5b0c77b8e098258824`，路径 `D:\paper\spotless-benchmark` / `/mnt/d/paper/spotless-benchmark`。三R脚本完整内容、heldout_v1七目录及代表预测/trace均经终端盘点，脚本实际哈希及完整原始文件同步仍待做。PR-NNLS冻结五轮权重及2%阈值与代码一致，A4_simple无阈值，原NNLS无两项。首次命令仅引号错误，后续纠正。
+- [USER_WINDOWS_DATA_LOCATED] Gold1 seqFISH+ cortex-SVZ 7 FOV、Gold2 OB 7 FOV、Gold3 STARmap VISp 一份RDS及相应reference存在；standards压缩包及解压目录已在本地。官方Gold配置、历史NNLS pilot和评价workflow已读，实际Gold数据对象/参考层、ID、标签评价与数据来源仍待核实；15份不能视作15独立供体。Gold1 FOV0 预先指定，先作NNLS vs PR-NNLS小试，不后验挑选，不改参数。
+- [STATUS] P0-1、P0-2 PARTIAL；P1-1定位完成但预测评价未运行，P1-2 Visium、P2消融/机制、P3敏感性及新未见验证、P4重复效率、P5比较查新、P6新稿仍PLANNED；旧开发消融已做部分。用户今日休息，**无新增实验、无新指标、无本地文件修改**。
+- [BOUNDARY] 优先学位论文独立方法贡献，其次SCI；保留所有负结果与旧效率FAIL（相对NNLS+51.35%）及NA，不声称创新已证实、全面胜出或统计显著。创新支线暂停，旧稿和既有CTW/CARR不改。Windows由用户操作，一次一条命令，公仓不上传受限原始数据。
+
+---
+
 # 2026-12-18 日终最新检查点｜PR-NNLS 初稿已上传，恢复最小必要补实验
 
 **明日（12-19）只做第一步：核实已有本地完整R脚本、heldout_v1目录和Git版本（只读盘点，用户手动操作）。** 最新 [实验任务清单](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md) 与 [今日科研日记](RESEARCH_JOURNAL/2026-12-18_spotless_pr_nnls_checkpoint.md) 优先于下方历史待办。
