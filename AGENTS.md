@@ -1,3 +1,7 @@
+## 2026-12-19 日终最新交接（优先于昨日待办）
+
+先读 [PROJECT_STATE.md](PROJECT_STATE.md) 顶部、[今日检查点与下一条命令](RESEARCH_JOURNAL/2026-12-19_spotless_pr_nnls_gold_preflight_checkpoint.md)、[12-18完整实验任务清单](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md) 与 [RESEARCH_SKILL_V2.0.md](RESEARCH_SKILL_V2.0.md)。用户决定今日停止明日继续。已从Windows终端核验本地Spotless版本、三个核心脚本、heldout_v1目录、官方Gold数据和配置存在；**下一次只从日志第3节RDS只读预检继续（尚未执行）**，不用重新盘点或下载。P0尚未全完成，Gold/Visium新实验尚未运行；冻结PR-NNLS，严格区分已完成、计划与假设；学位论文独立方法贡献优先，SCI其次。不重跑旧42次、不依据已见结果选型、不隐瞒负结果、不改变创新分支或旧稿。用户手动Windows执行，一次一条命令。
+
 ## 2026-12-18 日终最新指令（覆盖昨日仅写初稿的阶段任务）
 
 今日初稿已上传并审阅，用户明日继续补必要实验。先读 [PROJECT_STATE.md](PROJECT_STATE.md) 顶部、[今日科研日记](RESEARCH_JOURNAL/2026-12-18_spotless_pr_nnls_checkpoint.md)、[PR-NNLS补实验任务清单](Spotless-lightweight/PR_NNLS_EXPERIMENT_QUEUE_20261218.md)、[RESEARCH_SKILL_V2.0.md](RESEARCH_SKILL_V2.0.md)。首步只读盘点实际本地脚本及现有留出实验，后续依清单逐项验证。冻结A5-A，不重跑42次、不改官方指标、不用已见rep2选型；真实数据无逐spot真值不得报定量误差，开发消融不得称独立验证；保留全部负结果。创新支线继续暂停，旧论文不改。Windows由用户操作，一次一条命令或短步骤。本次无新增实验。
