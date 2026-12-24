@@ -1,0 +1,5 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+2	c0/7fd34e	7182	runMethods (JB01_A5_A)	COMPLETED	0	2026-12-23 21:46:57.216	37.6s	36.6s	91.4%	3.1 GB	3.3 GB	239.6 MB	84 KB
+3	dd/13c037	7257	runMethods (JB01_RCTD)	COMPLETED	0	2026-12-23 21:47:34.869	6m 16s	6m 12s	142.9%	10.5 GB	13.7 GB	1.1 GB	259.6 KB
+4	c7/47e153	7348	runMethods (JB01_SpatialDWLS)	FAILED	137	2026-12-23 21:53:51.546	1m 57s	1m 57s	-	-	-	-	-
+1	7a/40c678	7405	runMethods (JB01_NNLS)	ABORTED	-	2026-12-23 21:55:49.154	-	-	-	-	-	-	-

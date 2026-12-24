@@ -1,0 +1,43 @@
+nextflow.enable.dsl=2
+
+process runPilot {
+    tag "$method"
+    container 'csangara/sp_nnls:latest'
+    cpus 4
+    maxForks 1
+    publishDir params.out, mode: 'copy', overwrite: false
+
+    input:
+    tuple val(method), path(method_r), path(sc), path(sp)
+
+    output:
+    path "${method}.tsv"
+
+    script:
+    """
+    export OMP_NUM_THREADS=1
+    export OPENBLAS_NUM_THREADS=1
+    export MKL_NUM_THREADS=1
+    export BLIS_NUM_THREADS=1
+
+    Rscript "$method_r" \
+      --sc_input "$sc" \
+      --sp_input "$sp" \
+      --annot celltype \
+      --output "${method}.tsv"
+    """
+}
+
+workflow {
+    sc = file("${params.root}/standards/reference/silver_standard_7_melanoma.rds")
+    sp = file("${params.root}/standards/silver_standard_7-9/melanoma_artificial_missing_celltypes_visium_rep2.rds")
+
+    jobs = Channel.of(
+        tuple("DWLS_style", file("${params.root}/candidate_experiments/weight_v1/run_DWLS_style.R"), sc, sp)
+    )
+
+    runPilot(jobs)
+}
+
+
+

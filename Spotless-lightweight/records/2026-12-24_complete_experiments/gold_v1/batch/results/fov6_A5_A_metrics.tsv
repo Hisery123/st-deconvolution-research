@@ -1,0 +1,2 @@
+"corr" "RMSE" "accuracy" "balanced_accuracy" "sensitivity" "specificity" "precision" "F1" "F2" "prc" "roc" "jsd"
+0.952842813626987 0.0519281506019503 0.948 0.842 0.706 0.978 0.8 0.75 0.723 0.757813212000839 0.848399653979238 0.0770846507141844

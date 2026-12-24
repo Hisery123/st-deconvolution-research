@@ -1,0 +1,10 @@
+"","Reference","NNLS","A5_A","RCTD","SpatialDWLS"
+"Bcells",1.454,0.031,0.005,0.991,0.133
+"CentralVeinEndothelialcells",0.675,0,0,1.107,0.078
+"Cholangiocytes",1.131,0,0.001,0.574,2.222
+"Hepatocytes",80.252,19.079,21.657,87.106,75.783
+"Kupffercells",3.052,31.936,36.039,5.5,19.183
+"LSECs",11.092,0,0,2.501,0.189
+"Mesothelialcells",0.765,0,0,0.601,0.025
+"PortalVeinEndothelialcells",1.133,0,0,0.631,0.097
+"Tcells",0.445,48.954,42.298,0.988,2.234

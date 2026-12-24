@@ -1,0 +1,11 @@
+{
+  "dataset": "s1_2_rep2",
+  "method": "NLSDeconv_SLS",
+  "spots": 801,
+  "selected_genes": 2343,
+  "celltypes": 18,
+  "dropped_celltypes": [],
+  "solver_seconds": 9.315669059753418,
+  "preprocess_prediction_seconds": 14.430623322004976,
+  "including_input_verification_seconds": 135.90946007199818
+}

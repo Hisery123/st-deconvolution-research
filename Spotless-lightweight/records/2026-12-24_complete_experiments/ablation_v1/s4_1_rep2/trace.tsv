@@ -1,0 +1,3 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+2	98/d7dafe	6152	runPilot (A4_simple)	COMPLETED	0	2026-12-23 20:24:31.202	13.6s	12.9s	94.3%	849.9 MB	1 GB	86.4 MB	109.9 KB
+1	07/286fdd	6211	runPilot (A0_T)	COMPLETED	0	2026-12-23 20:24:44.865	5.9s	5.2s	92.0%	774 MB	957.8 MB	86.4 MB	70 KB

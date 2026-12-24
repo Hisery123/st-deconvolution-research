@@ -1,0 +1,5 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	fa/86611f	6775	runTiming (NNLS_rep1)	COMPLETED	0	2026-12-24 15:30:19.885	11s	10.2s	72.7%	1.3 GB	1.5 GB	267 MB	20.5 KB
+3	5b/eb0469	6828	runTiming (RCTD_rep1)	COMPLETED	0	2026-12-24 15:30:30.962	1m 13s	1m 12s	141.4%	2.4 GB	2.7 GB	1.1 GB	89.3 KB
+2	bc/2d212f	6889	runTiming (A5_A_rep1)	COMPLETED	0	2026-12-24 15:31:43.626	13.3s	12.5s	72.2%	1.6 GB	1.8 GB	267 MB	18.4 KB
+4	a9/f46671	6947	runTiming (SpatialDWLS_rep1)	COMPLETED	0	2026-12-24 15:31:56.899	2m 17s	2m 16s	105.3%	5.5 GB	6.4 GB	308.2 MB	2.4 MB

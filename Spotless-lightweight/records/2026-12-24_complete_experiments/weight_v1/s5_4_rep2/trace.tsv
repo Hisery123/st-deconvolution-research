@@ -1,0 +1,2 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	30/3f69ef	4299	runPilot (DWLS_style)	COMPLETED	0	2026-12-24 11:06:14.921	20.2s	19.4s	81.0%	1.7 GB	1.9 GB	270.5 MB	102.8 KB

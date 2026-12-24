@@ -1,0 +1,11 @@
+{
+  "dataset": "s3_7_rep2",
+  "method": "NLSDeconv_SLS",
+  "spots": 692,
+  "selected_genes": 1453,
+  "celltypes": 8,
+  "dropped_celltypes": [],
+  "solver_seconds": 3.104063034057617,
+  "preprocess_prediction_seconds": 3.8351678879989777,
+  "including_input_verification_seconds": 29.307088012996246
+}

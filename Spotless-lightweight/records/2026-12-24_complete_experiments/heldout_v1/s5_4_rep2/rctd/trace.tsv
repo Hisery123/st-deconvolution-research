@@ -1,0 +1,2 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	b2/9c43e2	13697	runRCTD (1)	COMPLETED	0	2026-12-17 18:14:51.048	2m 49s	2m 48s	171.2%	2.9 GB	3.2 GB	1.1 GB	244.3 KB

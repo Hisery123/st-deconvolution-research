@@ -1,0 +1,2 @@
+task_id	hash	native_id	name	status	exit	submit	duration	realtime	%cpu	peak_rss	peak_vmem	rchar	wchar
+1	fe/b44f6c	15405	runSpatialDWLS (1)	COMPLETED	0	2026-12-17 18:38:17.508	5m 46s	5m 44s	100.3%	10.5 GB	14.5 GB	645.3 MB	3.1 MB
