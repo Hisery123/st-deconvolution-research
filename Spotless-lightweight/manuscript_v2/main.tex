@@ -1,0 +1,430 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx,booktabs,array,multirow}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{algorithm,algpseudocode}
+\usepackage{xcolor}
+\usepackage[numbers,sort&compress,square]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl,setspace,placeins}
+\setstretch{1.12}
+\newtheorem{proposition}{Proposition}
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}
+\renewcommand{\algorithmicensure}{\textbf{Output:}}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\makeatletter\newcommand{\tinput}[1]{\@@input #1 }\makeatother
+\newcommand{\pr}{PR-NNLS}
+\newcommand{\x}{\bm{x}}\newcommand{\y}{\bm{y}}\newcommand{\B}{\bm{B}}
+\renewcommand{\topfraction}{.9}\renewcommand{\textfraction}{.08}\renewcommand{\floatpagefraction}{.75}
+
+\title{\textbf{PR-NNLS: Poisson-type reweighted non-negative least squares for efficient cell-type deconvolution of spatial transcriptomics}}
+\author{[Author names to be added]\\ \small [Affiliations and corresponding author to be added]}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent\textbf{Background:} Spots in sequencing-based spatial transcriptomics usually contain several cells, so their cell-type composition has to be estimated from a single-cell reference. Non-negative least squares (NNLS) is among the cheapest estimators available, but it treats every gene as equally noisy and is therefore dominated by highly expressed genes.
+\textbf{Methods:} We describe \pr{}, a deconvolution method that fits each spot by NNLS on raw counts, re-estimates gene weights from the fitted means under a Poisson-type variance model for five rounds, and removes proportions below 2\%. It uses all shared genes and needs no marker selection, spatial smoothing or training. We show that an unfloored fixed point of the iteration solves the identity-link Poisson maximum-likelihood problem.
+\textbf{Results:} On seven held-out simulated scenarios from the Spotless benchmark, \pr{} had the lowest median Jensen--Shannon divergence (0.055) and root mean squared error (0.063) of six methods, against 0.151 and 0.089 for NNLS and 0.061 and 0.071 for RCTD. SpatialDWLS detected cell types more accurately (F1 0.890 against 0.787). Reweighting accounted for most of the gain in composition error, whereas thresholding mainly raised precision. The median task took 14.9~s, about one tenth of the time of RCTD and 1.5 times that of NNLS. Gains were smaller on 14 imaging-derived fields. On mouse liver Visium slides with a single-nucleus reference, \pr{} failed: like NNLS, it missed vein endothelial cells entirely and strongly overestimated immune cells, while RCTD recovered both.
+\textbf{Conclusions:} A mean-dependent variance model makes NNLS competitive when reference and spatial data are well matched, at a small computational cost. It does not correct for platform mismatch, which limits where the method should be used.
+
+\medskip
+\noindent\textbf{Keywords:} spatial transcriptomics; cell-type deconvolution; non-negative least squares; iteratively reweighted least squares; Poisson model; computational efficiency
+\end{abstract}
+
+\section{Introduction}
+
+Spatial transcriptomics measures gene expression together with position in the tissue \cite{stahl2016,marx2021,rao2021,moses2022}. In widely used capture-based assays the measurement unit is a spot that covers several cells, and even high-resolution assays are often analysed after binning \cite{stickels2021,chen2022stereo,oliveira2025}. The expression profile of a spot is then a mixture, and questions about where cell types reside depend on how well that mixture can be resolved. Reference-based deconvolution addresses the problem by combining the spatial counts with annotated single-cell or single-nucleus data and estimating the proportion of each cell type in each spot \cite{gaspard2025}.
+
+Existing methods differ mainly in how they describe noise and the differences between the two data sources. Probabilistic models such as RCTD \cite{cable2022}, cell2location \cite{kleshchevnikov2022} and Stereoscope \cite{andersson2020} specify a count distribution and, in the first two cases, terms for technical effects between platforms. CARD adds spatial correlation between neighbouring spots \cite{ma2022card}, and Tangram learns a mapping of single cells onto space \cite{biancalani2021}. Regression methods, including SPOTlight \cite{elosua2021}, SpatialDWLS \cite{dong2021}, SpatialDecon \cite{danaher2022} and Redeconve \cite{zhou2023redeconve}, estimate non-negative coefficients of reference profiles under various losses and constraints. Independent benchmarks agree that no method is best throughout and that accuracy depends on the tissue, the abundance pattern and above all the reference \cite{li2022bench,li2023bench,sangaram2024}. The Spotless benchmark also found that plain non-negative least squares (NNLS) outperformed several dedicated methods, which makes it a baseline worth improving \cite{sangaram2024}.
+
+The appeal of NNLS is easy to state. Each spot is a small convex problem with a standard active-set solver \cite{lawson1974}, there is nothing to train, and spots are independent of one another. Its weakness is equally clear. An unweighted squared loss is the natural choice if residuals have the same variance for every gene, but in sequencing counts the variance grows with the mean \cite{svensson2020,townes2019,hafemeister2019}. The few genes with the highest expression then determine the fit, and informative genes at moderate levels hardly contribute.
+
+Weighting genes by their expected variance is the classical remedy, and iteratively reweighted least squares (IRLS) is the standard way to do so when the variance depends on the fitted mean \cite{green1984,mccullagh1989}. Several deconvolution methods already use weights inside a non-negative regression. MuSiC derives them from between-subject and residual variation \cite{wang2019music}. DWLS and SpatialDWLS weight by the inverse square of the fitted expression, with a damping constant, and restrict the fit to signature genes \cite{tsoucas2019,dong2021}. CSsingle uses an iteratively reweighted model initialised by marker genes and corrects for differences in cellular RNA content \cite{shen2026cssingle}. The recent preprint SpaCoDA combines variance-weighted NNLS with a gene-level platform factor and cell-size correction \cite{fan2026spacoda}. In these methods the variance model comes together with marker selection, size factors, platform correction or subject-level information. It therefore remains hard to say how much accuracy the variance model contributes by itself, what it costs, and when it is not enough.
+
+Here we present \pr{} (Poisson-type reweighted NNLS), a small method built around that question. It works on raw counts and all shared genes, starts from an ordinary NNLS fit, reweights genes by the reciprocal of their fitted mean for a fixed number of rounds, and finally removes very small proportions. Reweighted least squares, NNLS and hard thresholding are all established tools, and we do not claim any of them as new. The contributions of this work are as follows:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item a complete and compact deconvolution procedure with two fixed settings, together with an analysis of what it estimates, including its relation to Poisson maximum likelihood and its behaviour under rescaling of the reference;
+\item a controlled comparison in which reference, genes and solver are held constant, so that the effects of the variance model, its exponent and the threshold can be separated;
+\item an evaluation of accuracy, run time and memory against five existing methods on simulated, imaging-derived and Visium data, which shows both where the method works and where it breaks down.
+\end{enumerate}
+
+\section{Methods}
+
+\subsection{Overview}
+\pr{} takes a single-cell reference with cell-type labels and a gene-by-spot count matrix, and returns the cell-type composition of every spot (Figure~\ref{fig:framework}a). It has three stages. The first averages the reference counts within each cell type. The second estimates non-negative coefficients spot by spot, starting from an unweighted fit and then alternating between updating gene weights and solving a weighted problem. The third converts coefficients to proportions and sets very small ones to zero. Reference construction, gene matching and the NNLS solver follow the NNLS implementation distributed with Spotless \cite{sangaram2024}; the reweighting stage and the threshold are what \pr{} adds to it. The settings, $T=5$ rounds and a threshold of $\tau=0.02$, were the same in every experiment except the sensitivity analysis.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig1_framework.pdf}
+\caption{The \pr{} method. (a) Reference counts are averaged per cell type over the genes shared with the spatial data. Each spot is fitted by ordinary NNLS and then by five rounds of weighted NNLS, in which the weights come from the fitted means of the previous round. Coefficients are scaled to sum to one, proportions below 2\% are set to zero, and the rest are rescaled. Matrices and bars are schematic. (b) Variance assumed for a gene with fitted mean $\mu$ by ordinary NNLS, by \pr{} and by inverse-square weights with the same floor. (c) Expected weighted squared residual of a gene if its counts are Poisson with mean $\mu$. Under \pr{} every gene with $\mu\geq1$ contributes equally on average.}
+\label{fig:framework}
+\end{figure}
+
+\subsection{Reference profile and gene matching}
+Let the reference contain cells $i=1,\dots,N$ with counts $r_{gi}$ and labels $c(i)\in\{1,\dots,K\}$, and let $n_k$ be the number of cells of type $k$. The profile of type $k$ is the mean count
+\begin{equation}
+b_{gk}=\frac{1}{n_k}\sum_{i:\,c(i)=k} r_{gi}.
+\label{eq:ref}
+\end{equation}
+Only genes present in both the reference and the spatial matrix are kept, which gives $\B\in\mathbb{R}_{\geq0}^{G\times K}$ and, for each spot, a count vector $\y\in\mathbb{R}_{\geq0}^{G}$ in the same gene order. No marker genes are selected, and neither matrix is normalised, log-transformed or scaled.
+
+\subsection{Mixture model and initial fit}
+The expected counts of a spot are modelled as a non-negative combination of the reference profiles,
+\begin{equation}
+\mathbb{E}[\y]=\bm{\mu}=\B\x,\qquad \x\in\mathbb{R}^{K}_{\geq0}.
+\label{eq:model}
+\end{equation}
+Because the columns of $\B$ are mean counts \emph{per cell}, $x_k$ is on the scale of a number of reference-equivalent cells, up to a capture-efficiency factor common to all types. The initial estimate ignores differences in variance:
+\begin{equation}
+\x^{(0)}=\argmin_{\x\geq\bm 0}\ \lVert\y-\B\x\rVert_2^2 .
+\label{eq:nnls}
+\end{equation}
+This convex problem is solved by the Lawson--Hanson active-set algorithm \cite{lawson1974}. The algorithm starts with all coefficients at zero, repeatedly frees the coefficient with the largest positive gradient $\bm{b}_k^{\top}(\y-\B\x)$, solves least squares on the free set, and steps back to the boundary whenever a free coefficient would become negative. It stops when no gradient is positive for a coefficient held at zero, that is, when the Karush--Kuhn--Tucker (KKT) conditions hold. Many coefficients are exactly zero at the solution, so NNLS already yields sparse compositions without an explicit penalty.
+
+\subsection{Poisson-type reweighting}
+If the variance of gene $g$ is $V_g$, the efficient least-squares criterion divides each squared residual by $V_g$. For Poisson counts $V_g=\mu_g$, which is unknown but can be replaced by the current fit. For $t=1,\dots,T$, \pr{} computes
+\begin{align}
+\bm{\mu}^{(t-1)}&=\B\x^{(t-1)}, \label{eq:mu}\\
+w_g^{(t)}&=\frac{1}{\sqrt{\max\!\big(\mu_g^{(t-1)},1\big)}}, \label{eq:weight}\\
+\x^{(t)}&=\argmin_{\x\geq\bm 0}\ \sum_{g=1}^{G}\big(w_g^{(t)}\big)^2\big(y_g-\bm{b}_{g\cdot}^{\top}\x\big)^2 . \label{eq:wnnls}
+\end{align}
+Problem \eqref{eq:wnnls} is an ordinary NNLS problem in the row-scaled data $\mathrm{diag}(\bm{w})\B$ and $\mathrm{diag}(\bm{w})\y$, so the same solver is used. The weights depend on fitted means rather than observed counts. An observed zero therefore does not receive a large weight merely because it is zero. The floor of one count keeps the weights bounded for genes with very low fitted means, where $1/\mu_g$ would otherwise diverge; for those genes the variance is taken to be constant, and hence larger than the Poisson value.
+
+The choice of variance model has a direct effect on which genes drive the fit (Figure~\ref{fig:framework}b,c). With Poisson counts the expected squared residual of a gene is $\mu_g$, so in an unweighted fit the influence of a gene is proportional to its expression. Dividing by $\mu_g$ equalises the expected contribution of all genes above the floor. Dividing by $\mu_g^2$, the weight used in DWLS-type methods \cite{tsoucas2019,dong2021}, goes further and makes highly expressed genes contribute least. The three choices correspond to a variance that is constant, proportional to the mean, and proportional to its square.
+
+\subsection{Relation to Poisson maximum likelihood}
+\begin{proposition}\label{prop:fixed}
+Let $\x^{\ast}\geq\bm0$ be a fixed point of \eqref{eq:mu}--\eqref{eq:wnnls} with $\mu^{\ast}_g=\bm{b}_{g\cdot}^{\top}\x^{\ast}\geq1$ for all $g$. Then $\x^{\ast}$ maximises the identity-link Poisson log-likelihood $\ell(\x)=\sum_g\,[\,y_g\log(\bm{b}_{g\cdot}^{\top}\x)-\bm{b}_{g\cdot}^{\top}\x\,]$ over $\x\geq\bm0$.
+\end{proposition}
+\begin{proof}
+At a fixed point, $\x^\ast$ solves \eqref{eq:wnnls} with squared weights $1/\mu_g^{\ast}$. The KKT conditions of that problem are, for every $k$,
+\[
+\sum_g \frac{b_{gk}\,(y_g-\mu_g^{\ast})}{\mu_g^{\ast}}\ \leq\ 0,\quad\text{with equality if } x_k^{\ast}>0 .
+\]
+The left-hand side equals $\sum_g b_{gk}(y_g/\mu^{\ast}_g-1)=\partial\ell/\partial x_k$ at $\x^{\ast}$, so these are also the KKT conditions for maximising $\ell$ over $\x\geq\bm0$. Since $\ell$ is concave, they are sufficient for a global maximum.
+\end{proof}
+
+The proposition explains the form of the weights but should not be read as a claim about the output of the algorithm. \pr{} runs a fixed number of rounds without a convergence test, the floor is active for weakly expressed genes, and we do not prove that the iteration converges. The method is best described as a Poisson-motivated reweighted estimator. The same likelihood can be maximised directly with multiplicative updates of expectation--maximisation type \cite{shepp1982,leeseung1999}; the reweighted form has the practical advantage of reusing a fast active-set solver whose intermediate solutions are already sparse.
+
+\subsection{Effect of scaling the reference}
+\begin{proposition}\label{prop:scale}
+Let $\B$ have full column rank. (i) Replacing $\B$ by $c\B$ with $c>0$ leaves the estimated proportions unchanged. (ii) Replacing $\B$ by $\B\,\mathrm{diag}(d_1,\dots,d_K)$ with $d_k>0$ leaves all fitted means and weights unchanged and divides $x_k$ by $d_k$.
+\end{proposition}
+\begin{proof}
+Full column rank makes every NNLS problem strictly convex, so its solution is unique, and this remains true after rows are scaled by positive weights. Substituting $x_k'=x_k/d_k$ maps the feasible set onto itself and leaves $\B\x$ unchanged, so $\x'^{(0)}$ and $\bm\mu^{(0)}$ follow as stated. The weights depend only on $\bm\mu$, and the claim carries over to each round by induction. This proves (ii). In (i) all coefficients are divided by the same $c$, which cancels when they are scaled to sum to one.
+\end{proof}
+
+Two practical conclusions follow. The overall sequencing depth of the reference does not matter. The depth of one cell type \emph{relative to another} does matter, because it determines how coefficients translate into proportions. With mean counts per cell, a type with little RNA needs a larger coefficient to explain the same number of molecules. This is appropriate if the reference preserves the true differences in RNA content between types. If it does not, for example because nuclei and whole cells differ, the error is passed on to the proportions, and reweighting cannot remove it. The statement does not extend to rescaling $\y$, for which the fixed floor in \eqref{eq:weight} has a different effect at different depths.
+
+\subsection{From coefficients to composition}
+After the last round the coefficients are scaled to proportions, small values are removed and the remainder is rescaled:
+\begin{equation}
+p_k=\frac{x_k^{(T)}}{\sum_j x_j^{(T)}},\qquad
+\hat p_k=\frac{p_k\,\mathbb{I}(p_k\geq\tau)}{\sum_{j}p_j\,\mathbb{I}(p_j\geq\tau)},\qquad \tau=0.02 .
+\label{eq:threshold}
+\end{equation}
+This is a hard threshold \cite{donoho1994} on the composition. A spot of ten cells cannot contain a type at less than 10\%, so a fitted proportion of 1\% in a Visium-like spot is more likely to be a residual of the fit than a cell. The value of 2\% leaves a margin below that limit. The implementation checks that proportions are finite and non-negative, and stops with an error if every type in a spot is removed; this did not happen in any of our runs. The threshold has a cost, since a type that is truly present but underestimated can be lost.
+
+\begin{algorithm}[t]
+\caption{\pr{}}\label{alg:main}
+\begin{algorithmic}[1]
+\Require reference counts with labels; spatial counts $\bm{Y}$; $T=5$; $\tau=0.02$
+\Ensure composition matrix $\hat{\bm P}$
+\State Compute $\B$ by averaging counts within each cell type \Comment{Eq.~\eqref{eq:ref}}
+\State Restrict $\B$ and $\bm{Y}$ to shared genes, in the same order
+\For{each spot with counts $\y$}
+  \State $\x\gets\mathrm{NNLS}(\B,\y)$ \Comment{Eq.~\eqref{eq:nnls}}
+  \For{$t=1,\dots,T$}
+    \State $\bm\mu\gets\B\x$;\quad $w_g\gets 1/\sqrt{\max(\mu_g,1)}$ for all $g$
+    \State $\x\gets\mathrm{NNLS}\big(\mathrm{diag}(\bm w)\B,\ \mathrm{diag}(\bm w)\y\big)$ \Comment{Eq.~\eqref{eq:wnnls}}
+  \EndFor
+  \State $\bm p\gets\x/\sum_k x_k$
+  \State $p_k\gets0$ where $p_k<\tau$;\quad $\hat{\bm p}\gets\bm p/\sum_k p_k$ \Comment{Eq.~\eqref{eq:threshold}}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Computational cost}
+Algorithm~\ref{alg:main} solves $T+1=6$ NNLS problems per spot. Each has $G$ rows and $K$ columns, and an active-set step with $m$ free coefficients costs $O(GK+Gm^2)$ when least squares is solved from scratch. Solvers that work with $\B^{\top}\B$ can share it between spots in the unweighted case \cite{bro1997}, but not after reweighting, because the weights differ from spot to spot. Computing means and weights costs $O(GK)$ per round. The working memory for one spot is one additional $G\times K$ matrix, so peak memory is governed by loading the reference and spatial objects. Spots are independent and could be processed in parallel; the implementation evaluated here processes them one after another. The solver is called six times as often as in NNLS, but a complete task takes much less than six times as long, since both methods share the time needed to read the data and build the reference (Section~\ref{sec:efficiency}).
+
+\subsection{Evaluation data}
+\paragraph{Simulated data.} We used the simulated standards of the Spotless benchmark \cite{sangaram2024}, which were generated with synthspot from annotated single-cell data. In that benchmark the cells of each dataset are divided within cell types, one half being used to compose spots of 2--10 cells and the other half serving as the reference. Four scenarios, all from the first replicate, were used during development: three cortex scenarios (S1-1, S1-4, S1-8) and one kidney scenario (S5-1). They served to choose the weighting, the number of rounds and the threshold. The method was then fixed and evaluated on seven scenarios from the second replicate (Table~\ref{tab:data}), which played no part in development. These cover all seven references and seven abundance patterns. Cortex and kidney had also been used in development, with other abundance patterns, whereas the other five references had not been seen. The scenarios are different conditions within one simulation framework rather than independent donors. All methods read the expression layer supplied with the benchmark references. According to the published preparation scripts, it contains raw counts for the cerebellum, hippocampus, kidney and SCC references as well as for the imaging and liver references. The cortex and melanoma references derive from external objects for which we could not confirm this.
+
+\begin{table}[t]
+\centering\small
+\caption{Simulated scenarios used for the held-out evaluation. $K$, number of cell types.}
+\label{tab:data}
+\begin{tabular}{lllrr}
+\toprule
+Scenario & Reference & Abundance pattern & $K$ & Spots\\
+\midrule
+S1-2 & Mouse cortex & diverse, distinct & 18 & 801\\
+S2-4 & Mouse cerebellum, single-cell & diverse, overlap & 8 & 712\\
+S3-7 & Mouse cerebellum, single-nucleus & dominant and rare type, diverse & 8 & 692\\
+S4-1 & Mouse hippocampus & uniform, distinct & 12 & 869\\
+S5-4 & Mouse kidney & diverse, overlap & 16 & 660\\
+S6-8 & Human squamous cell carcinoma (SCC) & regional rare type, diverse & 14 & 740\\
+S7-9 & Melanoma & missing types, Visium-derived & 15 & 777\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Imaging-derived data.} The Spotless imaging standards pool seqFISH+ measurements of mouse cortex with subventricular zone (SVZ) and of olfactory bulb \cite{eng2019} into circular spots of 55~\textmu m diameter. There are seven fields of view per tissue with eight or nine spots each. The noise here comes from a real assay, but the reference is built from the annotated cells of the same dataset, including the cells pooled into the spots. Reference and test data therefore overlap, and the results describe performance under a closely matched reference. Fields from one tissue are not independent donors.
+
+\paragraph{Liver Visium data.} Four mouse liver Visium slides with zonation annotation and an annotated single-nucleus reference with nine cell types were taken from the liver case of the benchmark, which is based on a published atlas \cite{guilliams2022}. The slides contain 1,293, 1,363, 1,316 and 1,790 spots. True spot compositions are unknown. We followed the two criteria of the benchmark: whether the predicted proportions of portal and central vein endothelial cells identify spots annotated as portal or central, and how close the average predicted composition is to that of the reference.
+
+\subsection{Compared methods}
+We compared \pr{} with NNLS, RCTD in full mode \cite{cable2022}, SpatialDWLS as implemented in Giotto \cite{dong2021,dries2021}, MuSiC \cite{wang2019music} and NLSDeconv with its SLS solver \cite{chen2025nlsdeconv}. The first five methods ran in the containers and with the scripts and default settings of the benchmark. NLSDeconv was run with the authors' code and default preprocessing in a Python environment older than the one they recommend, so we use it as an accuracy reference only and exclude it from timing. The imaging, liver, repeated-timing and scale experiments used NNLS, \pr{}, RCTD and SpatialDWLS. No method was tuned on the evaluation data.
+
+\subsection{Metrics}
+All accuracy metrics were computed with the unmodified benchmark script. The primary metrics are the Jensen--Shannon divergence (JSD, base-2 logarithm) \cite{lin1991,drost2018} between true and predicted composition, averaged over spots, and the root mean squared error over cell types, also averaged over spots:
+\begin{equation}
+\mathrm{RMSE}=\frac1S\sum_{s=1}^{S}\Big[\frac1K\sum_{k=1}^{K}(q_{sk}-\hat p_{sk})^2\Big]^{1/2},
+\end{equation}
+where $\bm q_s$ is the true composition of spot $s$. For detection, a type counts as predicted if its proportion is above zero after rounding to two decimals, from which precision, recall and F1 are computed over all spot-by-type entries. The areas under the precision--recall curve (AUPRC) and the receiver operating characteristic curve (AUROC) use the unrounded proportions as scores \cite{saito2017}. Because of the rounding rule, F1 and precision penalise methods that return many small non-zero values, and AUPRC is the fairer basis for comparing such methods with sparse ones \cite{sangaram2024}. For the liver, AUPRC is averaged over the two vein cell types, and JSD is computed between average compositions.
+
+\subsection{Component and sensitivity analyses}
+To separate the two components we ran NNLS with the threshold only and with reweighting only on the same seven scenarios. A further variant replaced the squared weight $1/\max(\mu,1)$ by $1/\max(\mu,1)^2$ without a threshold. It isolates the exponent of the variance model and is not a re-implementation of DWLS, which also uses damping and marker genes. These runs came after the held-out evaluation and did not change the method. The sensitivity analysis varied $T\in\{0,1,2,3,5,7,10\}$ at $\tau=0.02$ and $\tau\in\{0,0.01,0.02,0.03,0.05\}$ at $T=5$ on development scenarios S1-1 and S5-1. For the effect of $T$ we also report the total-variation distance $\frac12\sum_k|\hat p_k^{(T)}-\hat p_k^{(10)}|$ between compositions.
+
+\subsection{Run time and memory}
+Run times are wall-clock times of complete Nextflow tasks \cite{ditommaso2017} and include reading the data, building the reference, solving and writing the result. Memory is the peak resident set size of the task. Tasks ran one at a time on one workstation (Windows with WSL2 and Docker) with a limit of four CPUs and single-threaded linear algebra; RCTD was allowed four worker processes, whereas NNLS and \pr{} ran serially. Every method was timed once on each held-out scenario and three times on cortex S1-2 and kidney S5-4. Predictions were identical between repeats. Nested subsets of 165 and 330 kidney spots were used to examine scaling. Time ratios are computed within each scenario and then summarised by their median. Liver run times are not reported as efficiency evidence, because the SpatialDWLS runs were affected by memory swapping.
+
+\subsection{Statistical description}
+Scenarios, fields of view and slides are not independent biological replicates. We therefore report medians, ranges, paired differences and the number of cases in which one method has the lower error, and perform no significance tests.
+
+\section{Results}
+
+\subsection{Composition error on held-out simulated data}
+\pr{} had the lowest median JSD (0.055) and the lowest median RMSE (0.063) of the six methods on the seven held-out scenarios (Table~\ref{tab:heldout}, Figure~\ref{fig:sim}a,b). RCTD followed with 0.061 and 0.071. Relative to NNLS, \pr{} reduced JSD by a median of 57.9\% (range 47.5--86.9\%) and RMSE by 41.6\% (29.1--62.4\%), and both errors fell in all seven scenarios. The two methods share reference, genes and solver, so the difference is due to reweighting and thresholding alone. \pr{} also had lower JSD and RMSE than MuSiC and NLSDeconv in every scenario.
+
+The comparison with the two strongest baselines is closer (Figure~\ref{fig:sim}c,d). \pr{} had a lower JSD than RCTD in four scenarios and a lower RMSE in five, with median differences of 0.003 and 0.005. Against SpatialDWLS it had the lower RMSE in four scenarios but the lower JSD in only two. The three methods share the same mean JSD rank of 2.14. The lowest median of \pr{} therefore reflects consistent performance rather than a lead in each scenario. Its clearest advantage was in the single-nucleus cerebellum scenario, with a JSD of 0.008 against 0.050 for RCTD, and it also had the lowest JSD and RMSE in melanoma. In kidney and SCC, RCTD and SpatialDWLS reached a lower JSD.
+
+One feature of the SpatialDWLS output affects these comparisons. In four scenarios it returned spots with no cell type at all: 186 of 692 spots in single-nucleus cerebellum and 5 to 12 spots in cortex, hippocampus and SCC. Such rows have no defined correlation, which accounts for the four missing correlation values in Figure~\ref{fig:s1}a. With the usual convention $0\log0=0$ each contributes a JSD of 0.5, so they would make up about 0.13 of the SpatialDWLS JSD of 0.184 in single-nucleus cerebellum. We kept them, because they are what the method returns.
+
+\begin{table}[t]
+\centering\small
+\caption{Median performance over seven held-out simulated scenarios. The best value in each column is in bold. Time and peak memory are medians of single task runs with four CPUs.}
+\label{tab:heldout}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{lcccccccccc}
+\toprule
+Method & JSD & RMSE & Corr. & F1 & Precision & Recall & AUPRC & AUROC & Time/s & Mem./GB\\
+\midrule
+\tinput{tables/tab_heldout.tex}\bottomrule
+\end{tabular}
+
+\smallskip\raggedright\footnotesize $^{a}$Median of three scenarios; undefined in the other four, where SpatialDWLS returned spots without any cell type. Not comparable with the other rows and not considered for bold type. NLSDeconv was run in a different environment and was not timed.
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig2_simulation.pdf}
+\caption{Accuracy on held-out simulated data. (a) JSD and (b) RMSE by scenario; darker cells are worse, and the best method in each column is in bold. (c--e) Paired differences between each baseline and \pr{}; every symbol is a scenario, vertical bars are medians, and positive values favour \pr{}. The fractions give the number of scenarios in which \pr{} was better. Cereb., cerebellum; nuc., nucleus; SCC, squamous cell carcinoma.}
+\label{fig:sim}
+\end{figure}
+
+\subsection{Cell-type detection}
+Detection gave a different ranking. SpatialDWLS had the highest median F1 (0.890, against 0.787 for \pr{} and 0.694 for RCTD) and exceeded \pr{} in six of seven scenarios (Figure~\ref{fig:sim}e). Its precision was higher in all seven. RCTD had the highest recall and AUROC in every scenario and the highest median AUPRC (0.976, against 0.961 for \pr{} and 0.922 for SpatialDWLS). \pr{} lies between them: it found more of the types present than SpatialDWLS in five scenarios, and its precision was higher than that of RCTD in all seven. The average number of types reported per spot follows the same order (Table~\ref{tab:s1}). \pr{} is thus a reasonable choice when composition error is the priority. For calling the presence of a type, SpatialDWLS was more precise and RCTD more sensitive.
+
+\subsection{Contribution of reweighting and thresholding}
+The two components act on different aspects of the result (Table~\ref{tab:ablation}, Figure~\ref{fig:ablation}). Reweighting alone lowered the median JSD from 0.151 to 0.062 and the median RMSE from 0.089 to 0.064, and raised AUPRC from 0.868 to 0.965. The threshold alone left JSD (0.145), RMSE (0.089) and AUPRC (0.866) almost where they were, but increased F1 from 0.600 to 0.682 by removing false positives.
+
+Adding the threshold to the reweighted fit improved F1 in all seven scenarios, by a median of 0.098, and lowered JSD in all seven, by a median of 0.005. In exchange, recall fell in all seven (median 0.007) and so did AUPRC (median 0.001). The motivation for this step came from development data. Among 2,569 entries that the reweighted fit placed between the detection limit and 2\%, 2,497 (97.2\%) were false positives. The loss is concentrated in rare cells. In development scenario S1-8, where 22 spots contained oligodendrocytes, NNLS with reweighting detected 20 of them and \pr{} detected 18.
+
+\begin{table}[t]
+\centering\small
+\caption{Component analysis on the seven held-out scenarios (medians). The last row changes the exponent of the variance model and should be compared with the third row, which also has no threshold.}
+\label{tab:ablation}
+\begin{tabular}{lcccccc}
+\toprule
+Variant & JSD & RMSE & F1 & Precision & Recall & AUPRC\\
+\midrule
+\tinput{tables/tab_ablation.tex}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig3_ablation.pdf}
+\caption{Effect of each component on the seven held-out scenarios. Points are scenarios, grey lines connect the same scenario, and black bars are medians. The variant on the right of each panel uses inverse-square weights without a threshold; dotted lines connect it to Poisson-type reweighting without a threshold. Arrows after the metric names point in the direction of improvement.}
+\label{fig:ablation}
+\end{figure}
+
+\subsection{Form of the variance model}
+Moving from a constant to a mean-dependent variance mattered far more than the exact exponent. Without a threshold, inverse-square weights gave a lower JSD than Poisson-type weights in five of seven scenarios (median paired difference 0.005), and were also better in five of seven for RMSE, F1 and precision and in six of seven for AUPRC. Poisson-type weights did better in single-cell cerebellum and hippocampus. This is also why their median JSD across scenarios was lower (0.062 against 0.076) although they lost most of the paired comparisons. The data therefore do not show that Poisson-type weighting is the best choice within this family. One possible reason for the good performance of the steeper weights is that the true variance of single-cell-derived counts exceeds the Poisson value, particularly for highly expressed genes, and that errors in the reference profile also grow with expression. We kept the Poisson-type form because it had been fixed before the held-out evaluation.
+
+\subsection{Sensitivity to the two settings}
+Most of the improvement came from the first round of reweighting (Figure~\ref{fig:sensitivity}a,b). In the cortex development scenario JSD fell from 0.128 without reweighting to 0.055 after one round and 0.050 after five. In kidney it fell from 0.359 to 0.152 after one round and stayed between 0.152 and 0.156 thereafter. After five rounds the composition of an average spot differed from the ten-round result by a total-variation distance of about 0.001 in both scenarios (Figure~\ref{fig:sensitivity}c). A few spots had not settled, with a largest distance of 0.24 in cortex. Five rounds are thus sufficient on average but do not guarantee convergence, and two or three would give nearly the same accuracy for less work.
+
+The threshold trades recall for precision (Figure~\ref{fig:sensitivity}d--f). Raising it from 0 to 5\% steadily improved JSD and F1 and steadily reduced recall and AUPRC in both scenarios. At 5\%, F1 reached 0.903 in cortex and 0.743 in kidney, compared with 0.829 and 0.677 at 2\%. The default is therefore not optimal for JSD or F1. It is a conservative compromise that limits the loss of rare types, and a higher value may be preferable when rare types are not of interest.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig4_sensitivity.pdf}
+\caption{Sensitivity to the number of reweighting rounds and the threshold on two development scenarios. (a,b) JSD and F1 for different $T$ at $\tau=2\%$. (c) Mean total-variation (TV) distance between the composition after $T$ rounds and after ten rounds. (d--f) JSD, F1, recall and AUPRC for different $\tau$ at $T=5$. Dashed vertical lines mark the settings used throughout the paper.}
+\label{fig:sensitivity}
+\end{figure}
+
+\FloatBarrier
+\subsection{Imaging-derived spots}
+On the 14 seqFISH+ fields the gain over NNLS was much smaller than in the simulations (Table~\ref{tab:imaging}, Figure~\ref{fig:imaging}). \pr{} had the lower RMSE in 12 fields and the higher precision in 13, but the lower JSD in 10 and the higher AUPRC in only 8, and the median JSD over all fields was practically the same (0.259 against 0.258). RCTD had the lowest median JSD and RMSE over all fields. It had the lower JSD in nine fields and the lower RMSE in twelve when compared with \pr{}, while \pr{} had the higher F1 in twelve and the higher precision in all fourteen. \pr{} had a lower JSD than SpatialDWLS in ten fields.
+
+With eight or nine spots per field, individual values are noisy, and the tissues differ more from each other than the methods do. The results support a modest benefit over NNLS outside the simulation framework, but not a benefit of the size seen there.
+
+\begin{table}[t]
+\centering\small
+\caption{Median performance on imaging-derived seqFISH+ fields (seven per tissue). The best value per tissue and metric is in bold.}
+\label{tab:imaging}
+\begin{tabular}{llcccccc}
+\toprule
+Tissue & Method & JSD & RMSE & F1 & Precision & Recall & AUPRC\\
+\midrule
+\tinput{tables/tab_imaging.tex}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig5_imaging.pdf}
+\caption{Accuracy on imaging-derived spots from mouse cortex--SVZ (a--d) and olfactory bulb (e--h). Each symbol is one field of view, grey lines connect the same field, and black bars are medians. Arrows after the metric names point in the direction of improvement.}
+\label{fig:imaging}
+\end{figure}
+
+\subsection{Failure on liver Visium with a single-nucleus reference}
+\label{sec:liver}
+The liver slides show where \pr{} stops working (Table~\ref{tab:liver}, Figure~\ref{fig:liver}). Both NNLS and \pr{} assigned a proportion of exactly zero to portal and central vein endothelial cells in all 5,762 spots of the four slides. Their scores therefore carry no information about vein location, and the benchmark AUPRC is 0.500. RCTD reached a mean AUPRC of 0.911 and placed both cell types in the expected zones: its mean portal vein endothelial proportion was 4.4\% in portal spots against 0.9\% or less elsewhere, and its mean central vein endothelial proportion was 3.0\% in central spots. SpatialDWLS was intermediate (0.613).
+
+The average composition was wrong as well. Hepatocytes make up 80.3\% of the reference nuclei, but \pr{} assigned them only 21.7\% and gave 36.0\% to Kupffer cells and 42.3\% to T cells, which account for 3.1\% and 0.4\% of the reference. NNLS behaved in the same way. Reweighting reduced the JSD to the reference composition only from 0.559 to 0.528, compared with 0.035 for RCTD and 0.127 for SpatialDWLS. The pattern was the same on all four slides (Figure~\ref{fig:s2}).
+
+These errors are shared by the two methods without a platform term and absent from RCTD, which estimates gene-specific platform effects before fitting proportions \cite{cable2022}. The reference comes from nuclei and the spots from tissue sections, so many genes are likely to have different relative abundance in the two sources. A variance model decides how strongly each gene counts, but it cannot tell that a gene is systematically shifted. The scaling result in Proposition~\ref{prop:scale} suggests a second mechanism: cell types with few counts per nucleus need large coefficients, so a small amount of misassigned signal turns into a large proportion. We consider platform mismatch the most plausible explanation, but we did not test it, for instance by adding a platform correction to \pr{} or by repeating the analysis with a whole-cell reference.
+
+\begin{table}[t]
+\centering\small
+\caption{Mouse liver Visium results averaged over four slides. AUPRC refers to portal and central vein endothelial cells in annotated vein spots; JSD compares the average predicted composition with the single-nucleus reference. The remaining columns give the average composition in per cent. B cells and mesothelial cells are omitted. LSEC, liver sinusoidal endothelial cells; Chol., cholangiocytes; PV-EC and CV-EC, portal and central vein endothelial cells.}
+\label{tab:liver}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lccccccccc}
+\toprule
+ & AUPRC & JSD & Hepatocytes & Kupffer & T cells & LSEC & Chol. & PV-EC & CV-EC\\
+\midrule
+\tinput{tables/tab_liver.tex}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig6_liver.pdf}
+\caption{Mouse liver Visium data. (a) Zonation annotation of the first slide (JB01; 1,293 spots). (b) Predicted proportions of hepatocytes and of central and portal vein endothelial cells (ECs) on the same slide. Each row has one colour scale; the two EC rows are truncated at 0.1. \pr{} predicts zero for both EC types in every spot. (c) Average composition over the four slides compared with the single-nucleus (snRNA-seq) reference. (d) AUPRC for recognising vein spots from the EC proportions; each symbol is a slide and bars are means. The dashed line marks the value obtained when all predictions are zero.}
+\label{fig:liver}
+\end{figure}
+
+\FloatBarrier
+\subsection{Run time and memory}
+\label{sec:efficiency}
+\pr{} needed a median of 14.9~s per scenario, compared with 9.6~s for NNLS, 51.7~s for MuSiC, 84.0~s for SpatialDWLS and 184.0~s for RCTD (Figure~\ref{fig:efficiency}a). Within scenarios RCTD took 10.0 times as long as \pr{} (range 4.2--16.9), SpatialDWLS 5.8 times (5.1--18.0) and MuSiC 3.7 times (2.5--10.5). \pr{} in turn took 1.51 times as long as NNLS (1.42--2.46). We had hoped to keep this overhead below 30\%, and it did not stay within that limit. In absolute terms it amounted to 62~s over the seven scenarios together.
+
+The repeated runs confirm the order (Table~\ref{tab:timing}, Figure~\ref{fig:efficiency}c). On kidney \pr{} took 18.2~s against 156~s for RCTD and 280~s for SpatialDWLS. On cortex, where the reference is much larger and loading it takes up more of the time, the gap to RCTD narrowed to a factor of 4.3 (46.2~s against 198~s). Accuracy and cost together place \pr{} in a useful position: its median JSD was slightly below that of RCTD at about a tenth of the time (Figure~\ref{fig:efficiency}a).
+
+Peak memory of \pr{} was close to that of NNLS, with a median of 1.3~GB for both, and lower than the medians of RCTD (2.7~GB), SpatialDWLS (4.5~GB) and MuSiC (6.6~GB; Figure~\ref{fig:efficiency}b). This does not hold for every dataset. On cortex \pr{} used 6.4~GB and RCTD 5.6~GB, since the current implementation holds the complete reference in memory. When the number of kidney spots was increased from 165 to 660, \pr{} went from 12.5 to 18.2~s, RCTD from 72 to 156~s and SpatialDWLS from 136 to 280~s (Figure~\ref{fig:efficiency}d, Table~\ref{tab:s2}). The range is too narrow for an extrapolation to atlas-scale data.
+
+\begin{table}[t]
+\centering\small
+\caption{Repeated measurements: median [range] of three runs with four CPUs. Memory is the median peak resident set size.}
+\label{tab:timing}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Cortex, 801 spots} & \multicolumn{2}{c}{Kidney, 660 spots}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Method & Time (s) & Memory (GB) & Time (s) & Memory (GB)\\
+\midrule
+\tinput{tables/tab_timing.tex}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/fig7_efficiency.pdf}
+\caption{Computational cost. (a) JSD against task run time on the held-out scenarios; small symbols are scenarios and large symbols are medians. (b) Peak resident memory; black bars are medians. (c) Three repeated runs on two scenarios, with the median given next to each group. (d) Run time for nested subsets of the kidney scenario; values at 660 spots are medians of three runs and the others are single runs.}
+\label{fig:efficiency}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}
+
+\pr{} shows that much of the gap between plain NNLS and elaborate deconvolution models on matched data can be closed by changing one assumption. With reference, genes and solver held constant, replacing a constant variance by one that follows the fitted mean cut the median JSD by more than half, and a single round of reweighting was enough for most of the gain. The resulting method had a median composition error slightly below that of RCTD on the simulated scenarios, in about a tenth of the time.
+
+The mechanism is simple. In an unweighted fit the genes with the most counts decide the result, whether or not they distinguish cell types. A mean-dependent weight gives moderately expressed genes a comparable say, and marker selection is then no longer needed to protect the fit from a few dominant genes. The comparison with inverse-square weights suggests that this shift matters more than the exact variance function. An overdispersed variance such as $\mu+\phi\mu^2$, which lies between the two forms we tested, would be a natural next candidate, provided that $\phi$ is chosen on data not used for evaluation.
+
+\paragraph{Relation to other weighted methods.} Compared with SpatialDWLS \cite{dong2021}, \pr{} uses all genes and a milder weight. It avoided empty predictions and ran faster, but was less precise in detecting cell types; signature genes probably help SpatialDWLS there. Compared with MuSiC \cite{wang2019music}, it needs no multi-subject information. CSsingle \cite{shen2026cssingle} and SpaCoDA \cite{fan2026spacoda} start from similar weighted regressions and add corrections for RNA content or platform effects, and SpaCoDA was reported by its authors to combine high accuracy with very low run times. We did not run either method, so we cannot rank \pr{} against them. FlashDeconv \cite{yang2025flashdeconv} pursues efficiency along another route, with gene sampling and spatial regularisation for data with more than a million bins. What our experiments add to this line of work is an isolated measurement of the effect of the variance model, and evidence that this effect does not carry over to a mismatched reference.
+
+\paragraph{Where the method should and should not be used.} The simulated and imaging-derived data share a favourable property: reference and spots come from the same experiment. The liver data lack it, and \pr{} failed there. The failure would be easy to miss if only the fit were inspected, because the output remains a valid composition. We therefore recommend \pr{} for references obtained with a protocol close to that of the spatial data, as a fast baseline, and for screening many samples or reference versions. With a single-nucleus reference for a whole-tissue assay, a method with platform correction such as RCTD is the safer choice. In all cases the average predicted composition should be compared with what is known about the tissue. In the liver, a hepatocyte proportion of 22\% is an immediate warning.
+
+\paragraph{Limitations.} First, the held-out scenarios come from a single simulation framework with matched references, and two of the seven references were also used in development with other abundance patterns. The imaging data are few, and their reference contains the test cells. Performance on independent donors is unknown. Second, the liver analysis has no spot-level truth, and the composition of dissociated nuclei is only an approximation of that of the tissue. Third, the variance model ignores overdispersion, uncertainty in the reference profile and correlation between genes, and the method returns no uncertainty for its estimates. Fourth, the threshold removes some rare cells that are truly present; analyses focused on rare types should lower it or omit it. Fifth, timings come from one workstation and at most 869 spots, with one run per scenario apart from two scenarios, and they reflect complete tasks rather than optimised solvers. Finally, we compared five existing methods and did not include cell2location, CARD, CSsingle or SpaCoDA.
+
+The most useful extension follows from the liver result. A gene-level platform factor, estimated from the pooled spatial data as in RCTD, would leave the structure of Algorithm~\ref{alg:main} intact and add little computation. Whether it would be enough to recover the vein endothelial cells is an open question that needs to be tested on data not used to design it.
+
+\section{Conclusion}
+\pr{} combines ordinary NNLS, five rounds of Poisson-type reweighting and a 2\% threshold into a deconvolution method that is fully specified by a few equations. On matched simulated data it reached the lowest median composition error among six methods while staying close to NNLS in memory and within about 1.5 times its run time. Reweighting is responsible for the lower composition error and the threshold for the better detection. The advantage was modest on imaging-derived spots and absent on liver Visium data with a single-nucleus reference. A suitable variance model is thus an inexpensive and effective improvement when the reference matches the tissue data, but it does not replace platform correction when it does not.
+
+\section*{Data and code availability}
+The simulated, imaging-derived and liver data are available from the Spotless benchmark (\url{https://github.com/saeyslab/spotless-benchmark}; data on Zenodo) \cite{sangaram2024}. The \pr{} script, predictions, metric files, run-time records, summary tables and the scripts that generate all figures and tables of this article are available at \url{https://github.com/Hisery123/st-deconvolution-research} in the directory \texttt{Spotless-lightweight}. Spot positions in Figure~\ref{fig:liver} were obtained by matching barcodes to the standard Visium array layout.
+
+\section*{Author contributions, funding and competing interests}
+[To be completed by the authors.]
+
+\bibliographystyle{unsrtnat}
+{\small\bibliography{references}}
+
+\clearpage
+\appendix
+\section*{Supplementary material}
+\setcounter{figure}{0}\setcounter{table}{0}
+\renewcommand{\thefigure}{S\arabic{figure}}\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theHfigure}{S\arabic{figure}}\renewcommand{\theHtable}{S\arabic{table}}
+
+\begin{table}[h]
+\centering\small
+\caption{Average number of cell types reported per spot (proportion above zero after rounding to two decimals). SpatialDWLS averages include spots without any reported type.}
+\label{tab:s1}
+\begin{tabular}{lcccccc}
+\toprule
+Scenario & PR-NNLS & NNLS & RCTD & SpatialDWLS & MuSiC & NLSDeconv\\
+\midrule
+\tinput{tables/tabS_types.tex}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Run time and JSD for nested subsets of the kidney scenario. Times at 660 spots are medians of three runs; the others are single runs.}
+\label{tab:s2}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{165 spots} & \multicolumn{2}{c}{330 spots} & \multicolumn{2}{c}{660 spots}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Time (s) & JSD & Time (s) & JSD & Time (s) & JSD\\
+\midrule
+\tinput{tables/tabS_scale.tex}\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/figS1_other_metrics.pdf}
+\caption{Remaining accuracy metrics on the seven held-out scenarios. Darker cells are worse, and the best method in each column is in bold. NA, undefined because SpatialDWLS returned spots without any cell type; its median correlation in panel a is based on three scenarios.}
+\label{fig:s1}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\linewidth]{figures/figS2_liver_all_slides.pdf}
+\caption{Predicted hepatocyte proportions on all four liver slides (JB01--JB04). Zonation colours as in Figure~\ref{fig:liver}a.}
+\label{fig:s2}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,13 @@
+{
+ "manifest": {
+  "raw": 11,
+  "crlf": 0,
+  "lf": 460,
+  "missing": 0,
+  "mismatch": 0,
+  "mixed": 56
+ },
+ "manifest_rows": 527,
+ "bad": [],
+ "prediction_files": 194
+}
