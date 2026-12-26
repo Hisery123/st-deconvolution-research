@@ -1,0 +1,10 @@
+{
+  "A":       {"mode": "cells",    "genes": "variance3000", "weight": "none",                "lambda_g2": 0.0, "note": "original Tangram front end"},
+  "P0":      {"mode": "profiles", "genes": "variance3000", "weight": "none",                "lambda_g2": 0.0, "note": "type-profile mapping only"},
+  "P":       {"mode": "profiles", "genes": "variance3000", "weight": "none",                "lambda_g2": 1.0, "note": "P0 plus spot cosine"},
+  "PC":      {"mode": "profiles", "genes": "variance3000", "weight": "reliability",         "lambda_g2": 1.0, "note": "full front end"},
+  "PC_nod":  {"mode": "profiles", "genes": "variance3000", "weight": "reliability_nodepth", "lambda_g2": 1.0, "note": "weights without the depth term"},
+  "PC_bdc":  {"mode": "profiles", "genes": "variance3000", "weight": "bdc",                 "lambda_g2": 1.0, "note": "gwSPADE specificity weights instead"},
+  "PC_det":  {"mode": "profiles", "genes": "variance3000", "weight": "detection",           "lambda_g2": 1.0, "note": "detection-rate weights (refined Tangram code) instead"},
+  "NNLS":    {"mode": "nnls",     "genes": "variance3000", "weight": "none",                "lambda_g2": 0.0, "note": "simple strong baseline"}
+}

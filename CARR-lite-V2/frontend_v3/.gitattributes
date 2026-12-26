@@ -1,0 +1,2 @@
+# Keep bytes unchanged: the vendored file is hash-checked and scripts run in Linux.
+* -text

@@ -1,0 +1,10 @@
+{
+  "A":      {"mode": "cells",    "genes": "variance3000", "weight": "none",        "lambda_g2": 0.0, "note": "original Tangram front end"},
+  "A_topk": {"mode": "cells",    "genes": "topk100",      "weight": "none",        "lambda_g2": 0.0, "note": "ordinary Tangram marker practice"},
+  "B":      {"mode": "cells",    "genes": "kappa",        "weight": "none",        "lambda_g2": 0.0, "note": "condition-number selection (CIBERSORT, DWLS)"},
+  "C":      {"mode": "cells",    "genes": "variance3000", "weight": "reliability", "lambda_g2": 0.0, "note": "depth-aware reliability weights in the gene cosine"},
+  "BC":     {"mode": "cells",    "genes": "kappa",        "weight": "reliability", "lambda_g2": 0.0, "note": "B and C together"},
+  "P":      {"mode": "profiles", "genes": "variance3000", "weight": "none",        "lambda_g2": 1.0, "note": "type-profile mapping plus spot cosine (existing Tangram options)"},
+  "PC":     {"mode": "profiles", "genes": "variance3000", "weight": "reliability", "lambda_g2": 1.0, "note": "candidate full front end"},
+  "NNLS":   {"mode": "nnls",     "genes": "variance3000", "weight": "none",        "lambda_g2": 0.0, "note": "simple strong baseline, no Tangram"}
+}
