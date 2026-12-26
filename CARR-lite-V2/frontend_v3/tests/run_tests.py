@@ -123,6 +123,15 @@ def test_split_and_simulation():
     assert np.allclose(truth.sum(1), 1) and set(counts.sum(1).astype(int)) <= {500, 900}
 
 
+def test_folds_are_disjoint_and_cover_the_reference():
+    _, labels, _, _, _, _ = toy()
+    label = pd.Series(labels, index=["c{}".format(i) for i in range(len(labels))])
+    masks = common.reference_folds(label, 5, 0.4, 3)
+    assert (np.sum([m.to_numpy() for m in masks], axis=0) == 1).all()
+    assert all(set(label[~m]) == set(label) for m in masks)
+    assert common.reference_folds(label, 1, 0.4, 3)[0].equals(common.split_reference(label, 0.4, 3))
+
+
 def test_gene_rules():
     types, labels, cells, spots, _, _ = toy()
     allowed = (cells.sum(0) > 0) & (spots.sum(0) > 0)
@@ -130,7 +139,7 @@ def test_gene_rules():
     high = genes.GeneStatistics(cells, labels, types, 1e6)
     w_low, w_high = genes.reliability_weight(low), genes.reliability_weight(high)
     assert w_low.min() >= 0 and w_high.max() <= 1 + genes.FLOOR and (w_low <= w_high + 1e-12).all()
-    for name in ("arms.json", "arms_ablation.json"):
+    for name in ("arms.json", "arms_confirm.json", "arms_weights.json"):
         for arm in common.read_json(ROOT / "configs" / name).values():
             mask, weight, _ = genes.build(arm, low, allowed, spots)
             assert mask.any() and not (mask & ~allowed).any() and np.isfinite(weight).all()
@@ -156,24 +165,36 @@ def test_pipeline_runs_without_truth_and_scores_it_last():
         def run(step, *args):
             subprocess.run([sys.executable, str(ROOT / "bin" / step), *map(str, args)],
                            check=True, stdout=subprocess.DEVNULL)
-        run("step1_prepare.py", "--ref-counts", tmp / "ref.csv", "--ref-labels", tmp / "lab.csv",
-            "--expression", tmp / "sp.csv", "--targets", "T0,T1", "--seed", 1, "--out-dir", tmp / "p")
-        run("step2_map.py", "--prepared", tmp / "p", "--arms", ROOT / "configs" / "arms.json",
-            "--epochs", 60, "--device", "cpu", "--out-dir", tmp / "m")
-        run("step3_calibrate.py", "--prepared", tmp / "p", "--mapped", tmp / "m", "--out-dir", tmp / "c")
+        for folds, tag in ((1, "single"), (3, "cf5")):
+            run("step1_prepare.py", "--ref-counts", tmp / "ref.csv", "--ref-labels", tmp / "lab.csv",
+                "--expression", tmp / "sp.csv", "--targets", "T0,T1", "--seed", 1, "--folds", folds,
+                "--out-dir", tmp / tag / "p")
+            arms = "arms.json" if folds == 1 else "arms_confirm.json"
+            run("step2_map.py", "--prepared", tmp / tag / "p", "--arms", ROOT / "configs" / arms,
+                "--epochs", 40, "--device", "cpu", "--out-dir", tmp / tag / "m")
+            run("step3_calibrate.py", "--prepared", tmp / tag / "p", "--mapped", tmp / tag / "m",
+                "--out-dir", tmp / tag / "c")
         # Ground truth is created only now, after every prediction exists.
         pd.DataFrame(truth, index=spot, columns=types).to_csv(tmp / "truth.csv")
         (tmp / "audit.json").write_text(json.dumps(
             {"target_types": ["T0", "T1"], "rare_levels": [0.0, 0.005, 0.01, 0.03, 0.05, 0.10]}))
         for depth in ("100", "025"):
-            run("step4_evaluate.py", "--predictions", tmp / "c", "--truth", tmp / "truth.csv",
-                "--audit", tmp / "audit.json", "--scenario", "toy", "--depth", depth,
-                "--seed", 1, "--out-dir", tmp / "e")
-        run("step5_summarize.py", "--evaluations", tmp / "e", "--repeats", 50, "--out-dir", tmp / "s")
-        assert (tmp / "s" / "decision.json").is_file()
-        table = pd.read_csv(tmp / "s" / "all_metrics.csv")
+            common_args = ("--truth", tmp / "truth.csv", "--audit", tmp / "audit.json",
+                           "--scenario", "toy", "--depth", depth, "--seed", 1)
+            run("step4_evaluate.py", "--predictions", tmp / "single" / "c", *common_args,
+                "--out-dir", tmp / "e1")
+            for tag in ("single", "cf5"):
+                run("step4_evaluate.py", "--predictions", tmp / tag / "c", *common_args,
+                    "--training", tag, "--out-dir", tmp / "e2")
+        run("step5_summarize.py", "--evaluations", tmp / "e1", "--repeats", 50, "--out-dir", tmp / "s1")
+        run("step6_contrasts.py", "--evaluations", tmp / "e2", "--repeats", 50,
+            "--contrasts", ROOT / "configs" / "contrasts.json", "--out-dir", tmp / "s2")
+        assert (tmp / "s1" / "decision.json").is_file()
         # 8 arms x 3 outputs + NoTangram x 2 outputs, at 2 depths
-        assert len(table) == 52, len(table)
+        assert len(pd.read_csv(tmp / "s1" / "all_metrics.csv")) == 52
+        contrasts = pd.read_csv(tmp / "s2" / "contrasts.csv")
+        # All contrasts except the two weight ablations, pooled and for one scenario
+        assert len(contrasts) == 20, len(contrasts)
 
 
 if __name__ == "__main__":

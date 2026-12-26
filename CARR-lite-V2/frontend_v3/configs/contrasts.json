@@ -1,0 +1,14 @@
+{
+  "primary": {"new": "PC@cf5:CARR", "old": "A@single:CARR", "asks": "Full method against the original Tangram + CARR"},
+  "front_end": {"new": "PC@cf5:CARR", "old": "A@cf5:CARR", "asks": "Does the new front end help when both use cross-fitted CARR?"},
+  "cross_fitting": {"new": "PC@cf5:CARR", "old": "PC@single:CARR", "asks": "Does cross-fitting help?"},
+  "cross_fitting_on_A": {"new": "A@cf5:CARR", "old": "A@single:CARR", "asks": "Does cross-fitting help with the original front end?"},
+  "back_end": {"new": "PC@cf5:CARR", "old": "PC@cf5:Base", "asks": "Does CARR help after the new front end?"},
+  "weights": {"new": "PC@cf5:CARR", "old": "P@cf5:CARR", "asks": "Do reliability weights help?"},
+  "profile_mapping": {"new": "PC@cf5:CARR", "old": "C@cf5:CARR", "asks": "Does profile mapping with the spot cosine help?"},
+  "tangram_vs_nnls": {"new": "PC@cf5:CARR", "old": "NNLS@cf5:CARR", "asks": "Is Tangram better than NNLS under the same CARR?"},
+  "vs_plain_nnls": {"new": "PC@cf5:CARR", "old": "NNLS@cf5:Base", "asks": "Full method against plain NNLS"},
+  "front_end_information": {"new": "PC@cf5:CARR", "old": "NoTangram@cf5:CARR", "asks": "Does CARR use the front end at all?"},
+  "weights_vs_gwspade": {"new": "PC@cf5:CARR", "old": "PC_bdc@cf5:CARR", "asks": "Reliability weights against gwSPADE weights"},
+  "weights_vs_detection": {"new": "PC@cf5:CARR", "old": "PC_det@cf5:CARR", "asks": "Reliability weights against detection-rate weights"}
+}

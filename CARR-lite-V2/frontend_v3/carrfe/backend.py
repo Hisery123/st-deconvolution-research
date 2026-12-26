@@ -71,7 +71,8 @@ def build_features(prediction, counts, profiles: pd.DataFrame, targets):
     return pd.concat(frames, ignore_index=True), definitions
 
 
-def fit(features: pd.DataFrame, truth: pd.DataFrame, seed: int):
+def training_table(features: pd.DataFrame, truth: pd.DataFrame):
+    """Add the three learning targets of the original script."""
     table = features.copy()
     values = truth.to_numpy()
     column = {t: i for i, t in enumerate(truth.columns)}
@@ -80,6 +81,10 @@ def fit(features: pd.DataFrame, truth: pd.DataFrame, seed: int):
     ]
     table["delta"] = table["truth_abundance"] - table["base_target"]
     table["presence"] = (table["truth_abundance"] > 0).astype(int)
+    return table
+
+
+def fit(table: pd.DataFrame, seed: int):
     return ORIGINAL.fit_models(table, seed)
 
 

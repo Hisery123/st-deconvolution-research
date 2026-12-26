@@ -19,6 +19,7 @@ def main():
     p.add_argument("--scenario", required=True)
     p.add_argument("--depth", required=True)
     p.add_argument("--seed", required=True)
+    p.add_argument("--training", default="", help="Tag added to arm names, e.g. single or cf5")
     p.add_argument("--out-dir", required=True)
     a = p.parse_args()
 
@@ -26,6 +27,7 @@ def main():
     tag = {"scenario": a.scenario, "depth": str(a.depth), "seed": int(a.seed)}
     rows, scores = [], []
     for folder in sorted(x for x in Path(a.predictions).iterdir() if x.is_dir()):
+        name = folder.name + ("@" + a.training if a.training else "")
         for output in ("Base", "AbundanceOnly", "CARR"):
             path = folder / (output + ".csv")
             if not path.is_file():
@@ -33,14 +35,14 @@ def main():
             prediction = common.read_matrix(path)
             # A reference may lack a type of the truth matrix; it then scores zero.
             prediction = prediction.reindex(columns=truth.columns, fill_value=0.0)
-            rows.append(dict(tag, arm=folder.name, output=output,
+            rows.append(dict(tag, arm=name, output=output,
                              **metrics.evaluate(prediction, truth, target, abundance)))
             scores.append(pd.DataFrame(dict(
-                tag, arm=folder.name, output=output, spot=truth.index, target=target,
+                tag, arm=name, output=output, spot=truth.index, target=target,
                 abundance=abundance, score=metrics.pair_scores(prediction, truth, target))))
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    stem = "{}_d{}_s{}".format(a.scenario, a.depth, a.seed)
+    stem = "{}_d{}_s{}{}".format(a.scenario, a.depth, a.seed, "_" + a.training if a.training else "")
     pd.DataFrame(rows).to_csv(out / ("metrics_" + stem + ".csv"), index=False)
     pd.concat(scores).to_csv(out / ("scores_" + stem + ".csv.gz"), index=False)
     print("evaluated", stem, len(rows), "predictions")

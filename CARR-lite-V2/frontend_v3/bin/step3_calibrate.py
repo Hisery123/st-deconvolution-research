@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Train CARR separately for each arm on simulated spots, then correct the test.
 
+With several folds, one calibrator per arm is trained on the pooled folds, each
+fold's test map is corrected, and the corrected maps are averaged.
+
 The calibrator of an arm only sees predictions of that same arm.  ``NoTangram``
 is a control: the same learners without any feature that depends on the front
 end.  If it matches an arm, the front end adds nothing to the rare-type output.
@@ -29,52 +32,72 @@ def main():
     if common.sha256(backend.VENDOR) != backend.VENDOR_SHA256:
         raise ValueError("The archived CARR source was modified")
 
-    z = np.load(Path(a.prepared) / "prepared.npz", allow_pickle=False)
-    truth = common.read_matrix(Path(a.prepared) / "train_truth.csv")
-    types, targets, seed = list(z["types"]), list(z["targets"]), int(z["seed"])
-    truth = truth.loc[:, types]
-    profiles = pd.DataFrame(
-        common.type_profiles(z["mapper_counts"], z["mapper_labels"], types),
-        index=types, columns=z["genes"])
-    out, mapped = Path(a.out_dir), Path(a.mapped)
-    arms = [k for k in common.read_json(mapped / "map_summary.json")["arms"]]
+    prepared, mapped, out = Path(a.prepared), Path(a.mapped), Path(a.out_dir)
+    folds = []
+    for folder in sorted(prepared.glob("fold_*")):
+        z = np.load(folder / "prepared.npz", allow_pickle=False)
+        types = list(z["types"])
+        folds.append({
+            "name": folder.name, "counts": {k: z[k + "_counts"] for k in ("train", "test")},
+            "truth": common.read_matrix(folder / "train_truth.csv").loc[:, types],
+            "profiles": pd.DataFrame(
+                common.type_profiles(z["mapper_counts"], z["mapper_labels"], types),
+                index=types, columns=z["genes"])})
+        targets, seed = list(z["targets"]), int(z["seed"])
+    if not folds:
+        raise ValueError("No fold_* directory in {}".format(prepared))
 
-    def run(name, folder, blind):
-        base = {role: common.read_matrix(folder / "base_{}.csv".format(role)).loc[:, types]
-                for role in ("train", "test")}
-        if list(base["train"].index) != list(truth.index):
-            raise ValueError("Training spots are out of order")
-        feature = {}
-        for role in ("train", "test"):
-            feature[role], definitions = backend.build_features(
-                base[role].to_numpy(), z["{}_counts".format(role)], profiles, targets)
-            if blind:
-                feature[role][FRONT_END_FEATURES] = 0.0
-        models = backend.fit(feature["train"], truth, seed)
-        table = backend.predict(feature["test"], models)
+    def run(name, arm, blind):
+        """Pool the training rows of all folds, then average the corrected test maps."""
+        training, tests = [], []
+        for fold in folds:
+            base = {}
+            for role in ("train", "test"):
+                base[role] = common.read_matrix(
+                    mapped / fold["name"] / arm / "base_{}.csv".format(role)).loc[:, types]
+            if list(base["train"].index) != list(fold["truth"].index):
+                raise ValueError("Training spots are out of order")
+            feature = {}
+            for role in ("train", "test"):
+                feature[role], definitions = backend.build_features(
+                    base[role].to_numpy(), fold["counts"][role], fold["profiles"], targets)
+                if blind:
+                    feature[role][FRONT_END_FEATURES] = 0.0
+            training.append(backend.training_table(feature["train"], fold["truth"]))
+            tests.append((base["test"], feature["test"], definitions))
+        models = backend.fit(pd.concat(training, ignore_index=True), seed)
+        total, tables = {}, []
+        for base, feature, definitions in tests:
+            table = backend.predict(feature, models)
+            values = {"Base": base.to_numpy()}
+            for column, label in (("AbundanceOnly", "AbundanceOnly"), ("Gate", "CARR")):
+                values[label] = backend.transfer(base.to_numpy(), definitions, types, table, column)
+            for label, value in values.items():
+                total[label] = total.get(label, 0.0) + value / len(tests)
+            tables.append(table)
         folder_out = out / name
         folder_out.mkdir(parents=True, exist_ok=True)
-        index = base["test"].index
-        if not blind:
-            base["test"].to_csv(folder_out / "Base.csv")
-        for column, label in (("AbundanceOnly", "AbundanceOnly"), ("Gate", "CARR")):
-            corrected = backend.transfer(base["test"].to_numpy(), definitions, types, table, column)
-            pd.DataFrame(corrected, index=index, columns=types).to_csv(folder_out / (label + ".csv"))
+        index = tests[0][0].index
+        for label, value in total.items():
+            if not (blind and label == "Base"):
+                pd.DataFrame(value, index=index, columns=types).to_csv(folder_out / (label + ".csv"))
+        table = pd.concat(tables).groupby(["target", "spot"], sort=False).mean().reset_index()
         table.assign(spot=index.to_numpy()[table["spot"].to_numpy()]).to_csv(
             folder_out / "target_table.csv", index=False)
         print("calibrated", name, flush=True)
-        return definitions
 
+    arms = common.read_json(mapped / "map_summary.json")["arms"]
     for arm in arms:
-        definitions = run(arm, mapped / arm, blind=False)
+        run(arm, arm, blind=False)
     if "A" in arms:
-        run("NoTangram", mapped / "A", blind=True)
+        run("NoTangram", "A", blind=True)
     common.write_json(out / "calibration_audit.json", {
         "carr_source_sha256": backend.VENDOR_SHA256, "gate": backend.GATE,
-        "features": backend.FEATURES, "known_depth_used": False,
+        "features": backend.FEATURES, "folds": len(folds), "known_depth_used": False,
         "ground_truth_read": False,
-        "confusion_sets": {t: definitions[types.index(t)]["confusion_types"] for t in targets},
-    })
+        "confusion_sets": {t: backend.ORIGINAL.type_definitions(
+            folds[0]["profiles"], backend.CONFUSION_K, backend.MARKER_K)[types.index(t)]["confusion_types"]
+            for t in targets}})
 
 
 if __name__ == "__main__":

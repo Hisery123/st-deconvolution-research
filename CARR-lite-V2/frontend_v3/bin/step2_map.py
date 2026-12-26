@@ -24,20 +24,8 @@ def nnls_proportions(profiles, spots):
     return common.normalize_rows(np.stack([nnls(r, row)[0] for row in y]))
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--prepared", required=True, help="Directory written by step 1")
-    p.add_argument("--arms", required=True, help="Arm configuration JSON")
-    p.add_argument("--only", default="", help="Comma-separated subset of arms")
-    p.add_argument("--epochs", type=int, default=500)
-    p.add_argument("--device", default="auto")
-    p.add_argument("--out-dir", required=True)
-    a = p.parse_args()
-
-    z = np.load(Path(a.prepared) / "prepared.npz", allow_pickle=False)
-    arms = common.read_json(a.arms)
-    if a.only:
-        arms = {k: arms[k] for k in a.only.split(",")}
+def map_fold(prepared, arms, epochs, device, out):
+    z = np.load(prepared / "prepared.npz", allow_pickle=False)
     types, labels, seed = list(z["types"]), z["mapper_labels"], int(z["seed"])
     counts = z["mapper_counts"].astype(np.float64)
     spots = {"train": z["train_counts"], "test": z["test_counts"]}
@@ -45,11 +33,9 @@ def main():
     stat = genes.GeneStatistics(counts, labels, types, float(z["library_size"]))
     normalized = common.normalize_rows(counts) * 1e4
     share = stat.n / stat.n.sum()
-    device = "cpu" if all(v["mode"] == "nnls" for v in arms.values()) else mapper.pick_device(a.device)
     train_ids = ["train_{:05d}".format(i + 1) for i in range(len(spots["train"]))]
     ids = {"train": train_ids, "test": list(z["spot_ids"])}
-    out = Path(a.out_dir)
-    summary = {"device": device, "epochs": a.epochs, "arms": {}}
+    records = {}
     for name, arm in arms.items():
         mask, weight, info = genes.build(arm, stat, allowed, spots["test"])
         folder = out / name
@@ -64,13 +50,13 @@ def main():
                 # so that one unit of mapped mass means one cell.
                 mapping, _ = mapper.map_cells(
                     normalized[:, mask], matrix[:, mask], weight[mask],
-                    lambda_g2=arm["lambda_g2"], epochs=a.epochs, seed=seed, device=device)
+                    lambda_g2=arm["lambda_g2"], epochs=epochs, seed=seed, device=device)
                 proportion = mapper.cell_type_proportions(mapping, labels, types)
             elif arm["mode"] == "profiles":
                 mapping, _ = mapper.map_cells(
                     stat.mean[:, mask] * 1e4, matrix[:, mask], weight[mask],
                     source_density=share, lambda_g2=arm["lambda_g2"],
-                    epochs=a.epochs, seed=seed, device=device)
+                    epochs=epochs, seed=seed, device=device)
                 proportion = common.normalize_rows((mapping * share[:, None]).T)
             else:
                 raise ValueError("Unknown mode: {}".format(arm["mode"]))
@@ -79,9 +65,33 @@ def main():
                 folder / "base_{}.csv".format(role))
         pd.DataFrame({"gene": z["genes"][mask], "weight": weight[mask]}).to_csv(
             folder / "genes.csv", index=False)
-        summary["arms"][name] = record
+        records[name] = record
         print("{:8s} genes={:5d} seconds={}".format(name, record["n_genes"], record["seconds"]), flush=True)
-    common.write_json(out / "map_summary.json", summary)
+    return records
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--prepared", required=True, help="Directory written by step 1")
+    p.add_argument("--arms", required=True, help="Arm configuration JSON")
+    p.add_argument("--only", default="", help="Comma-separated subset of arms")
+    p.add_argument("--epochs", type=int, default=500)
+    p.add_argument("--device", default="auto")
+    p.add_argument("--out-dir", required=True)
+    a = p.parse_args()
+
+    arms = common.read_json(a.arms)
+    if a.only:
+        arms = {k: arms[k] for k in a.only.split(",")}
+    folds = sorted(Path(a.prepared).glob("fold_*"))
+    if not folds:
+        raise ValueError("No fold_* directory in {}".format(a.prepared))
+    device = "cpu" if all(v["mode"] == "nnls" for v in arms.values()) else mapper.pick_device(a.device)
+    summary = {"device": device, "epochs": a.epochs, "arms": list(arms), "folds": {}}
+    for folder in folds:
+        print(folder.name, flush=True)
+        summary["folds"][folder.name] = map_fold(folder, arms, a.epochs, device, Path(a.out_dir) / folder.name)
+    common.write_json(Path(a.out_dir) / "map_summary.json", summary)
 
 
 if __name__ == "__main__":

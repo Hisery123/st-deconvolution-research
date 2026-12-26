@@ -1,0 +1,7 @@
+{
+  "A":    {"mode": "cells",    "genes": "variance3000", "weight": "none",        "lambda_g2": 0.0, "note": "original Tangram front end"},
+  "C":    {"mode": "cells",    "genes": "variance3000", "weight": "reliability", "lambda_g2": 0.0, "note": "A plus reliability weights"},
+  "P":    {"mode": "profiles", "genes": "variance3000", "weight": "none",        "lambda_g2": 1.0, "note": "type-profile mapping plus spot cosine"},
+  "PC":   {"mode": "profiles", "genes": "variance3000", "weight": "reliability", "lambda_g2": 1.0, "note": "full front end"},
+  "NNLS": {"mode": "nnls",     "genes": "variance3000", "weight": "none",        "lambda_g2": 0.0, "note": "simple strong baseline, no Tangram"}
+}

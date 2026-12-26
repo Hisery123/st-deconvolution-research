@@ -92,6 +92,24 @@ def split_reference(labels: pd.Series, generator_fraction: float, seed: int):
     return is_generator
 
 
+def reference_folds(labels: pd.Series, folds: int, generator_fraction: float, seed: int):
+    """Generator masks for calibration, one per fold.
+
+    ``folds == 1`` is the single split.  Otherwise every reference cell builds
+    training spots in exactly one fold and maps in all the others (stratified
+    K-fold cross-fitting), so the calibrator cannot memorise one set of cells.
+    """
+    if folds == 1:
+        return [split_reference(labels, generator_fraction, seed)]
+    rng = np.random.default_rng(seed)
+    fold = pd.Series(-1, index=labels.index)
+    for cell_type in sorted(labels.unique()):
+        cells = rng.permutation(labels.index[labels == cell_type].to_numpy())
+        if len(cells) > 1:
+            fold.loc[cells] = (np.arange(len(cells)) + rng.integers(folds)) % folds
+    return [fold == k for k in range(folds)]
+
+
 def simulate_training_spots(gen_counts, gen_labels, cell_types, targets,
                             library_sizes, n_spots, seed, zero_fraction=0.35,
                             low=0.003, high=0.15, min_background=2,

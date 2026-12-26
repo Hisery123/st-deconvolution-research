@@ -1,0 +1,4 @@
+{
+  "PC_bdc": {"mode": "profiles", "genes": "variance3000", "weight": "bdc",       "lambda_g2": 1.0, "note": "gwSPADE specificity weights instead"},
+  "PC_det": {"mode": "profiles", "genes": "variance3000", "weight": "detection", "lambda_g2": 1.0, "note": "detection-rate weights (refined Tangram code) instead"}
+}
