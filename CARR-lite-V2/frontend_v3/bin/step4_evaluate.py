@@ -20,6 +20,7 @@ def main():
     p.add_argument("--depth", required=True)
     p.add_argument("--seed", required=True)
     p.add_argument("--training", default="", help="Tag added to arm names, e.g. single or cf5")
+    p.add_argument("--run-id", default="", help="Used in file names; defaults to the training tag")
     p.add_argument("--out-dir", required=True)
     a = p.parse_args()
 
@@ -42,7 +43,8 @@ def main():
                 abundance=abundance, score=metrics.pair_scores(prediction, truth, target))))
     out = Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    stem = "{}_d{}_s{}{}".format(a.scenario, a.depth, a.seed, "_" + a.training if a.training else "")
+    run_id = a.run_id or a.training
+    stem = "{}_d{}_s{}{}".format(a.scenario, a.depth, a.seed, "_" + run_id if run_id else "")
     pd.DataFrame(rows).to_csv(out / ("metrics_" + stem + ".csv"), index=False)
     pd.concat(scores).to_csv(out / ("scores_" + stem + ".csv.gz"), index=False)
     print("evaluated", stem, len(rows), "predictions")

@@ -1,0 +1,36 @@
+{
+  "scenarios": {
+    "B02_stable_bg5": "L1,L18,L16",
+    "B06_medium_ref70": "L2,L10,L20",
+    "B08_confusable_bg3": "L3,L5,L13",
+    "B09_confusable_bg5": "L3,L5,L13",
+    "B12_lowref_ref70": "L18,L19,L23"
+  },
+  "stages": {
+    "smoke": {
+      "note": "20 epochs, only to check that everything runs; never interpret the numbers",
+      "scenarios": ["B08_confusable_bg3"], "depths": ["100"], "seeds": [20261227], "epochs": 20,
+      "summary": "contrasts",
+      "runs": [
+        {"id": "single", "training": "single", "folds": 1, "arms": "arms.json", "only": "A,PC"},
+        {"id": "cf5", "training": "cf5", "folds": 5, "arms": "arms_confirm.json", "only": "A,PC,NNLS"}
+      ]
+    },
+    "stage1": {
+      "note": "PROTOCOL.md sections 3-5: B08 screening with the original single split",
+      "scenarios": ["B08_confusable_bg3"], "depths": ["100", "025"],
+      "seeds": [20261227, 20261228, 20261229], "epochs": 500, "summary": "screening",
+      "runs": [{"id": "stage1", "training": "", "folds": 1, "arms": "arms.json", "only": ""}]
+    },
+    "confirm": {
+      "note": "PROTOCOL.md stage 2: four scenarios not used to choose the method",
+      "scenarios": ["B02_stable_bg5", "B06_medium_ref70", "B09_confusable_bg5", "B12_lowref_ref70"],
+      "depths": ["100", "025"], "seeds": [20261227, 20261228], "epochs": 500, "summary": "contrasts",
+      "runs": [
+        {"id": "single", "training": "single", "folds": 1, "arms": "arms.json", "only": "A,PC"},
+        {"id": "cf5", "training": "cf5", "folds": 5, "arms": "arms_confirm.json", "only": ""},
+        {"id": "cf5w", "training": "cf5", "folds": 5, "arms": "arms_weights.json", "only": "", "seeds": [20261227]}
+      ]
+    }
+  }
+}
