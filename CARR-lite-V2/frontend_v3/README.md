@@ -50,7 +50,7 @@ powershell -ExecutionPolicy Bypass -File "D:\Research\st-deconvolution-research\
 powershell -ExecutionPolicy Bypass -File "D:\Research\st-deconvolution-research\CARR-lite-V2\frontend_v3\run.ps1" stage1
 ```
 
-5. 第二阶段：四个确认场景（40 个任务）。
+5. 第二阶段：四个确认场景（40 个任务，估计 1–2 小时，按开发机速度推算，未在你的机器上测过）。预期 `primary` 一行的 `delta_AUROC` 约为 0.046，`PASS` 为 True；不同显卡和 PyTorch 版本会有很小的差异。
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File "D:\Research\st-deconvolution-research\CARR-lite-V2\frontend_v3\run.ps1" confirm

@@ -1,3 +1,15 @@
+# 2026-12-28 最新检查点｜CARR 前端 V3：方法固定，四个确认场景主对比通过
+
+**下一步：用户在 Windows 上拉取仓库，运行 [frontend_v3 README](CARR-lite-V2/frontend_v3/README.md) 第 2 步 `run.ps1 check`。** 依次读 [结果](CARR-lite-V2/frontend_v3/RESULTS.md)、[协议](CARR-lite-V2/frontend_v3/PROTOCOL.md)、[新颖性核查](CARR-lite-V2/frontend_v3/LITERATURE_AND_NOVELTY.md)、[日记](RESEARCH_JOURNAL/2026-12-28_carr_frontend_v3.md)。
+
+- [COMPLETED] 第一阶段 B08 筛选 **FAIL**，A/B/C/BC/P/PC 无一达标。第二阶段（B02、B06、B09、B12 × 2 深度 × 2 种子）主对比 **PASS**：可检出 AUROC .686→.732（+.046，区间 +.031 至 +.061），目标 RMSE −9.5%，矩阵 RMSE −8.1%，JSD −18.1%。由 Claude 在另一台开发机运行，待用户复现。
+- [DECISION] 方法固定为：Tangram 类型谱映射 + 点余弦 + 可靠性权重 + 5 折交叉拟合 CARR。条件数选基因（B）舍弃。最强证据是交叉拟合（+.025 至 +.028）；权重增益小（+.011）。
+- [NEGATIVE] 与 NNLS + 同样的 CARR 持平；CARR 的作用是校准数值，合并检出不变；易混淆类型未解决；B09、B12 的丰度定量不如常数预测，不得笼统宣称定量有效。
+- [WARNING] 旧 CARR 在 B08–B13 的目标 RMSE 不低于常数预测（0.0346），学位论文相关表述需要核对。旧结果文件未改。
+- [PLANNED] 用户复现 → 参数不动做 seqFISH+、MERFISH 外部验证 → 公平条件下的 RCTD 对照。Nextflow 流程尚未实跑，备用运行器已实测。
+
+---
+
 # 2026-12-25 最新检查点｜PR-NNLS 论文 V2（英文完整稿）完成
 
 **下一步：作者通读 [V2 PDF](Spotless-lightweight/manuscript_v2/main.pdf)，填写作者信息并选定期刊。** 复现步骤、核对结果和未核实事项见 [V2 README](Spotless-lightweight/manuscript_v2/README.md)。

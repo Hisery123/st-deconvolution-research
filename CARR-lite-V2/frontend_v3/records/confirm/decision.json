@@ -1,0 +1,15 @@
+{
+  "primary_PASS": true,
+  "rare_quantification_claim_allowed": false,
+  "supported": [
+    "primary",
+    "front_end",
+    "cross_fitting",
+    "cross_fitting_on_A",
+    "weights",
+    "profile_mapping",
+    "front_end_information",
+    "weights_vs_gwspade",
+    "weights_vs_detection"
+  ]
+}
