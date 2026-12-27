@@ -1,3 +1,7 @@
+# 2026-12-28 CARR V3 本机进度更新
+
+已完成拉取、check 和 Nextflow smoke（9 项任务成功）。暂缓本机 confirm，先补实验再写论文。seqFISH+ 五个 FOV 已清点，**下次从只读输入兼容性检查开始**，尚未执行。详见[交接记录](RESEARCH_JOURNAL/2026-12-28_carr_v3_seqfish_preflight.md)。以下旧检查点的运行计划以本条为准。
+
 # 2026-12-28 最新检查点｜CARR 前端 V3：方法固定，四个确认场景主对比通过
 
 **下一步：用户在 Windows 上拉取仓库，运行 [frontend_v3 README](CARR-lite-V2/frontend_v3/README.md) 第 2 步 `run.ps1 check`。** 依次读 [结果](CARR-lite-V2/frontend_v3/RESULTS.md)、[协议](CARR-lite-V2/frontend_v3/PROTOCOL.md)、[新颖性核查](CARR-lite-V2/frontend_v3/LITERATURE_AND_NOVELTY.md)、[日记](RESEARCH_JOURNAL/2026-12-28_carr_frontend_v3.md)。
