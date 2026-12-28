@@ -1,3 +1,7 @@
+# 2026-12-28 CARR V3 评分完成
+
+[本机结果与下一步](RESEARCH_JOURNAL/2026-12-28_carr_v3_windows_results.md)。seqFISH+ 和 MERFISH 各 95 行评价，RCTD 8 组均完成。MERFISH 的 AUROC 下降，模拟对照两机输入待核。已保存终端结果摘要，本机文件归档待确认。下次先核对归档，再做训练量匹配消融和有限敏感性分析。以下为历史检查点。
+
 # 2026-12-28 CARR V3 本机进度更新
 
 已完成拉取、check 和 Nextflow smoke（9 项任务成功）。暂缓本机 confirm，先补实验再写论文。seqFISH+ 五个 FOV 已清点，**下次从只读输入兼容性检查开始**，尚未执行。详见[交接记录](RESEARCH_JOURNAL/2026-12-28_carr_v3_seqfish_preflight.md)。以下旧检查点的运行计划以本条为准。
