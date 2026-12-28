@@ -1,6 +1,6 @@
 # 2026-12-28 CARR V3 评分完成
 
-[本机结果与下一步](RESEARCH_JOURNAL/2026-12-28_carr_v3_windows_results.md)。seqFISH+ 和 MERFISH 各 95 行评价，RCTD 8 组均完成。MERFISH 的 AUROC 下降，模拟对照两机输入待核。已保存终端结果摘要，本机文件归档待确认。下次先核对归档，再做训练量匹配消融和有限敏感性分析。以下为历史检查点。
+[本机结果与下一步](RESEARCH_JOURNAL/2026-12-28_carr_v3_windows_results.md)。seqFISH+ 和 MERFISH 各 95 行评价，RCTD 8 组均完成。MERFISH 的 AUROC 下降，模拟对照两机输入待核。已保存终端结果摘要，用户终端确认本机 `D:\Research\carr_v3_runs\CARR_V3_archive_20261228_044257.zip`（清单 875 个文件，26.2 MB）通过 ZIP 完整性检查，压缩包未上传。下一步先核对两机作为输入的文件和逐点评价设计，再做训练量匹配消融和有限敏感性分析。以下为历史检查点。
 
 # 2026-12-28 CARR V3 本机进度更新
 
