@@ -1,0 +1,53 @@
+{
+  "BASE_DIR": "D:\\ctwrf_reval\\F_conference\\view",
+  "PRED_DIR": "D:\\ctwrf_reval\\F_conference\\view\\predictions",
+  "GT_PATH": "D:\\ctwrf_reval\\F_conference\\view\\pseudo_spot_ground_truth.csv",
+  "EVAL_DIR": "D:\\ctwrf_reval\\F_conference\\hist_outputs\\evaluation & visualization\\reliability_fusion_2000spots",
+  "valid_methods": [
+    "Tangram",
+    "RCTD",
+    "CellDART",
+    "CARD",
+    "cell2location",
+    "SPOTlight"
+  ],
+  "source_paths": {
+    "Tangram": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Tangram_self_benchmark.csv",
+    "RCTD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\RCTD_self_benchmark.csv",
+    "CellDART": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CellDART_self_benchmark.csv",
+    "CARD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CARD_self_benchmark.csv",
+    "cell2location": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Cell2location_self_benchmark.csv",
+    "SPOTlight": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\SPOTlight_self_benchmark.csv"
+  },
+  "n_spots": 2000,
+  "n_celltypes": 26,
+  "celltypes": [
+    "L1",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18",
+    "L19",
+    "L2",
+    "L20",
+    "L21",
+    "L22",
+    "L23",
+    "L24",
+    "L25",
+    "L26",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9"
+  ],
+  "min_common_spot_ratio": 0.9
+}

@@ -1,0 +1,4 @@
+fusion,base_method,cell_type,weight
+GlobalStacking,Tangram,ALL,0.8754735621402037
+GlobalStacking,NNLS_500,ALL,0.06892815618362236
+GlobalStacking,NNLS_marker20,ALL,0.05559828167617402

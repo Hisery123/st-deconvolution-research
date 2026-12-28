@@ -1,0 +1,40 @@
+{
+  "attempt": "20261229_050128_f51a2e",
+  "key": "2e909db06220455656ce2053a3ea9baabf305fc1a7feef12be5648fe72bb196e",
+  "sha256": "04a5574993490a0d17fd89315bddf3bb8197348d4b2cc19d35f50a2a5af30d3c",
+  "file": "SpaDAMA_self_benchmark.csv",
+  "seconds": 1070.8492367267609,
+  "audit": {
+    "columns": [
+      "L1",
+      "L10",
+      "L11",
+      "L12",
+      "L13",
+      "L14",
+      "L15",
+      "L16",
+      "L17",
+      "L18",
+      "L19",
+      "L2",
+      "L20",
+      "L21",
+      "L22",
+      "L23",
+      "L24",
+      "L25",
+      "L26",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7",
+      "L8",
+      "L9"
+    ],
+    "rows": 2000,
+    "max_sum_error": 0,
+    "zero_columns": []
+  }
+}

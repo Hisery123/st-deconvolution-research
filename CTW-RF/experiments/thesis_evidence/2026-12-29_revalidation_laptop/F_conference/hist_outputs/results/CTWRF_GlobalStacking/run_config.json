@@ -1,0 +1,25 @@
+{
+  "status": "exploratory",
+  "seed": 2026,
+  "nfold": 5,
+  "ground_truth": "D:\\ctwrf_reval\\F_conference\\view\\pseudo_spot_ground_truth.csv",
+  "predictions": {
+    "Tangram": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Tangram_self_benchmark.csv",
+    "RCTD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\RCTD_self_benchmark.csv",
+    "CellDART": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CellDART_self_benchmark.csv",
+    "CARD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CARD_self_benchmark.csv",
+    "cell2location": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Cell2location_self_benchmark.csv",
+    "SPOTlight": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\SPOTlight_self_benchmark.csv"
+  },
+  "n_spots": 2000,
+  "n_celltypes": 26,
+  "methods": [
+    "Tangram",
+    "RCTD",
+    "CellDART",
+    "CARD",
+    "cell2location",
+    "SPOTlight"
+  ],
+  "warning": "Not a final independent test; no raw-data/reference audit"
+}

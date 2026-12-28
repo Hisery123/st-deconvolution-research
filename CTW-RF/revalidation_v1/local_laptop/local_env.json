@@ -1,0 +1,19 @@
+{
+  "rscript": "D:/R/R-4.3.3/bin/Rscript.exe",
+  "r_libs": "D:/ctwrf_reval/Rlib",
+  "r_path": [
+    "D:/rtools43/usr/bin",
+    "D:/rtools43/x86_64-w64-mingw32.static.posix/bin"
+  ],
+  "score_python": "F:/Python312/python.exe",
+  "python": {
+    "Tangram": "D:/carr_v3_work/venv_pinned/Scripts/python.exe",
+    "CellDART": "D:/ctwrf_reval/envs/celldart/Scripts/python.exe",
+    "cell2location": "D:/ctwrf_reval/envs/c2l/Scripts/python.exe",
+    "SpaDAMA": "D:/tools/venv_c2l/Scripts/python.exe",
+    "SpaJoint": "D:/tools/venv_c2l/Scripts/python.exe"
+  },
+  "adapter_override": {
+    "run_cell2location_self_benchmark.py": "F:/claude/thesis/st-deconvolution-research/CTW-RF/revalidation_v1/local_laptop/gpu/adapter/run_cell2location_self_benchmark.py"
+  }
+}

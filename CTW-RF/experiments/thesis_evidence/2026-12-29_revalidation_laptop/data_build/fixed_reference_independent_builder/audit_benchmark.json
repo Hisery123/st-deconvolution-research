@@ -1,0 +1,71 @@
+{
+  "audit": "benchmark D:\\ctwrf_reval\\S_thesis\\data\\self_benchmark_cortex_svz_fixed.building",
+  "pass": true,
+  "checks": [
+    {
+      "check": "官方三文件按行顺序对应（数据检验）",
+      "pass": true,
+      "detail": "{'expr_vs_annotation_knn_purity_row_order': 0.536, 'expr_vs_annotation_knn_purity_permuted_max': 0.055, 'expr_vs_annotation_knn_purity_shift1': 0.173, 'expr_vs_annotation_knn_purity_fov_local_id': 0.203, 'region_vs_annotation_nmi_row_order': 0.374, 'region_vs_annotation_nmi_permuted_max': 0.024, 'expr_vs_region_knn_purity_row_order': 0.943, 'expr_vs_region_knn_purity_permuted_max': 0.456}"
+    },
+    {
+      "check": "表达与标签的细胞编号一致且同序",
+      "pass": true,
+      "detail": "836 / 836 行"
+    },
+    {
+      "check": "细胞编号不重复",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "细胞编号都能在官方坐标文件中定位（FOV+视野内编号）",
+      "pass": true,
+      "detail": "836/836"
+    },
+    {
+      "check": "基因顺序与官方表达矩阵相同",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "表达行互不相同",
+      "pass": true,
+      "detail": "不同的表达行 836/836"
+    },
+    {
+      "check": "每一行表达都等于官方矩阵中同一细胞的那一行",
+      "pass": true,
+      "detail": "836/836"
+    },
+    {
+      "check": "每一行标签都等于官方注释中同一细胞的类别",
+      "pass": true,
+      "detail": "836/836"
+    },
+    {
+      "check": "坐标与脑区等于官方文件中同一细胞的记录",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "保留的细胞恰为空间筛选后的全部细胞",
+      "pass": true,
+      "detail": "836 个，官方筛选后 836 个"
+    },
+    {
+      "check": "类别数与官方注释一致",
+      "pass": true,
+      "detail": "26 类（官方 26 类），最小类 7 个细胞"
+    },
+    {
+      "check": "分格伪位点的参考组成可由官方注释重算",
+      "pass": true,
+      "detail": "218 个伪位点"
+    },
+    {
+      "check": "分格伪位点的表达等于成员细胞官方表达之和",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

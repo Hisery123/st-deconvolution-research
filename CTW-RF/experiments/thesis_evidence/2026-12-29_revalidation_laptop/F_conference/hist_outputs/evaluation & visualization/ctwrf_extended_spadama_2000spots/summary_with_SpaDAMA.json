@@ -1,0 +1,22 @@
+{
+  "best_by_JSD": "CTW-RF+SpaDAMA",
+  "best_by_aggregated_celltype_RMSE": "CTW-RF+SpaDAMA",
+  "SpaDAMA": {
+    "JSD": 0.25065382577952616,
+    "matrix_RMSE": 0.05553389533269389,
+    "aggregated_celltype_RMSE": 1.396266898863265,
+    "mean_celltype_RMSE": 0.0537025730332025,
+    "JSD_rank": 5.0,
+    "aggregated_RMSE_rank": 4.0,
+    "mean_rank": 4.5
+  },
+  "CTW-RF+SpaDAMA": {
+    "JSD": 0.09852983653773391,
+    "matrix_RMSE": 0.031697212327752765,
+    "aggregated_celltype_RMSE": 0.7863108544899141,
+    "mean_celltype_RMSE": 0.030242725172689004,
+    "JSD_rank": 1.0,
+    "aggregated_RMSE_rank": 1.0,
+    "mean_rank": 1.0
+  }
+}

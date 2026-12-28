@@ -1,0 +1,45 @@
+{
+  "status": "exploratory",
+  "paper": "Tu et al., Bioinformatics 39(1) btac825; doi:10.1093/bioinformatics/btac825",
+  "source_code": "https://github.com/Zhangxf-ccnu/EnDecon/blob/master/R/EnDeconv.R",
+  "implementation": "Python aggregation-only port of R solve_ensemble, not official R package",
+  "source_predictions": {
+    "Tangram": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Tangram_self_benchmark.csv",
+    "RCTD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\RCTD_self_benchmark.csv",
+    "CellDART": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CellDART_self_benchmark.csv",
+    "CARD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CARD_self_benchmark.csv",
+    "cell2location": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Cell2location_self_benchmark.csv",
+    "SPOTlight": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\SPOTlight_self_benchmark.csv"
+  },
+  "method_pools": {
+    "strong2": [
+      "CARD",
+      "cell2location"
+    ],
+    "expanded4": [
+      "CARD",
+      "cell2location",
+      "RCTD",
+      "SPOTlight"
+    ],
+    "full6": [
+      "Tangram",
+      "RCTD",
+      "CellDART",
+      "CARD",
+      "cell2location",
+      "SPOTlight"
+    ]
+  },
+  "lambda_rule": "median initial L1 distances",
+  "max_iter": 100,
+  "epsilon": 1e-05,
+  "weighted_median_exact_half_ties": "lower; may differ from R spatstat.geom",
+  "notes": [
+    "No target ground truth used to train EnDecon ensemble weights",
+    "Unsupervised transductive global weights use all spot predictions",
+    "CTW results use matched held-out five-fold out-of-fold predictions",
+    "No original R package execution or all 14 original component methods",
+    "Repetition of same unsupervised result across CTW random seeds is not independent replication"
+  ]
+}

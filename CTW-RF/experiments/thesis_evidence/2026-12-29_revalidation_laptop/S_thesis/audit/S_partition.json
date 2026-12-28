@@ -1,0 +1,141 @@
+{
+  "audit": "partition D:\\ctwrf_reval\\S_thesis\\results\\S_three_method",
+  "pass": true,
+  "checks": [
+    {
+      "check": "每个细胞只属于一个部分",
+      "pass": true,
+      "detail": "836 个细胞"
+    },
+    {
+      "check": "划分覆盖全部来源细胞",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "三部分齐全",
+      "pass": true,
+      "detail": "{'reference': 416, 'test_donor': 220, 'train_donor': 200}"
+    },
+    {
+      "check": "reference 与 train_donor：无共同细胞、无相同表达向量",
+      "pass": true,
+      "detail": "共同细胞 0，相同表达向量 0"
+    },
+    {
+      "check": "reference 与 test_donor：无共同细胞、无相同表达向量",
+      "pass": true,
+      "detail": "共同细胞 0，相同表达向量 0"
+    },
+    {
+      "check": "train_donor 与 test_donor：无共同细胞、无相同表达向量",
+      "pass": true,
+      "detail": "共同细胞 0，相同表达向量 0"
+    },
+    {
+      "check": "划分表中的类别等于数据目录中的标签",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "balanced_celltype/train：成员细胞只来自 train_donor",
+      "pass": true,
+      "detail": "用到 200 个细胞"
+    },
+    {
+      "check": "balanced_celltype/train：参考组成可由成员表和标签重算",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "balanced_celltype/train：伪位点表达等于成员细胞表达之和",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "balanced_celltype/train：方法输入中的参考细胞恰为 reference 部分",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "balanced_celltype/train：方法输入目录中没有参考组成文件",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "balanced_celltype/test：成员细胞只来自 test_donor",
+      "pass": true,
+      "detail": "用到 220 个细胞"
+    },
+    {
+      "check": "balanced_celltype/test：参考组成可由成员表和标签重算",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "balanced_celltype/test：伪位点表达等于成员细胞表达之和",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "balanced_celltype/test：方法输入中的参考细胞恰为 reference 部分",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "balanced_celltype/test：方法输入目录中没有参考组成文件",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "cell_uniform/train：成员细胞只来自 train_donor",
+      "pass": true,
+      "detail": "用到 200 个细胞"
+    },
+    {
+      "check": "cell_uniform/train：参考组成可由成员表和标签重算",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cell_uniform/train：伪位点表达等于成员细胞表达之和",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cell_uniform/train：方法输入中的参考细胞恰为 reference 部分",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cell_uniform/train：方法输入目录中没有参考组成文件",
+      "pass": true,
+      "detail": "[]"
+    },
+    {
+      "check": "cell_uniform/test：成员细胞只来自 test_donor",
+      "pass": true,
+      "detail": "用到 220 个细胞"
+    },
+    {
+      "check": "cell_uniform/test：参考组成可由成员表和标签重算",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cell_uniform/test：伪位点表达等于成员细胞表达之和",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cell_uniform/test：方法输入中的参考细胞恰为 reference 部分",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "cell_uniform/test：方法输入目录中没有参考组成文件",
+      "pass": true,
+      "detail": "[]"
+    }
+  ]
+}

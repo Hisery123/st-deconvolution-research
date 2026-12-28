@@ -1,0 +1,15 @@
+{
+  "change": "accelerator cpu -> gpu, one line each",
+  "files": {
+    "local_laptop/gpu/adapter/run_cell2location_self_benchmark.py": {
+      "from": "kit/adapters/run_cell2location_self_benchmark.py",
+      "from_sha256": "c92942fb711e2a08b26dc29c3f294d2de1c5d8eacb898bd22e5c180ca348e3e0",
+      "sha256": "b99e9e43a0003260a97466744fe8bc47f7655e26c2b1275540b1559d77fe2958"
+    },
+    "local_laptop/gpu/strict/run_cell2location_self_benchmark.py": {
+      "from": "kit/src/run_cell2location_self_benchmark.py",
+      "from_sha256": "555e249b7f3fd197c61e2d566e39ce6dcfffddc5b399ed5fa32a5a3baa78bd7d",
+      "sha256": "80c82669f7f8afb50c58408e89f9fd9dee1680e390243075eaa47e3686719c82"
+    }
+  }
+}

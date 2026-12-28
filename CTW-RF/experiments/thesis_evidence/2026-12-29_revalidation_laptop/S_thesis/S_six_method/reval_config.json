@@ -1,0 +1,53 @@
+{
+  "arm": "S",
+  "seed": 2026,
+  "runner_sha256": {
+    "Tangram": "d96ee0b34609e03f8a99ca1ef1986c0baf844e7e75693d5939dae821b209c638",
+    "RCTD": "3fab396112b1e4e00f9e25a9f74d9b83d90cece01ac7e75bf8625ab9ac7aa405",
+    "CellDART": "c276531e6bfcfc1fad1514a26049be3f553bd834e10cbce9080cb2e2b12497f9",
+    "CARD": "f26167cd1fb073bc7edc91c7952f3f73fa8deedfc1d9696709247fa290f2ad43",
+    "cell2location": "555e249b7f3fd197c61e2d566e39ce6dcfffddc5b399ed5fa32a5a3baa78bd7d",
+    "SPOTlight": "8071ed9cc28c9d55add638445db4ba7f3172bcd13662dba1edbf31cf5b769141"
+  },
+  "historical_scripts_sha256": {
+    "ctw_cell_disjoint_reference_batch.py": "fcca0a57f4cc74d24d05916e0d0efc76910a2485da08cae2cd9ff1a19d6797af",
+    "ctw_six_baselines_cell_disjoint_batch.py": "ae39842b88464c336868aaad27acc46560ea363efbaeec4b7a8829cc1dbc49d5",
+    "ctw_matched_fusion_comparisons_batch.py": "f658e70ae2180fce78ea2c55a30c0e7504a528c990dc446ca1c2fd81c7e691f5",
+    "global_stacking_cv.py": "8ca1f571f3b4dc7bc3f66fa1750706421b40e3e8ac3ecfc42d9903ca6be38191"
+  },
+  "pools": {
+    "strong2": [
+      "CARD",
+      "cell2location"
+    ],
+    "expanded4": [
+      "CARD",
+      "cell2location",
+      "RCTD",
+      "SPOTlight"
+    ],
+    "full6": [
+      "Tangram",
+      "RCTD",
+      "CellDART",
+      "CARD",
+      "cell2location",
+      "SPOTlight"
+    ],
+    "five_noC2L": [
+      "Tangram",
+      "RCTD",
+      "CellDART",
+      "CARD",
+      "SPOTlight"
+    ]
+  },
+  "budgets": {
+    "rctd_cores": 4,
+    "celldart_iterations": 3000,
+    "celldart_pseudo": 20000,
+    "tangram_epochs": 500,
+    "cell2location_map_epochs": 20000,
+    "cell2location_ref_epochs": 250
+  }
+}

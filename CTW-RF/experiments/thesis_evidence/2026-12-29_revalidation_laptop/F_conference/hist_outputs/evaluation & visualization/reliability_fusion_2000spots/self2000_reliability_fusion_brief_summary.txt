@@ -1,0 +1,52 @@
+Reliability-aware fusion summary
+================================================================================
+Best baseline by total_RMSE: Tangram
+Best proposed by total_RMSE: Proposed_SoftOptGlobal_full
+Best proposed prediction: D:\ctwrf_reval\F_conference\view\predictions\Proposed_best_self_benchmark.csv
+Best proposed weights: D:\ctwrf_reval\F_conference\hist_outputs\evaluation & visualization\reliability_fusion_2000spots\Proposed_best_weights.csv
+
+Top metrics:
+                                                  display_name method_group       JSD total_RMSE  JSD_rank  total_RMSE_rank  mean_rank
+Proposed_SoftOptGlobal_full        Proposed_SoftOptGlobal_full     proposed  0.081361   0.714232       1.0              1.0        1.0
+Proposed_SoftOptGlobal_5foldCV  Proposed_SoftOptGlobal_5foldCV     proposed   0.08194   0.719223       2.0              2.0        2.0
+Proposed_SoftOpt_full                    Proposed_SoftOpt_full     proposed  0.086835   0.741789       5.0              3.0        4.0
+Proposed_SoftOpt_5foldCV              Proposed_SoftOpt_5foldCV     proposed  0.086908   0.743514       6.0              4.0        5.0
+Proposed_InvRMSE_p4_0_full          Proposed_InvRMSE_p4_0_full     proposed  0.094036   0.781855       9.0              5.0        7.0
+Proposed_InvRMSE_p4_0_5foldCV    Proposed_InvRMSE_p4_0_5foldCV     proposed  0.094163   0.783608      10.0              6.0        8.0
+Proposed_InvRMSE_p8_0_full          Proposed_InvRMSE_p8_0_full     proposed  0.084105   0.787672       3.0              7.0        5.0
+Proposed_InvRMSE_p8_0_5foldCV    Proposed_InvRMSE_p8_0_5foldCV     proposed  0.084252   0.789522       4.0              8.0        6.0
+Proposed_InvRMSE_p2_0_full          Proposed_InvRMSE_p2_0_full     proposed  0.114181   0.836682      13.0              9.0       11.0
+Proposed_InvRMSE_p2_0_5foldCV    Proposed_InvRMSE_p2_0_5foldCV     proposed  0.114247   0.837658      14.0             10.0       12.0
+Proposed_HardSelect_full              Proposed_HardSelect_full     proposed  0.087458   0.876348       7.0             11.0        9.0
+Proposed_HardSelect_5foldCV        Proposed_HardSelect_5foldCV     proposed  0.087641   0.877334       8.0             12.0       10.0
+Proposed_InvRMSE_p1_0_full          Proposed_InvRMSE_p1_0_full     proposed  0.133652   0.918267      15.0             13.0       14.0
+Proposed_InvRMSE_p1_0_5foldCV    Proposed_InvRMSE_p1_0_5foldCV     proposed  0.133685   0.918724      16.0             14.0       15.0
+Tangram                                                Tangram     baseline  0.108824   0.961161      12.0             15.0       13.5
+cell2location                                    cell2location     baseline  0.108803   1.103356      11.0             16.0       13.5
+CARD                                                      CARD     baseline  0.223151   1.389384      18.0             17.0       17.5
+RCTD                                                      RCTD     baseline  0.182563   1.525067      17.0             18.0       17.5
+SPOTlight                                            SPOTlight     baseline  0.353257   1.825786      19.0             19.0       19.0
+CellDART                                              CellDART     baseline  0.422492    2.47533      20.0             20.0       20.0
+
+Improvement vs best baseline:
+                                                  display_name method_group  JSD_improvement_percent_vs_best_baseline  RMSE_improvement_percent_vs_best_baseline
+Proposed_SoftOptGlobal_full        Proposed_SoftOptGlobal_full     proposed                                 25.236141                                  25.690768
+Proposed_SoftOptGlobal_5foldCV  Proposed_SoftOptGlobal_5foldCV     proposed                                 24.704032                                  25.171427
+Proposed_SoftOpt_full                    Proposed_SoftOpt_full     proposed                                 20.205580                                  22.823649
+Proposed_SoftOpt_5foldCV              Proposed_SoftOpt_5foldCV     proposed                                 20.138245                                  22.644182
+Proposed_InvRMSE_p4_0_full          Proposed_InvRMSE_p4_0_full     proposed                                 13.588436                                  18.655136
+Proposed_InvRMSE_p4_0_5foldCV    Proposed_InvRMSE_p4_0_5foldCV     proposed                                 13.472141                                  18.472756
+Proposed_InvRMSE_p8_0_full          Proposed_InvRMSE_p8_0_full     proposed                                 22.714107                                  18.049974
+Proposed_InvRMSE_p8_0_5foldCV    Proposed_InvRMSE_p8_0_5foldCV     proposed                                 22.579083                                  17.857548
+Proposed_InvRMSE_p2_0_full          Proposed_InvRMSE_p2_0_full     proposed                                 -4.923478                                  12.950962
+Proposed_InvRMSE_p2_0_5foldCV    Proposed_InvRMSE_p2_0_5foldCV     proposed                                 -4.983717                                  12.849428
+Proposed_HardSelect_full              Proposed_HardSelect_full     proposed                                 19.633500                                   8.824040
+Proposed_HardSelect_5foldCV        Proposed_HardSelect_5foldCV     proposed                                 19.465120                                   8.721518
+Proposed_InvRMSE_p1_0_full          Proposed_InvRMSE_p1_0_full     proposed                                -22.815117                                   4.462810
+Proposed_InvRMSE_p1_0_5foldCV    Proposed_InvRMSE_p1_0_5foldCV     proposed                                -22.845541                                   4.415269
+Tangram                                                Tangram     baseline                                  0.000000                                   0.000000
+cell2location                                    cell2location     baseline                                  0.019248                                 -14.793985
+CARD                                                      CARD     baseline                               -105.057920                                 -44.552570
+RCTD                                                      RCTD     baseline                                -67.760276                                 -58.669155
+SPOTlight                                            SPOTlight     baseline                               -224.614433                                 -89.956196
+CellDART                                              CellDART     baseline                               -288.235552                                -157.535289

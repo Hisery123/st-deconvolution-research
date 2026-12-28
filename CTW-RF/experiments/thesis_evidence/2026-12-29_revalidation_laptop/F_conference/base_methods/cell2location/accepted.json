@@ -1,0 +1,40 @@
+{
+  "attempt": "20261229_053441_20a0b3",
+  "key": "ac54cabd9e23f3f4c090cfb0bbf2be6f66d02e79b550f61a71aed72d94cfbd05",
+  "sha256": "fe17014e24cca57defe6c3a6e4c938a682beb82845f4fb415853c7639c0323a7",
+  "file": "Cell2location_self_benchmark.csv",
+  "seconds": 2725.7234942913055,
+  "audit": {
+    "columns": [
+      "L1",
+      "L10",
+      "L11",
+      "L12",
+      "L13",
+      "L14",
+      "L15",
+      "L16",
+      "L17",
+      "L18",
+      "L19",
+      "L2",
+      "L20",
+      "L21",
+      "L22",
+      "L23",
+      "L24",
+      "L25",
+      "L26",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7",
+      "L8",
+      "L9"
+    ],
+    "rows": 2000,
+    "max_sum_error": 3.079999999489047e-07,
+    "zero_columns": []
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "status": "exploratory",
+  "analysis": "global stacking comparator sensitivity only",
+  "dataset": "D:\\ctwrf_reval\\F_conference\\view",
+  "source_predictions": {
+    "Tangram": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Tangram_self_benchmark.csv",
+    "RCTD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\RCTD_self_benchmark.csv",
+    "CellDART": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CellDART_self_benchmark.csv",
+    "CARD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CARD_self_benchmark.csv",
+    "cell2location": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Cell2location_self_benchmark.csv",
+    "SPOTlight": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\SPOTlight_self_benchmark.csv"
+  },
+  "n_spots": 2000,
+  "n_types": 26,
+  "folds": 5,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "budgets": [
+    "100",
+    "200",
+    "500",
+    "all"
+  ],
+  "attempted_configurations": 36,
+  "completed_configurations": 36,
+  "failed_configurations": 0,
+  "pools": {
+    "strong2": [
+      "CARD",
+      "cell2location"
+    ],
+    "expanded4": [
+      "CARD",
+      "cell2location",
+      "RCTD",
+      "SPOTlight"
+    ],
+    "full6": [
+      "Tangram",
+      "RCTD",
+      "CellDART",
+      "CARD",
+      "cell2location",
+      "SPOTlight"
+    ]
+  },
+  "notes": [
+    "Prespecified source-matched fit/evaluation with no test-fold labels used for weights",
+    "Prior results informed strong2 selection: exploratory, not independent tuning",
+    "Changing spot-level split seeds does not produce independent biological replicates",
+    "No CTW-RF Proposed_CV re-evaluation: this is global stacking robustness only",
+    "Raw-reference-cell overlap and publication validity still need final audit"
+  ]
+}

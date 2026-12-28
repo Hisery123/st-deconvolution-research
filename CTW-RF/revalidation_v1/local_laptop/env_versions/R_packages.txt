@@ -1,0 +1,15 @@
+R version 4.3.3 (2024-02-29 ucrt) 
+CARD 1.1 D:/ctwrf_reval/Rlib 
+MuSiC 1.0.0 D:/ctwrf_reval/Rlib 
+spacexr 2.2.1 D:/ctwrf_reval/Rlib 
+SPOTlight 0.1.7 D:/ctwrf_reval/Rlib 
+NMF 0.28 D:/ctwrf_reval/Rlib 
+Seurat 5.1.0 D:/R/R-4.3.3/library 
+SeuratObject 5.0.2 D:/R/R-4.3.3/library 
+Matrix 1.6-5 D:/R/R-4.3.3/library 
+sctransform 0.4.1 D:/R/R-4.3.3/library 
+Rfast 2.1.5.1 D:/ctwrf_reval/Rlib 
+TOAST 1.16.0 D:/ctwrf_reval/Rlib 
+Biobase 2.62.0 D:/ctwrf_reval/Rlib 
+RcppML 0.3.7 D:/ctwrf_reval/Rlib 
+RcppArmadillo 14.0.2-1 D:/R/R-4.3.3/library 

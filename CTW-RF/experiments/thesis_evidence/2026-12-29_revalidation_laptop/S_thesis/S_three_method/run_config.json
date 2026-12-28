@@ -1,0 +1,23 @@
+{
+  "source": "D:\\ctwrf_reval\\S_thesis\\data\\self_benchmark_cortex_svz_fixed",
+  "seed": 2026,
+  "train_spots": 1200,
+  "test_spots": 800,
+  "cells_per_spot": 8,
+  "tangram_runner": "D:\\ctwrf_reval\\methods\\Tangram\\run_tangram_self_benchmark.py",
+  "tangram_python": "D:\\carr_v3_work\\venv_pinned\\Scripts\\python.exe",
+  "tangram_epochs": 500,
+  "tangram_genes": 3000,
+  "device": "auto",
+  "scenarios": [
+    "balanced_celltype",
+    "cell_uniform"
+  ],
+  "base_methods": [
+    "Tangram",
+    "NNLS_500",
+    "NNLS_marker20"
+  ],
+  "protocol": "type-stratified disjoint 50pct reference; remaining train/test donors",
+  "semantics": "within-source single-cell-disjoint simulated pseudo-spots"
+}

@@ -1,0 +1,76 @@
+[
+  {
+    "method": "CARD",
+    "accepted_attempt": "20261229_051033_311899",
+    "seconds": 115.17094397544861,
+    "zero_columns": [],
+    "all_attempts": [
+      "20261229_051033_311899"
+    ]
+  },
+  {
+    "method": "cell2location",
+    "accepted_attempt": "20261229_053441_20a0b3",
+    "seconds": 2725.7234942913055,
+    "zero_columns": [],
+    "all_attempts": [
+      "20261229_051940_7b3de0",
+      "20261229_053441_20a0b3"
+    ]
+  },
+  {
+    "method": "CellDART",
+    "accepted_attempt": "20261229_045502_b5866b",
+    "seconds": 269.95429253578186,
+    "zero_columns": [],
+    "all_attempts": [
+      "20261229_045502_b5866b"
+    ]
+  },
+  {
+    "method": "RCTD",
+    "accepted_attempt": "20261229_051229_eb1f31",
+    "seconds": 8159.409427642822,
+    "zero_columns": [],
+    "all_attempts": [
+      "20261229_051229_eb1f31"
+    ]
+  },
+  {
+    "method": "SpaDAMA",
+    "accepted_attempt": "20261229_050128_f51a2e",
+    "seconds": 1070.8492367267609,
+    "zero_columns": [],
+    "all_attempts": [
+      "20261229_050128_f51a2e"
+    ]
+  },
+  {
+    "method": "SpaJoint",
+    "accepted_attempt": "20261229_045932_820003",
+    "seconds": 115.06791567802429,
+    "zero_columns": [],
+    "all_attempts": [
+      "20261229_045932_820003"
+    ]
+  },
+  {
+    "method": "SPOTlight",
+    "accepted_attempt": "20261229_072829_44a155",
+    "seconds": 117.05781531333923,
+    "zero_columns": [],
+    "all_attempts": [
+      "20261229_072829_44a155"
+    ]
+  },
+  {
+    "method": "Tangram",
+    "accepted_attempt": "20261229_045039_73dac3",
+    "seconds": 262.80020546913147,
+    "zero_columns": [],
+    "all_attempts": [
+      "20261229_044613_77dc71",
+      "20261229_045039_73dac3"
+    ]
+  }
+]

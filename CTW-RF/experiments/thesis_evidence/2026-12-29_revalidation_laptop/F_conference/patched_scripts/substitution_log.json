@@ -1,0 +1,164 @@
+[
+  {
+    "job": "ablation_leave_one_out",
+    "source": "source-snapshot\\evaluation & visualization\\run_ctwr_ablation_robustness_2000spots.py",
+    "source_sha256": "e6173b9a0973848f43139ff6a7de8ea88d1b30089112ecce355354dd289a8cc0",
+    "executed_sha256": "e0e9282813e2c624732c672694a54e9f1ba04988625c434b082dbf55c58d1d84",
+    "returncode": 0,
+    "substitutions": [
+      {
+        "old": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\self_benchmark_cortex_svz_2000spots",
+        "new": "D:\\ctwrf_reval\\F_conference\\view",
+        "why": "输入目录"
+      },
+      {
+        "old": "D:\\Research\\STdeconv_benchmark",
+        "new": "D:\\ctwrf_reval\\F_conference\\hist_outputs",
+        "why": "输出根目录"
+      }
+    ]
+  },
+  {
+    "job": "extended_spadama",
+    "source": "source-snapshot\\evaluation & visualization\\evaluate_spadama_ctwrf_extended_2000spots.py",
+    "source_sha256": "907a39993559720a2ae3bff285915ea209d06cdede25157888a60722986b3f95",
+    "executed_sha256": "ec14b059e7fbd2ac63f55d7a02acf21d7bac44deb8a209719a8587d838d14d86",
+    "returncode": 0,
+    "substitutions": [
+      {
+        "old": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\self_benchmark_cortex_svz_2000spots",
+        "new": "D:\\ctwrf_reval\\F_conference\\view",
+        "why": "输入目录"
+      },
+      {
+        "old": "D:\\Research\\STdeconv_benchmark",
+        "new": "D:\\ctwrf_reval\\F_conference\\hist_outputs",
+        "why": "输出根目录"
+      }
+    ]
+  },
+  {
+    "job": "reliability_fusion_first",
+    "source": "source-snapshot\\methods\\Fusion\\run_reliability_fusion_2000spots.py",
+    "source_sha256": "ea6c479ebae355c05c17b03d11a217ef63bb607c49070ec2deaec855d02cc28a",
+    "executed_sha256": "d792827904e55dd9815e4a19931fce530455a8009acce966068aa21362ad6584",
+    "returncode": 0,
+    "substitutions": [
+      {
+        "old": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\self_benchmark_cortex_svz_2000spots",
+        "new": "D:\\ctwrf_reval\\F_conference\\view",
+        "why": "输入目录"
+      },
+      {
+        "old": "D:\\Research\\STdeconv_benchmark",
+        "new": "D:\\ctwrf_reval\\F_conference\\hist_outputs",
+        "why": "输出根目录"
+      }
+    ]
+  },
+  {
+    "job": "cv_verify",
+    "source": "source-snapshot\\evaluation & visualization\\reliability_fusion_2000spots\\figures\\verify_cv_reliability_fusion_2000spots.py",
+    "source_sha256": "c09459a40ea50ed8f2d5685f705fd6ac28a76d38ac3dc875d4d966d2312e75b8",
+    "executed_sha256": "31008c6ce1a6119ed868bb5f96900a0ab3d0b1fa923cb0347b006f27127b2cad",
+    "returncode": 0,
+    "substitutions": [
+      {
+        "old": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\self_benchmark_cortex_svz_2000spots",
+        "new": "D:\\ctwrf_reval\\F_conference\\view",
+        "why": "输入目录"
+      },
+      {
+        "old": "D:\\Research\\STdeconv_benchmark",
+        "new": "D:\\ctwrf_reval\\F_conference\\hist_outputs",
+        "why": "输出根目录"
+      }
+    ]
+  },
+  {
+    "job": "global_stacking_cv",
+    "source": "experiments\\global_stacking_cv.py",
+    "source_sha256": "8ca1f571f3b4dc7bc3f66fa1750706421b40e3e8ac3ecfc42d9903ca6be38191",
+    "executed_sha256": "a6bc9cf40e040c17029a59151a642f31ce6c09fe3d9bf04a0cf0610e60e46dd7",
+    "returncode": 0,
+    "substitutions": [
+      {
+        "old": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\self_benchmark_cortex_svz_2000spots",
+        "new": "D:\\ctwrf_reval\\F_conference\\view",
+        "why": "输入目录"
+      },
+      {
+        "old": "D:\\Research\\STdeconv_benchmark",
+        "new": "D:\\ctwrf_reval\\F_conference\\hist_outputs",
+        "why": "输出根目录"
+      }
+    ]
+  },
+  {
+    "job": "matched_fusion",
+    "source": "experiments\\ctw_matched_fusion_comparisons_batch.py",
+    "source_sha256": "f658e70ae2180fce78ea2c55a30c0e7504a528c990dc446ca1c2fd81c7e691f5",
+    "executed_sha256": "7ebc3e9cc72f724ee777e2c6b205a00b603f1a3b32fdaaf875a5da2610e85b00",
+    "returncode": 0,
+    "substitutions": [
+      {
+        "old": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\self_benchmark_cortex_svz_2000spots",
+        "new": "D:\\ctwrf_reval\\F_conference\\view",
+        "why": "输入目录"
+      },
+      {
+        "old": "D:\\Research\\STdeconv_benchmark",
+        "new": "D:\\ctwrf_reval\\F_conference\\hist_outputs",
+        "why": "输出根目录"
+      },
+      {
+        "old": "if len(gt) != 2000 or gt.shape[1] != 19:",
+        "new": "if len(gt) != 2000 or sorted(gt.columns) != sorted('L' + str(i) for i in range(1, 27)):",
+        "why": "修正版数据为 26 类：核对标签集合恰为 L1–L26，预测列按名称对齐由 load_inputs 完成"
+      }
+    ]
+  },
+  {
+    "job": "stacking_sensitivity",
+    "source": "experiments\\ctw_stacking_sensitivity_batch.py",
+    "source_sha256": "69ac0e64523ae3416a7d64fea98506fa0135c65e97bcb12a14c9f72dbc5a4a43",
+    "executed_sha256": "252ae6bda48d51822a13c8062a6946dc877bbf51045d64b5f1303d5ae8168c58",
+    "returncode": 0,
+    "substitutions": [
+      {
+        "old": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\self_benchmark_cortex_svz_2000spots",
+        "new": "D:\\ctwrf_reval\\F_conference\\view",
+        "why": "输入目录"
+      },
+      {
+        "old": "D:\\Research\\STdeconv_benchmark",
+        "new": "D:\\ctwrf_reval\\F_conference\\hist_outputs",
+        "why": "输出根目录"
+      }
+    ]
+  },
+  {
+    "job": "endecon",
+    "source": "experiments\\ctw_endecon_aggregation_batch.py",
+    "source_sha256": "6757ed588fc7cd41d1968eeff750933f5424299ed04f838c34c8312f7f1b175a",
+    "executed_sha256": "ad239e680f81efffc67310d4e3c5e94f8f4e36655565f46103501be5fd93936b",
+    "returncode": 0,
+    "substitutions": [
+      {
+        "old": "D:\\Research\\STdeconv_benchmark\\data\\groundtruth\\self_benchmark_cortex_svz_2000spots",
+        "new": "D:\\ctwrf_reval\\F_conference\\view",
+        "why": "输入目录"
+      },
+      {
+        "old": "D:\\Research\\STdeconv_benchmark",
+        "new": "D:\\ctwrf_reval\\F_conference\\hist_outputs",
+        "why": "输出根目录"
+      },
+      {
+        "old": "if gt.shape != (2000, 19):",
+        "new": "if len(gt) != 2000 or sorted(gt.columns) != sorted('L' + str(i) for i in range(1, 27)):",
+        "why": "修正版数据为 26 类：核对标签集合恰为 L1–L26"
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+{
+  "method": "cell2location",
+  "original": "D:\\ctwrf_reval\\methods\\Cell2location\\run_cell2location_self_benchmark.py",
+  "original_sha256": "555e249b7f3fd197c61e2d566e39ce6dcfffddc5b399ed5fa32a5a3baa78bd7d",
+  "executed": "F:\\claude\\thesis\\st-deconvolution-research\\CTW-RF\\revalidation_v1\\local_laptop\\gpu\\strict\\run_cell2location_self_benchmark.py",
+  "executed_sha256": "80c82669f7f8afb50c58408e89f9fd9dee1680e390243075eaa47e3686719c82",
+  "change": "get_train_kwargs: \"accelerator\": \"cpu\" -> \"gpu\"; nothing else"
+}

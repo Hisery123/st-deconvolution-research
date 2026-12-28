@@ -1,0 +1,7 @@
+﻿method,file,raw_rows,raw_cols,common_spots,gt_spots,common_spot_ratio,common_celltypes,gt_celltypes,missing_celltypes,extra_celltypes,row_sum_min_after_norm,row_sum_max_after_norm
+Tangram,D:\ctwrf_reval\F_conference\view\predictions\Tangram_self_benchmark.csv,2000,26,2000,2000,1.0,26,26,,,0.9999999999999994,1.0000000000000004
+RCTD,D:\ctwrf_reval\F_conference\view\predictions\RCTD_self_benchmark.csv,2000,26,2000,2000,1.0,26,26,,,0.9999999999999992,1.0000000000000007
+CellDART,D:\ctwrf_reval\F_conference\view\predictions\CellDART_self_benchmark.csv,2000,26,2000,2000,1.0,26,26,,,0.9999999999999996,1.0000000000000004
+CARD,D:\ctwrf_reval\F_conference\view\predictions\CARD_self_benchmark.csv,2000,26,2000,2000,1.0,26,26,,,0.9999999999999996,1.0000000000000004
+cell2location,D:\ctwrf_reval\F_conference\view\predictions\Cell2location_self_benchmark.csv,2000,26,2000,2000,1.0,26,26,,,0.9999999999999994,1.0000000000000004
+SPOTlight,D:\ctwrf_reval\F_conference\view\predictions\SPOTlight_self_benchmark.csv,2000,26,2000,2000,1.0,26,26,,,0.9999999999999996,1.0000000000000004

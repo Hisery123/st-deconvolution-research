@@ -1,0 +1,56 @@
+{
+  "status": "exploratory",
+  "n_spots": 2000,
+  "n_celltypes": 26,
+  "seeds": [
+    2026,
+    2027,
+    2028
+  ],
+  "folds": 5,
+  "pools": {
+    "strong2": [
+      "CARD",
+      "cell2location"
+    ],
+    "expanded4": [
+      "CARD",
+      "cell2location",
+      "RCTD",
+      "SPOTlight"
+    ],
+    "full6": [
+      "Tangram",
+      "RCTD",
+      "CellDART",
+      "CARD",
+      "cell2location",
+      "SPOTlight"
+    ]
+  },
+  "historical_primary": "CTW_SoftOpt (fixed before this batch from archival Proposed_CV)",
+  "strategies": [
+    "EqualWeight",
+    "GlobalStacking",
+    "CTW_HardSelect",
+    "CTW_InvRMSE_p2",
+    "CTW_SoftOpt"
+  ],
+  "source_inputs": {
+    "Tangram": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Tangram_self_benchmark.csv",
+    "RCTD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\RCTD_self_benchmark.csv",
+    "CellDART": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CellDART_self_benchmark.csv",
+    "CARD": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\CARD_self_benchmark.csv",
+    "cell2location": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\Cell2location_self_benchmark.csv",
+    "SPOTlight": "D:\\ctwrf_reval\\F_conference\\view\\predictions\\SPOTlight_self_benchmark.csv"
+  },
+  "notes": [
+    "Exact same held-out spot indices per seed/pool for all models",
+    "CTW weights are fit separately per cell type using only the training folds",
+    "SoftOpt reproduces historical verifier SLSQP settings and inverse-RMSE initialization",
+    "Prior historical selection of CTW SoftOpt means not an independent final model-selection test",
+    "Three random partitions of the same dataset are correlated technical repeats, not biological donors",
+    "No separate external reference or independent validation in this batch",
+    "No version of original pseudo-spot data or predictions is changed"
+  ]
+}

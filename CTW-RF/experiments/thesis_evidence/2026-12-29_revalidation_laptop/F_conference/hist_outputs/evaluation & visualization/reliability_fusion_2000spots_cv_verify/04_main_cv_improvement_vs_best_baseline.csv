@@ -1,0 +1,8 @@
+﻿method,JSD_improvement_vs_best_baseline_percent,RMSE_improvement_vs_best_baseline_percent,best_baseline_by_JSD,best_baseline_by_RMSE
+Tangram,-0.019251452911415844,0.0,cell2location,Tangram
+RCTD,-67.79257261174257,-58.66915457936717,cell2location,Tangram
+CellDART,-288.3102921560972,-157.53528947084146,cell2location,Tangram
+CARD,-105.09739631627511,-44.55256981386821,cell2location,Tangram
+cell2location,0.0,-14.793985059397693,cell2location,Tangram
+SPOTlight,-224.6769252311345,-89.95619611716593,cell2location,Tangram
+Proposed_CV,20.12287872898248,22.644176791170032,cell2location,Tangram

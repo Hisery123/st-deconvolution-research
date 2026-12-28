@@ -1,0 +1,25 @@
+CTW-RF / reliability fusion 5-fold CV verification
+======================================================================
+BASE_DIR: D:\ctwrf_reval\F_conference\view
+GT: D:\ctwrf_reval\F_conference\view\pseudo_spot_ground_truth.csv
+n_spots: 2000
+n_celltypes: 26
+methods: Tangram, RCTD, CellDART, CARD, cell2location, SPOTlight
+scipy_available: True
+
+Best baseline by JSD: cell2location (0.108803)
+Best baseline by aggregated cell-type RMSE: Tangram (0.961161)
+
+Best full-data proposed upper bound: Proposed_SoftOpt_full
+  JSD = 0.086835
+  aggregated_celltype_RMSE = 0.741790
+
+Best 5-fold CV proposed: Proposed_SoftOpt_5foldCV
+  JSD = 0.086908
+  aggregated_celltype_RMSE = 0.743514
+  JSD improvement vs best baseline = 20.12%
+  RMSE improvement vs best baseline = 22.64%
+
+Cell-type winner count in main CV comparison:
+     method  n_best_celltypes
+Proposed_CV                26

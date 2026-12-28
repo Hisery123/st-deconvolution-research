@@ -1,0 +1,7 @@
+CellDART https://github.com/mexchy1000/CellDART.git f05d80c1f516346a015a3e4c6956f23587e55c84
+SpaDAMA https://github.com/wenwenmin/SpaDAMA.git 430601280cc427f30141e924d6d13b9525b4c0de
+SpaJoint https://github.com/zichang96/SpaJoint.git cf9aec33fd899b72972ad6ebf4697de2f4f5b890
+CARD 1.1 CARD HEAD 2d64b91abb5cdd0c7f576b1c5d4727c84e7c93a0 
+MuSiC 1.0.0 MuSiC HEAD f21fe67f5670d5e9fca0ad7550abaae3423eb59c 
+spacexr 2.2.1 spacexr HEAD 6be49015228d19aa293c92d615beabe90be56a97 
+SPOTlight 0.1.7 SPOTlight spotlight-0.1.7 3573f0d61baee780226df3ecad64c49ffe2fa612 

@@ -1,0 +1,40 @@
+{
+  "attempt": "20261229_051229_eb1f31",
+  "key": "5ead8c0a6201fa54758b2509eacf50f6bf2e3c67e3537b86adc43e6ac78c880c",
+  "sha256": "b8ed11347e9e4fa795d23489ff180b5cdd16a084a3940f688ae64c85fe2e220e",
+  "file": "RCTD_self_benchmark.csv",
+  "seconds": 8159.409427642822,
+  "audit": {
+    "columns": [
+      "L1",
+      "L10",
+      "L11",
+      "L12",
+      "L13",
+      "L14",
+      "L15",
+      "L16",
+      "L17",
+      "L18",
+      "L19",
+      "L2",
+      "L20",
+      "L21",
+      "L22",
+      "L23",
+      "L24",
+      "L25",
+      "L26",
+      "L3",
+      "L4",
+      "L5",
+      "L6",
+      "L7",
+      "L8",
+      "L9"
+    ],
+    "rows": 2000,
+    "max_sum_error": 1.9984014443252818e-15,
+    "zero_columns": []
+  }
+}
