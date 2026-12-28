@@ -1,3 +1,7 @@
+# 2026-12-28 Windows 归档入库
+
+[实验包与还原脚本](CARR-lite-V2/frontend_v3/records/windows_experiments/README.md)已分三卷归档，875 项清单核验通过。用户已确认此前核对过跨机数据，本轮不重复核查。下步补训练量匹配消融（单次 2000 对已有五折每折 400），随后有限参数敏感性分析。下文为历史记录。
+
 # 2026-12-28 CARR V3 评分完成
 
 [本机结果与下一步](RESEARCH_JOURNAL/2026-12-28_carr_v3_windows_results.md)。seqFISH+ 和 MERFISH 各 95 行评价，RCTD 8 组均完成。MERFISH 的 AUROC 下降，模拟对照两机输入待核。已保存终端结果摘要，用户终端确认本机 `D:\Research\carr_v3_runs\CARR_V3_archive_20261228_044257.zip`（清单 875 个文件，26.2 MB）通过 ZIP 完整性检查，压缩包未上传。下一步先核对两机作为输入的文件和逐点评价设计，再做训练量匹配消融和有限敏感性分析。以下为历史检查点。
