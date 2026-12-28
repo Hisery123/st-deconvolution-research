@@ -1,0 +1,44 @@
+{
+  "sources": {
+    "upload/original_scripts.zip": "0f5528ce44843bffa23f2f8b4ae058f855a869f53d3a5fe2d81435ebc0ada225",
+    "old0.py": "e6ca3c72cd8548791f33e1867831f15f3b243244576f260909d310634ff61034",
+    "old1.py": "ab78c8fff2d97198842afe765811eba857c0689ddd88eaaa0f39f90f09464694"
+  },
+  "files": {
+    "kit/runner.py": "c06be459ac1c4c7c46382e02f81a053c6014a2ea94fdc6ae6c7003f0a5c96901",
+    "kit/nf.config": "de1dd22a8858fd8022f562c407372504e8e36fad686c381d88a22784ccf58692",
+    "kit/main.nf": "82e6107c775c0fc08d150c437889e6f5bfc99d3f567a95cb11a5470fc5aa2ab8",
+    "kit/score.py": "b43511e4511b28d53d4bfc49c10f687c481575e50eb4ec67052bba8eb982cf00",
+    "kit/run.ps1": "27427a55730bfa38aaf8d7d8f94fc736a082b8189e30e6d3504e87486162edb3",
+    "kit/README.md": "4c3b7f44edcb6fd96898b06a450c697304d0d7ef6c5502dc8ad75721238377cd",
+    "kit/fusion.py": "61553f56e4def4deeb0c85d8864cc588e2beed86df917c8ff688584dbc454afb",
+    "kit/adapters/run_tangram_self_benchmark.py": "33ae88041973caadbf6816798419ee0f4e4281c21e938adf900a3ac99a632fe8",
+    "kit/adapters/run_CARD_self_benchmark.R": "e8b9f3eb87c0f815ad84cd912b99949e935da2401ba1ba57e98fee4c0a2751fd",
+    "kit/adapters/run_cell2location_self_benchmark.py": "c92942fb711e2a08b26dc29c3f294d2de1c5d8eacb898bd22e5c180ca348e3e0",
+    "kit/adapters/run_self_benchmark_baseline.py": "4e378ff875249ed3a04730b1d11223b27cebd8f90a96266bbfbb7d3a83b96aec",
+    "kit/adapters/run_spajoint_self2000.py": "73fa32fe1233e37e1e657496f16b2a1cc52cc3c5eca3f6e9bb865040f5263964",
+    "kit/adapters/run_spadama_self2000_minimal_full.py": "5c2e1806409fcae562394363cae20d3a2295ceffa2e1afa18f154aa04b0a93f0",
+    "kit/adapters/SPOTlight.R": "3197c368d7810a29da8fb0589aa4765dc5f169f447c906d81e712f0441a21464",
+    "kit/adapters/run_RCTD_generic_benchmark.R": "509928c789555131a7c0f0b260c7ca3cba046a7ecfc00950eef48a277bcfb7fc",
+    "kit/adapters/prepare_spajoint_self2000_h5ad.py": "47c308c70de7fe54ff1d96b1180264396c4524dda6154e53ce21abb79a38cede",
+    "kit/src/run_tangram_self_benchmark.py": "d96ee0b34609e03f8a99ca1ef1986c0baf844e7e75693d5939dae821b209c638",
+    "kit/src/run_CARD_self_benchmark.R": "5b62230d793e392e40be9c1474bf6ddfa530552cfa96e2c81a2fdabb96a4aecd",
+    "kit/src/run_CellDART_generic_benchmark.py": "c276531e6bfcfc1fad1514a26049be3f553bd834e10cbce9080cb2e2b12497f9",
+    "kit/src/run_cell2location_self_benchmark.py": "555e249b7f3fd197c61e2d566e39ce6dcfffddc5b399ed5fa32a5a3baa78bd7d",
+    "kit/src/run_CARD_generic_benchmark.R": "f26167cd1fb073bc7edc91c7952f3f73fa8deedfc1d9696709247fa290f2ad43",
+    "kit/src/run_self_benchmark_baseline.py": "7503563ce789480783846048816d9c8d749c7e6bd4538a45b6fa3c1b751b48fe",
+    "kit/src/run_spajoint_self2000.py": "29d611a0cccfc22767b1b73d283d6c590dbc52432d495fda5e03acafa719b8a7",
+    "kit/src/run_spadama_self2000_minimal_full.py": "04de40a315c8e45134f069b43c30bbb3de89308f6e52766e648c4dd23caa0508",
+    "kit/src/SPOTlight.R": "8071ed9cc28c9d55add638445db4ba7f3172bcd13662dba1edbf31cf5b769141",
+    "kit/src/run_RCTD_generic_benchmark.R": "3fab396112b1e4e00f9e25a9f74d9b83d90cece01ac7e75bf8625ab9ac7aa405",
+    "kit/src/prepare_spajoint_self2000_h5ad.py": "6feeadfcbe558f4026dc42a89da1d2670eff4cad11d6e0a747caba20a96b61fa"
+  },
+  "matches": [
+    "run_tangram_self_benchmark.py",
+    "run_CellDART_generic_benchmark.py",
+    "run_cell2location_self_benchmark.py",
+    "run_CARD_generic_benchmark.R",
+    "SPOTlight.R",
+    "run_RCTD_generic_benchmark.R"
+  ]
+}

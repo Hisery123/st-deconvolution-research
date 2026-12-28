@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+batch_v1/
+work/
+.nextflow*
+row_order*/
+*.csv
+*.h5ad
