@@ -1,0 +1,8 @@
+indir=S_three_method/balanced_celltype/train
+n_genes=10000
+n_types=26
+n_spots=1200
+seconds_NNLS=10.530
+seconds_PRNNLS=66.370
+nnls_version=1.6
+R=R version 4.3.3 (2024-02-29 ucrt)

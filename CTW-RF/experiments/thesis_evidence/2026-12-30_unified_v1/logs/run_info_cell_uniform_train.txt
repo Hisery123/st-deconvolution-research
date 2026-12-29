@@ -1,0 +1,8 @@
+indir=S_three_method/cell_uniform/train
+n_genes=10000
+n_types=26
+n_spots=1200
+seconds_NNLS=10.750
+seconds_PRNNLS=68.360
+nnls_version=1.6
+R=R version 4.3.3 (2024-02-29 ucrt)

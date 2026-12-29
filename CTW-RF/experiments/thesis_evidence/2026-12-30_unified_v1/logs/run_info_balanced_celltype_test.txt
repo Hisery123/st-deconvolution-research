@@ -1,0 +1,8 @@
+indir=S_three_method/balanced_celltype/test
+n_genes=10000
+n_types=26
+n_spots=800
+seconds_NNLS=7.160
+seconds_PRNNLS=45.860
+nnls_version=1.6
+R=R version 4.3.3 (2024-02-29 ucrt)
