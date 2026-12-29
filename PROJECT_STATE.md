@@ -1,6 +1,6 @@
 # 2026-12-29 CTW-RF 修正数据复验完成（第二台电脑）
 
-[日记](RESEARCH_JOURNAL/2026-12-29_ctwrf_revalidation_laptop.md)、[结果与历史对照](CTW-RF/experiments/records/2026-12-29_revalidation_laptop_results.md)、[原始结果](CTW-RF/experiments/thesis_evidence/2026-12-29_revalidation_laptop/)。修正数据（836 细胞、26 类）上：共享参考池的会议稿结论成立且更强（CTW-RF 平均逐类 RMSE 比最好的单方法低 22.6%/23.8%）；**严格细胞隔离后第三章主要结论不成立**（对全局加权的 JSD 4 组小幅更好、1 组未见差别、1 组更差；对最好的单方法只有 1 组更好；仅对等权平均 6/6 更好）。旧数字 0.724/20.1% 及表 3.3–3.7 旧值不再引用。本机未收到 CTW_PRIVATE.zip，方法源码取官方仓库，cell2location 改用 GPU，差异见记录第 4 节。DLPFC、CARR、PR-NNLS、LMSD 未动。下一步：拿到私有包后核对源码与版本差异。
+[日记](RESEARCH_JOURNAL/2026-12-29_ctwrf_revalidation_laptop.md)、[结果与历史对照](CTW-RF/experiments/records/2026-12-29_revalidation_laptop_results.md)、[原始结果](CTW-RF/experiments/thesis_evidence/2026-12-29_revalidation_laptop/)。修正数据（836 细胞、26 类）上：共享参考池的会议稿结论成立且更强（CTW-RF 平均逐类 RMSE 比最好的单方法低 22.6%/23.8%）；**严格细胞隔离后第三章主要结论不成立**（对全局加权的 JSD 4 组小幅更好、1 组未见差别、1 组更差；对最好的单方法只有 1 组更好；仅对等权平均 6/6 更好）。旧数字 0.724/20.1% 及表 3.3–3.7 旧值不再引用。本机未收到 CTW_PRIVATE.zip，方法源码取官方仓库，cell2location 改用 GPU，差异见记录第 4 节。DLPFC、CARR、PR-NNLS、LMSD 未动。2026-12-30 作者决定：以本机官方仓库版本的结果为准，不再与实验机版本比对，私有包核对取消。
 
 # 2026-12-28 Windows 归档入库
 

@@ -3,6 +3,7 @@
 - 执行：Claude 在用户的笔记本电脑上自主运行（i9-13900H，24 GB 内存，RTX 4060 Laptop 8 GB，Windows 11）。实验机没有参与本轮运行。
 - 代码：仓库 `042fb4a` 加上本次提交新增的 `CTW-RF/revalidation_v1/local_laptop/`、`kit/runner_local.py`。
 - 原始结果：[`thesis_evidence/2026-12-29_revalidation_laptop/`](../thesis_evidence/2026-12-29_revalidation_laptop/)（结果表、权重、审计、运行日志）。基础方法预测的压缩包 `base_method_predictions.zip`（18 MB）按仓库规则（忽略 zip）没有入库，留在本机该目录下。本机工作目录 `D:\ctwrf_reval`。
+- **2026-12-30 作者决定**：以本机、各方法官方仓库版本得到的结果为准，不再与实验机版本比对；`verify_transfer.py` 和私有包核对不再执行。下文记录的版本差异作为已知的环境说明保留，不再是待办。
 - 没有收到 `CTW_PRIVATE.zip`（本机未找到），因此：数据由官方三份文件在本机重建；SpaDAMA、SpaJoint、CellDART 的源码取自各自的官方 GitHub 仓库，版本可能与实验机不同；`verify_transfer.py` 未运行；历史 2000 伪位点的回放未做（`old_replay=null`）。
 - 状态标记：本文件中的数字都是【已验证结果】，可由证据目录中的 CSV 复算。与历史数字的比较用的是 `master_thesis_v5/notes/audit_ctwrf.md` 第 9 节整理的历史数字。
 

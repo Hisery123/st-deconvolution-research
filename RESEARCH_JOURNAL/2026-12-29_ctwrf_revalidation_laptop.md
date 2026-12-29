@@ -31,5 +31,5 @@ DLPFC 未重跑；未做历史 2000 伪位点回放；未与实验机修正数�
 
 ## 下一步
 
-1. 用户提供 `CTW_PRIVATE.zip` 后：运行 `verify_transfer.py`，比较 P/models 与本机所用源码、P/audit/env 与本机版本；有实质差异的方法重跑。
+1. （2026-12-30 取消：作者决定以本机官方仓库版本的结果为准，不再比对实验机版本。）原计划：用户提供 `CTW_PRIVATE.zip` 后：运行 `verify_transfer.py`，比较 P/models 与本机所用源码、P/audit/env 与本机版本；有实质差异的方法重跑。
 2. 学位论文第三章及摘要、绪论、第七章已按本记录改写（本机 `master_thesis_v5`，未入库）。
